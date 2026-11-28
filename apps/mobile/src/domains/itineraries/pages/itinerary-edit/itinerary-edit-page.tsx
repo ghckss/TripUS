@@ -3,7 +3,7 @@ import { RouteConnector } from "./route-connector";
 import { DayActivityTimeline, timelineMapItems } from "./day-activity-timeline";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from "react-native";
 import { Sortable, SortableItem, type SortableRenderItemProps } from "react-native-reanimated-dnd";
 
 import { colors, radius, spacing } from "@/shared/design/tokens";
@@ -47,10 +47,6 @@ export default function ItineraryScreen() {
   const [activeDate, setActiveDate] = useState<string>();
   const [mapAnimationPaused, setMapAnimationPaused] = useState(false);
   const [mapFocusTarget, setMapFocusTarget] = useState<{ itemId: string; request: number }>();
-  const [showPinnedUpdate, setShowPinnedUpdate] = useState(false);
-  const showPinnedUpdateRef = useRef(false);
-  const dayOffsetRef = useRef<number | undefined>(undefined);
-  const scheduleHeaderLayoutRef = useRef<{ height: number; y: number } | undefined>(undefined);
   const [placePickerDay, setPlacePickerDay] = useState<{ date: string; index: number }>();
   const [lodgingPicker, setLodgingPicker] = useState<{ current: SavedPlace; date: string; dayIndex: number; edge: LodgingEdge }>();
   const selectedDate = activeDate && dates.includes(activeDate) ? activeDate : dates[0];
@@ -99,26 +95,6 @@ export default function ItineraryScreen() {
     setMapAnimationPaused(event.nativeEvent.contentOffset.y > 360);
   };
 
-  const trackScreenScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const header = scheduleHeaderLayoutRef.current;
-    const headerTop = dayOffsetRef.current !== undefined && header
-      ? dayOffsetRef.current + header.y
-      : Number.POSITIVE_INFINITY;
-    const shouldPin = event.nativeEvent.contentOffset.y >= headerTop;
-    if (showPinnedUpdateRef.current === shouldPin) return;
-    showPinnedUpdateRef.current = shouldPin;
-    setShowPinnedUpdate(shouldPin);
-  };
-
-  const recordDayLayout = (event: LayoutChangeEvent) => {
-    dayOffsetRef.current = event.nativeEvent.layout.y;
-  };
-
-  const recordScheduleHeaderLayout = (event: LayoutChangeEvent) => {
-    const { height, y } = event.nativeEvent.layout;
-    scheduleHeaderLayoutRef.current = { height, y };
-  };
-
   useEffect(() => () => {
     if (reorderCommitTimer.current) clearTimeout(reorderCommitTimer.current);
   }, []);
@@ -142,7 +118,7 @@ export default function ItineraryScreen() {
     ],
   });
 
-  return <View style={styles.page}>
+  return <>
   <Screen
     bottomSlot={<TripNavigation tripId={tripId} active="itinerary" onNavigate={(navigate) => {
       if (!hasChanges) { navigate(); return; }
@@ -157,28 +133,30 @@ export default function ItineraryScreen() {
     onScrollBeginDrag={() => setMapAnimationPaused(true)}
     onScrollEndDrag={finishScreenScroll}
     onMomentumScrollEnd={finishScreenScroll}
-    onScroll={trackScreenScroll}
     scrollEventThrottle={32}
+    stickyHeaderIndices={selectedDate ? [1] : undefined}
   >
-    <AppText variant="display">하루를, 천천히.</AppText>
-    {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card>}
-    {!itinerary && !error && <Card><AppText color={colors.muted}>일정을 불러오는 중이에요…</AppText></Card>}
+    <View style={styles.topSection}>
+      <AppText variant="display">하루를, 천천히.</AppText>
+      {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card>}
+      {!itinerary && !error && <Card><AppText color={colors.muted}>일정을 불러오는 중이에요…</AppText></Card>}
 
-    {dates.length > 0 && <ScrollView horizontal contentContainerStyle={styles.tabs} showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
-      {dates.map((date, index) => {
-        const label = dayLabel(date, index);
-        const selected = date === selectedDate;
-        return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} key={date} onPress={() => setActiveDate(date)} style={[styles.tab, selected && styles.selectedTab]} testID={`itinerary-date-tab-${date}`}>
-          <AppText variant="label" color={selected ? colors.white : colors.ink}>{label.day}</AppText>
-          <AppText variant="caption" color={selected ? colors.white : colors.muted}>{label.date}</AppText>
-        </Pressable>;
-      })}
-    </ScrollView>}
+      {dates.length > 0 && <ScrollView horizontal contentContainerStyle={styles.tabs} showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
+        {dates.map((date, index) => {
+          const label = dayLabel(date, index);
+          const selected = date === selectedDate;
+          return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} key={date} onPress={() => setActiveDate(date)} style={[styles.tab, selected && styles.selectedTab]} testID={`itinerary-date-tab-${date}`}>
+            <AppText variant="label" color={selected ? colors.white : colors.ink}>{label.day}</AppText>
+            <AppText variant="caption" color={selected ? colors.white : colors.muted}>{label.date}</AppText>
+          </Pressable>;
+        })}
+      </ScrollView>}
 
-    {selectedDate && <View onLayout={recordDayLayout} style={styles.day} testID="itinerary-day-content">
-      <DayRouteMap animationPaused={mapAnimationPaused} focusTarget={mapFocusTarget} items={dayActivities.length > 0 ? timelineMapItems(items, dayActivities, places, hasFixedStart ? firstItem?.id : undefined, hasFixedEnd ? lastItem?.id : undefined) : items} />
+      {selectedDate && <DayRouteMap animationPaused={mapAnimationPaused} focusTarget={mapFocusTarget} items={dayActivities.length > 0 ? timelineMapItems(items, dayActivities, places, hasFixedStart ? firstItem?.id : undefined, hasFixedEnd ? lastItem?.id : undefined) : items} />}
+    </View>
 
-      <View onLayout={recordScheduleHeaderLayout} style={styles.scheduleHeader} testID="itinerary-update-header">
+    {selectedDate && <View style={styles.stickyUpdateHeader} testID="itinerary-sticky-update-header">
+      <View style={styles.scheduleHeader}>
         <AppText variant="label">DAY {String(dayIndex + 1).padStart(2, "0")} · {items.length}곳</AppText>
         <Button
           disabled={Boolean(updatingDate)}
@@ -189,6 +167,9 @@ export default function ItineraryScreen() {
           onPress={confirmDayUpdate}
         />
       </View>
+    </View>}
+
+    {selectedDate && <View style={styles.day} testID="itinerary-day-content">
       {items.length === 0 && <AppText color={colors.muted}>아직 배치된 장소가 없어요.</AppText>}
       {dayActivities.length > 0 && <>
         <DayActivityTimeline items={items} activities={dayActivities}
@@ -277,19 +258,6 @@ export default function ItineraryScreen() {
 
     <Button label={saving ? "저장 중…" : "변경한 일정 저장"} disabled={!itinerary || saving} testID="itinerary-save" onPress={() => void save().then((saved) => { if (saved) { allowNavigation(); router.back(); } })} />
   </Screen>
-  {showPinnedUpdate && selectedDate && <View style={styles.pinnedUpdateHeader} testID="itinerary-pinned-update-header">
-    <View style={styles.scheduleHeader}>
-      <AppText variant="label">DAY {String(dayIndex + 1).padStart(2, "0")} · {items.length}곳</AppText>
-      <Button
-        disabled={Boolean(updatingDate)}
-        label={updatingDate === selectedDate ? "업데이트 중…" : "일정 업데이트"}
-        variant="secondary"
-        style={styles.updateButton}
-        testID={`itinerary-ai-update-pinned-${selectedDate}`}
-        onPress={confirmDayUpdate}
-      />
-    </View>
-  </View>}
   {placePickerDay && <DayPlacePicker tripId={tripId} date={placePickerDay.date} dayIndex={placePickerDay.index} items={itinerary?.items ?? []} places={places} onApply={setPlacesForDate} onClose={() => setPlacePickerDay(undefined)} />}
   {lodgingPicker && <LodgingEndpointPicker
     current={lodgingPicker.current}
@@ -310,12 +278,12 @@ export default function ItineraryScreen() {
   >
     <AiPlanLoadingScreen dayLabel={updatingDayIndex >= 0 ? `Day ${updatingDayIndex + 1}` : "선택한 날짜"} />
   </Modal>}
-  </View>;
+  </>;
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1 },
   day: { gap: spacing.md },
+  topSection: { gap: spacing.md },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   tabs: { gap: spacing.sm, paddingRight: spacing.lg },
   tabScroll: { flexGrow: 0, marginHorizontal: -spacing.lg, paddingLeft: spacing.lg },
@@ -327,15 +295,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingTop: spacing.sm,
   },
-  pinnedUpdateHeader: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    left: 0,
+  stickyUpdateHeader: {
+    width: "100%",
+    alignSelf: "stretch",
     zIndex: 20,
     elevation: 20,
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.sm,
     backgroundColor: colors.canvas,
   },
   updateButton: { minHeight: 44, paddingHorizontal: spacing.md },

@@ -220,18 +220,13 @@ describe("ItineraryScreen day editing", () => {
   it("keeps the day update action visible while the schedule scrolls", async () => {
     const screen = await renderItineraryScreen();
 
-    await act(async () => {
-      screen.getByTestId("itinerary-day-content").props.onLayout({ nativeEvent: { layout: { height: 800, width: 320, x: 0, y: 300 } } });
-      screen.getByTestId("itinerary-update-header").props.onLayout({ nativeEvent: { layout: { height: 52, width: 320, x: 0, y: 240 } } });
-    });
-    expect(screen.queryByTestId("itinerary-pinned-update-header")).not.toBeOnTheScreen();
-
-    await act(async () => {
-      screen.getByTestId("itinerary-screen").props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 540 } } });
-    });
-
-    expect(screen.getByTestId("itinerary-pinned-update-header")).toBeOnTheScreen();
-    expect(screen.getByTestId("itinerary-ai-update-pinned-2026-11-08")).toBeOnTheScreen();
+    expect(screen.getByTestId("itinerary-screen").props.stickyHeaderIndices).toEqual([1]);
+    expect(screen.getByTestId("itinerary-sticky-update-header")).toContainElement(
+      screen.getByTestId("itinerary-ai-update-2026-11-08"),
+    );
+    expect(screen.getByTestId("itinerary-sticky-update-header").props.style).toEqual(
+      expect.objectContaining({ alignSelf: "stretch", width: "100%" }),
+    );
   });
 
   it("blocks the itinerary with a full-screen loading view while a day is updating", async () => {
