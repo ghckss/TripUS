@@ -220,10 +220,18 @@ describe("ItineraryScreen day editing", () => {
   it("keeps the day update action visible while the schedule scrolls", async () => {
     const screen = await renderItineraryScreen();
 
-    expect(screen.getByTestId("itinerary-screen").props.stickyHeaderIndices).toEqual([1]);
-    expect(screen.getByTestId("itinerary-sticky-header")).toContainElement(
-      screen.getByTestId("itinerary-ai-update-2026-11-08"),
-    );
+    await act(async () => {
+      screen.getByTestId("itinerary-day-content").props.onLayout({ nativeEvent: { layout: { height: 800, width: 320, x: 0, y: 300 } } });
+      screen.getByTestId("itinerary-update-header").props.onLayout({ nativeEvent: { layout: { height: 52, width: 320, x: 0, y: 240 } } });
+    });
+    expect(screen.queryByTestId("itinerary-pinned-update-header")).not.toBeOnTheScreen();
+
+    await act(async () => {
+      screen.getByTestId("itinerary-screen").props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 592 } } });
+    });
+
+    expect(screen.getByTestId("itinerary-pinned-update-header")).toBeOnTheScreen();
+    expect(screen.getByTestId("itinerary-ai-update-pinned-2026-11-08")).toBeOnTheScreen();
   });
 
   it("blocks the itinerary with a full-screen loading view while a day is updating", async () => {
