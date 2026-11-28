@@ -101,10 +101,10 @@ export default function ItineraryScreen() {
 
   const trackScreenScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const header = scheduleHeaderLayoutRef.current;
-    const headerBottom = dayOffsetRef.current !== undefined && header
-      ? dayOffsetRef.current + header.y + header.height
+    const headerTop = dayOffsetRef.current !== undefined && header
+      ? dayOffsetRef.current + header.y
       : Number.POSITIVE_INFINITY;
-    const shouldPin = event.nativeEvent.contentOffset.y >= headerBottom;
+    const shouldPin = event.nativeEvent.contentOffset.y >= headerTop;
     if (showPinnedUpdateRef.current === shouldPin) return;
     showPinnedUpdateRef.current = shouldPin;
     setShowPinnedUpdate(shouldPin);

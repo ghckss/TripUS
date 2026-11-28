@@ -227,7 +227,7 @@ describe("ItineraryScreen day editing", () => {
     expect(screen.queryByTestId("itinerary-pinned-update-header")).not.toBeOnTheScreen();
 
     await act(async () => {
-      screen.getByTestId("itinerary-screen").props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 592 } } });
+      screen.getByTestId("itinerary-screen").props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 540 } } });
     });
 
     expect(screen.getByTestId("itinerary-pinned-update-header")).toBeOnTheScreen();
