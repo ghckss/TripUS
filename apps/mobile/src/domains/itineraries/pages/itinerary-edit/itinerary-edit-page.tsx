@@ -134,28 +134,24 @@ export default function ItineraryScreen() {
     onScrollEndDrag={finishScreenScroll}
     onMomentumScrollEnd={finishScreenScroll}
     scrollEventThrottle={32}
-    stickyHeaderIndices={selectedDate ? [1] : undefined}
   >
-    <View style={styles.topSection}>
-      <AppText variant="display">하루를, 천천히.</AppText>
-      {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card>}
-      {!itinerary && !error && <Card><AppText color={colors.muted}>일정을 불러오는 중이에요…</AppText></Card>}
+    <AppText variant="display">하루를, 천천히.</AppText>
+    {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card>}
+    {!itinerary && !error && <Card><AppText color={colors.muted}>일정을 불러오는 중이에요…</AppText></Card>}
 
-      {dates.length > 0 && <ScrollView horizontal contentContainerStyle={styles.tabs} showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
-        {dates.map((date, index) => {
-          const label = dayLabel(date, index);
-          const selected = date === selectedDate;
-          return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} key={date} onPress={() => setActiveDate(date)} style={[styles.tab, selected && styles.selectedTab]} testID={`itinerary-date-tab-${date}`}>
-            <AppText variant="label" color={selected ? colors.white : colors.ink}>{label.day}</AppText>
-            <AppText variant="caption" color={selected ? colors.white : colors.muted}>{label.date}</AppText>
-          </Pressable>;
-        })}
-      </ScrollView>}
+    {dates.length > 0 && <ScrollView horizontal contentContainerStyle={styles.tabs} showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
+      {dates.map((date, index) => {
+        const label = dayLabel(date, index);
+        const selected = date === selectedDate;
+        return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} key={date} onPress={() => setActiveDate(date)} style={[styles.tab, selected && styles.selectedTab]} testID={`itinerary-date-tab-${date}`}>
+          <AppText variant="label" color={selected ? colors.white : colors.ink}>{label.day}</AppText>
+          <AppText variant="caption" color={selected ? colors.white : colors.muted}>{label.date}</AppText>
+        </Pressable>;
+      })}
+    </ScrollView>}
 
-      {selectedDate && <DayRouteMap animationPaused={mapAnimationPaused} focusTarget={mapFocusTarget} items={dayActivities.length > 0 ? timelineMapItems(items, dayActivities, places, hasFixedStart ? firstItem?.id : undefined, hasFixedEnd ? lastItem?.id : undefined) : items} />}
-    </View>
-
-    {selectedDate && <View style={styles.stickyUpdateHeader} testID="itinerary-sticky-update-header">
+    {selectedDate && <View style={styles.day} testID="itinerary-day-content">
+      <DayRouteMap animationPaused={mapAnimationPaused} focusTarget={mapFocusTarget} items={dayActivities.length > 0 ? timelineMapItems(items, dayActivities, places, hasFixedStart ? firstItem?.id : undefined, hasFixedEnd ? lastItem?.id : undefined) : items} />
       <View style={styles.scheduleHeader}>
         <AppText variant="label">DAY {String(dayIndex + 1).padStart(2, "0")} · {items.length}곳</AppText>
         <Button
@@ -167,9 +163,6 @@ export default function ItineraryScreen() {
           onPress={confirmDayUpdate}
         />
       </View>
-    </View>}
-
-    {selectedDate && <View style={styles.day} testID="itinerary-day-content">
       {items.length === 0 && <AppText color={colors.muted}>아직 배치된 장소가 없어요.</AppText>}
       {dayActivities.length > 0 && <>
         <DayActivityTimeline items={items} activities={dayActivities}
@@ -283,7 +276,6 @@ export default function ItineraryScreen() {
 
 const styles = StyleSheet.create({
   day: { gap: spacing.md },
-  topSection: { gap: spacing.md },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   tabs: { gap: spacing.sm, paddingRight: spacing.lg },
   tabScroll: { flexGrow: 0, marginHorizontal: -spacing.lg, paddingLeft: spacing.lg },
@@ -294,13 +286,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingTop: spacing.sm,
-  },
-  stickyUpdateHeader: {
-    width: "100%",
-    alignSelf: "stretch",
-    zIndex: 20,
-    elevation: 20,
-    backgroundColor: colors.canvas,
   },
   updateButton: { minHeight: 44, paddingHorizontal: spacing.md },
   addPlaceAction: { position: "relative", zIndex: 10, elevation: 10 },

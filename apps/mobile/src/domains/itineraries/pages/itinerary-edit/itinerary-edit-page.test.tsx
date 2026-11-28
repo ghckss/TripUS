@@ -217,15 +217,13 @@ describe("ItineraryScreen day editing", () => {
     expect(mockUpdateDayWithAi).toHaveBeenCalledWith("2026-11-08");
   });
 
-  it("keeps the day update action visible while the schedule scrolls", async () => {
+  it("renders the full day in the normal page flow without a sticky schedule area", async () => {
     const screen = await renderItineraryScreen();
 
-    expect(screen.getByTestId("itinerary-screen").props.stickyHeaderIndices).toEqual([1]);
-    expect(screen.getByTestId("itinerary-sticky-update-header")).toContainElement(
+    expect(screen.getByTestId("itinerary-screen").props.stickyHeaderIndices).toBeUndefined();
+    expect(screen.queryByTestId("itinerary-sticky-update-header")).not.toBeOnTheScreen();
+    expect(screen.getByTestId("itinerary-day-content")).toContainElement(
       screen.getByTestId("itinerary-ai-update-2026-11-08"),
-    );
-    expect(screen.getByTestId("itinerary-sticky-update-header").props.style).toEqual(
-      expect.objectContaining({ alignSelf: "stretch", width: "100%" }),
     );
   });
 
