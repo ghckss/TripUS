@@ -134,26 +134,28 @@ export default function ItineraryScreen() {
     onScrollEndDrag={finishScreenScroll}
     onMomentumScrollEnd={finishScreenScroll}
     scrollEventThrottle={32}
+    stickyHeaderIndices={selectedDate ? [1] : undefined}
   >
-    <AppText variant="display">하루를, 천천히.</AppText>
-    {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card>}
-    {!itinerary && !error && <Card><AppText color={colors.muted}>일정을 불러오는 중이에요…</AppText></Card>}
+    <View style={styles.topSection}>
+      <AppText variant="display">하루를, 천천히.</AppText>
+      {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card>}
+      {!itinerary && !error && <Card><AppText color={colors.muted}>일정을 불러오는 중이에요…</AppText></Card>}
 
-    {dates.length > 0 && <ScrollView horizontal contentContainerStyle={styles.tabs} showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
-      {dates.map((date, index) => {
-        const label = dayLabel(date, index);
-        const selected = date === selectedDate;
-        return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} key={date} onPress={() => setActiveDate(date)} style={[styles.tab, selected && styles.selectedTab]} testID={`itinerary-date-tab-${date}`}>
-          <AppText variant="label" color={selected ? colors.white : colors.ink}>{label.day}</AppText>
-          <AppText variant="caption" color={selected ? colors.white : colors.muted}>{label.date}</AppText>
-        </Pressable>;
-      })}
-    </ScrollView>}
+      {dates.length > 0 && <ScrollView horizontal contentContainerStyle={styles.tabs} showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
+        {dates.map((date, index) => {
+          const label = dayLabel(date, index);
+          const selected = date === selectedDate;
+          return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} key={date} onPress={() => setActiveDate(date)} style={[styles.tab, selected && styles.selectedTab]} testID={`itinerary-date-tab-${date}`}>
+            <AppText variant="label" color={selected ? colors.white : colors.ink}>{label.day}</AppText>
+            <AppText variant="caption" color={selected ? colors.white : colors.muted}>{label.date}</AppText>
+          </Pressable>;
+        })}
+      </ScrollView>}
 
-    {selectedDate && <View style={styles.day}>
-      <DayRouteMap animationPaused={mapAnimationPaused} focusTarget={mapFocusTarget} items={dayActivities.length > 0 ? timelineMapItems(items, dayActivities, places, hasFixedStart ? firstItem?.id : undefined, hasFixedEnd ? lastItem?.id : undefined) : items} />
+      {selectedDate && <DayRouteMap animationPaused={mapAnimationPaused} focusTarget={mapFocusTarget} items={dayActivities.length > 0 ? timelineMapItems(items, dayActivities, places, hasFixedStart ? firstItem?.id : undefined, hasFixedEnd ? lastItem?.id : undefined) : items} />}
+    </View>
 
-      <View style={styles.scheduleHeader}>
+    {selectedDate && <View style={styles.scheduleHeader} testID="itinerary-sticky-header">
         <AppText variant="label">DAY {String(dayIndex + 1).padStart(2, "0")} · {items.length}곳</AppText>
         <Button
           disabled={Boolean(updatingDate)}
@@ -163,7 +165,9 @@ export default function ItineraryScreen() {
           testID={`itinerary-ai-update-${selectedDate}`}
           onPress={confirmDayUpdate}
         />
-      </View>
+    </View>}
+
+    {selectedDate && <View style={styles.day}>
       {items.length === 0 && <AppText color={colors.muted}>아직 배치된 장소가 없어요.</AppText>}
       {dayActivities.length > 0 && <>
         <DayActivityTimeline items={items} activities={dayActivities}
@@ -277,12 +281,25 @@ export default function ItineraryScreen() {
 
 const styles = StyleSheet.create({
   day: { gap: spacing.md },
+  topSection: { gap: spacing.md },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   tabs: { gap: spacing.sm, paddingRight: spacing.lg },
   tabScroll: { flexGrow: 0, marginHorizontal: -spacing.lg, paddingLeft: spacing.lg },
   tab: { minWidth: 88, gap: 2, alignItems: "center", borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, backgroundColor: colors.surface, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
   selectedTab: { borderColor: colors.primary, backgroundColor: colors.primary },
-  scheduleHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingTop: spacing.sm },
+  scheduleHeader: {
+    zIndex: 20,
+    elevation: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginHorizontal: -spacing.lg,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
+    backgroundColor: colors.canvas,
+  },
   updateButton: { minHeight: 44, paddingHorizontal: spacing.md },
   addPlaceAction: { position: "relative", zIndex: 10, elevation: 10 },
   placeList: { overflow: "visible" },

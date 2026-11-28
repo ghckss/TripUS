@@ -217,6 +217,15 @@ describe("ItineraryScreen day editing", () => {
     expect(mockUpdateDayWithAi).toHaveBeenCalledWith("2026-11-08");
   });
 
+  it("keeps the day update action visible while the schedule scrolls", async () => {
+    const screen = await renderItineraryScreen();
+
+    expect(screen.getByTestId("itinerary-screen").props.stickyHeaderIndices).toEqual([1]);
+    expect(screen.getByTestId("itinerary-sticky-header")).toContainElement(
+      screen.getByTestId("itinerary-ai-update-2026-11-08"),
+    );
+  });
+
   it("blocks the itinerary with a full-screen loading view while a day is updating", async () => {
     mockUpdatingDate = "2026-11-08";
 
