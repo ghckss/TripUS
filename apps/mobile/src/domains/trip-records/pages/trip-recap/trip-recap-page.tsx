@@ -129,7 +129,7 @@ export default function TripRecapPage() {
   };
 
   const shareCurrent = async () => {
-    if (Platform.OS === "web") return showDialog({ title: "모바일에서 사용할 수 있어요", message: "캐러셀 공유는 iOS 또는 Android 앱에서 이용해 주세요." });
+    if (Platform.OS === "web") return showDialog({ title: "모바일에서 사용할 수 있어요", message: "후기 카드 공유는 iOS 또는 Android 앱에서 이용해 주세요." });
     setExporting(true);
     try {
       if (!await Sharing.isAvailableAsync()) throw new Error("이 기기에서는 공유 기능을 사용할 수 없어요.");
@@ -149,17 +149,17 @@ export default function TripRecapPage() {
       for (let index = 0; index < slides.length; index += 1) {
         await MediaLibrary.Asset.create(await captureSlide(index));
       }
-      showDialog({ title: "캐러셀을 저장했어요", message: `${slides.length}장을 순서대로 사진 앱에 저장했어요. 인스타그램에서 여러 장을 선택해 게시해 보세요.` });
+      showDialog({ title: "후기 카드를 저장했어요", message: `${slides.length}장을 순서대로 사진 앱에 저장했어요. 원하는 곳에 여러 장을 함께 공유해 보세요.` });
     } catch (caught) {
       showDialog({ title: "저장하지 못했어요", message: safeErrorMessage(caught, "잠시 후 다시 시도해 주세요.") });
     } finally { setExporting(false); }
   };
 
-  if (loading) return <Screen><Card><AppText color={colors.muted}>여행 캐러셀을 준비하는 중이에요…</AppText></Card></Screen>;
+  if (loading) return <Screen><Card><AppText color={colors.muted}>여행 후기 카드를 준비하는 중이에요…</AppText></Card></Screen>;
   if (error && (!trip || !itinerary)) return <Screen><Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card></Screen>;
 
   return <Screen contentStyle={styles.page}>
-    <View style={styles.previewHeader}><AppText variant="title">캐러셀 미리보기</AppText><AppText color={colors.muted}>사진과 여행 기록으로 {slides.length}장을 자동 구성했어요.</AppText></View>
+    <View style={styles.previewHeader}><AppText variant="title">후기 카드 미리보기</AppText><AppText color={colors.muted}>사진과 여행 기록으로 {slides.length}장의 카드를 자동 구성했어요.</AppText></View>
     {error && <Card><AppText color={colors.danger}>{error}</AppText></Card>}
     <ScrollView testID="trip-recap-carousel" horizontal pagingEnabled snapToInterval={slideWidth + spacing.md} decelerationRate="fast" showsHorizontalScrollIndicator={false} contentContainerStyle={styles.carousel} onScroll={updateActiveSlide} scrollEventThrottle={16} onMomentumScrollEnd={updateActiveSlide}>
       {slides.map((slide, index) => <ViewShot key={slide.id} style={[styles.slideFrame, { width: slideWidth, height: slideHeight }]} options={{ format: "png", quality: 1, result: "tmpfile" }} ref={(view) => { slideRefs.current[index] = view; }}><Slide slide={slide} accessToken={accessToken} /><View style={styles.pageNumber}><AppText variant="caption" color={colors.white}>{index + 1}/{slides.length}</AppText></View></ViewShot>)}

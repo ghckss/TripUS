@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import MapView, { AnimatedRegion, Marker, Polyline } from "react-native-maps";
-import { StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 
 import type { ItineraryItem } from "@/domains/itineraries";
 import type { Trip } from "@/domains/trips";
@@ -10,6 +10,7 @@ import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 
 type Coordinate = { latitude: number; longitude: number };
+type OrderedCoordinate = ItineraryItem & Coordinate & { visitOrder: number };
 const coordinateDelta = { latitudeDelta: 0, longitudeDelta: 0 };
 const ReplayMarker = Marker.Animated as unknown as ComponentType<{
   coordinate: AnimatedRegion;
@@ -61,21 +62,26 @@ export function regionVisitCounts(trip: Trip, items: ItineraryItem[]): { name: s
   return [...counts].map(([name, count]) => ({ name, count })).filter(({ count }) => count > 0);
 }
 
+export function tripDateRange(startDate: string, endDate: string): string[] {
+  const start = new Date(`${startDate}T00:00:00.000Z`);
+  const end = new Date(`${endDate}T00:00:00.000Z`);
+  if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || start > end) return [];
+  const dates: string[] = [];
+  for (let current = start; current <= end && dates.length < 366; current = new Date(current.getTime() + 86_400_000)) {
+    dates.push(current.toISOString().slice(0, 10));
+  }
+  return dates;
+}
+
 export function TripHistoryInsights({ trip, items }: { trip: Trip; items: ItineraryItem[] }) {
   const visited = useMemo(() => visitedHistoryItems(items), [items]);
-  const coordinates = useMemo(() => visited.filter(hasCoordinate), [visited]);
-  const routeDays = useMemo(() => {
-    const groups = new Map<string, (ItineraryItem & Coordinate)[]>();
-    for (const item of coordinates) {
-      if (!item.date) continue;
-      const day = groups.get(item.date) ?? [];
-      day.push(item);
-      groups.set(item.date, day);
-    }
-    return [...groups.values()];
-  }, [coordinates]);
+  const dates = useMemo(() => tripDateRange(trip.startDate, trip.endDate), [trip.endDate, trip.startDate]);
+  const [selectedDate, setSelectedDate] = useState(() => dates[0] ?? trip.startDate);
+  const orderedCoordinates = useMemo<OrderedCoordinate[]>(() => visited.flatMap((item, index) => hasCoordinate(item)
+    ? [{ ...item, visitOrder: index + 1 }]
+    : []), [visited]);
+  const coordinates = useMemo(() => orderedCoordinates.filter((item) => item.date === selectedDate), [orderedCoordinates, selectedDate]);
   const regions = regionVisitCounts(trip, items);
-  const distance = straightLineDistanceKm(items);
   const initial = coordinates[0];
   const [replaying, setReplaying] = useState(false);
   const [replayMarkerVisible, setReplayMarkerVisible] = useState(false);
@@ -134,8 +140,17 @@ export function TripHistoryInsights({ trip, items }: { trip: Trip; items: Itiner
 
   return <View style={styles.section}>
     <AppText variant="heading">여행 다시보기</AppText>
+    <ScrollView horizontal contentContainerStyle={styles.dayTabs} showsHorizontalScrollIndicator={false} style={styles.dayTabScroll}>
+      {dates.map((date, index) => {
+        const selected = date === selectedDate;
+        return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} key={date} onPress={() => { setReplaying(false); setReplayMarkerVisible(false); setSelectedDate(date); }} style={[styles.dayTab, selected && styles.selectedDayTab]} testID={`trip-history-day-${index + 1}`}>
+          <AppText variant="label" color={selected ? colors.white : colors.ink}>{index + 1}일차</AppText>
+        </Pressable>;
+      })}
+    </ScrollView>
     {initial ? <View style={styles.mapFrame}>
       <MapView
+        key={selectedDate}
         initialRegion={{ latitude: initial.latitude, longitude: initial.longitude, latitudeDelta: 0.12, longitudeDelta: 0.12 }}
         pitchEnabled={false}
         rotateEnabled={false}
@@ -145,17 +160,16 @@ export function TripHistoryInsights({ trip, items }: { trip: Trip; items: Itiner
         toolbarEnabled={false}
         zoomEnabled
       >
-        {coordinates.map((item, index) => <Marker key={item.id} coordinate={item} title={`${index + 1}. ${item.placeName}`} />)}
-        {routeDays.map((day) => day.length > 1 && <Polyline key={day.map((item) => item.id).join("-")} coordinates={day} strokeColor={colors.primary} strokeWidth={3} />)}
+        {coordinates.map((item) => <Marker key={item.id} coordinate={item} title={`${item.visitOrder}. ${item.placeName}`} testID={`trip-history-marker-${item.visitOrder}`}>
+          <View style={styles.pin}><AppText variant="caption" color={colors.white}>{item.visitOrder}</AppText></View>
+        </Marker>)}
+        {coordinates.length > 1 && <Polyline coordinates={coordinates} strokeColor={colors.primary} strokeWidth={3} />}
         {replayMarkerVisible && <ReplayMarker coordinate={replayCoordinate} pinColor={colors.secondary} testID="trip-history-replay-marker" zIndex={0} />}
       </MapView>
       {coordinates.length > 1 && <Button label={replaying ? "방문 순서 재생 중…" : "방문 순서 재생"} variant="secondary" disabled={replaying} testID="trip-history-replay" onPress={startReplay} />}
-      <AppText variant="caption" color={colors.muted}>실제 GPS 기록이 아니라 방문 순서를 직선으로 연결한 다시보기예요.</AppText>
+      <AppText variant="caption" color={colors.muted}>선택한 날짜의 방문 순서를 다시 보여드려요.</AppText>
     </View> : <Card><AppText color={colors.muted}>지도에 표시할 장소 위치가 없어요.</AppText></Card>}
-    <View style={styles.stats}>
-      <Card style={styles.statCard}><AppText variant="title">{visited.length}</AppText><AppText variant="caption" color={colors.muted}>방문 장소</AppText></Card>
-      <Card style={styles.statCard}><AppText variant="title">{distance < 10 ? distance.toFixed(1) : Math.round(distance)}</AppText><AppText variant="caption" color={colors.muted}>직선 거리 km</AppText></Card>
-    </View>
+    <Card style={styles.statCard}><AppText variant="title">{visited.length}</AppText><AppText variant="caption" color={colors.muted}>전체 방문 장소</AppText></Card>
     {regions.length > 0 && <Card><AppText variant="label">지역별 방문</AppText>{regions.map((region) => <View key={region.name} style={styles.regionRow}><AppText>{region.name}</AppText><AppText color={colors.primary}>{region.count}곳</AppText></View>)}</Card>}
   </View>;
 }
@@ -172,9 +186,13 @@ function haversineMeters(left: Coordinate, right: Coordinate): number {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.md },
+  dayTabScroll: { flexGrow: 0, marginHorizontal: -spacing.lg },
+  dayTabs: { gap: spacing.sm, paddingHorizontal: spacing.lg },
+  dayTab: { minWidth: 72, minHeight: 40, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: colors.line, borderRadius: radius.pill, backgroundColor: colors.surface, paddingHorizontal: spacing.md },
+  selectedDayTab: { borderColor: colors.primary, backgroundColor: colors.primary },
   mapFrame: { gap: spacing.sm },
   map: { width: "100%", height: 260, borderRadius: radius.md },
-  stats: { flexDirection: "row", gap: spacing.sm },
-  statCard: { flex: 1, alignItems: "center" },
+  pin: { minWidth: 30, height: 30, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: colors.white, borderRadius: 15, backgroundColor: colors.primary, paddingHorizontal: 5 },
+  statCard: { alignItems: "center" },
   regionRow: { flexDirection: "row", justifyContent: "space-between", paddingTop: spacing.sm },
 });

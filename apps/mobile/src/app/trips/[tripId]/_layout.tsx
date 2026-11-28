@@ -27,7 +27,7 @@ export default function TripWorkspaceLayout() {
       <Stack.Screen name="places/new" options={{ ...editor, title: "장소 추가" }} />
       <Stack.Screen name="ai-plan" options={{ ...editor, title: "일정 만들기" }} />
       <Stack.Screen name="complete" options={{ ...editor, title: "여행 완료 정리" }} />
-      <Stack.Screen name="recap" options={{ ...editor, title: "여행 캐러셀" }} />
+      <Stack.Screen name="recap" options={{ ...editor, title: "여행 후기 카드" }} />
       <Stack.Screen name="exceptions/schedule-conflict" options={{ title: "일정 충돌" }} />
       <Stack.Screen name="exceptions/route-failure" options={{ title: "경로를 찾지 못했어요" }} />
     </Stack>

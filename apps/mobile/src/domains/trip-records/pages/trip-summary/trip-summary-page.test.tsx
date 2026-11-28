@@ -78,3 +78,10 @@ it("uses the same city or country cover as the trip list when no place photo is 
   expect(screen.getByTestId("trip-summary-city-cover")).toBeOnTheScreen();
   expect(screen.queryByTestId("trip-summary-hero-photo")).not.toBeOnTheScreen();
 });
+
+it("describes the generated images as travel review cards", async () => {
+  const screen = await render(<TripSummaryScreen />);
+  expect(screen.getByText("여행 후기 카드 만들기")).toBeOnTheScreen();
+  expect(screen.getByRole("button", { name: "후기 카드 미리보기" })).toBeOnTheScreen();
+  expect(screen.queryByText(/캐러셀/)).not.toBeOnTheScreen();
+});

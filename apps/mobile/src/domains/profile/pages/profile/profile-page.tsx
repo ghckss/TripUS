@@ -11,12 +11,12 @@ import { EditorialHeading } from "@/shared/ui/field-notes";
 import { Screen } from "@/shared/ui/screen";
 import { useProfile } from "./use-profile";
 
-export default function ProfileScreen() {
+export default function ProfileScreen({ modal = false }: { modal?: boolean }) {
   const { showDialog } = useAppDialog();
   const [deleting, setDeleting] = useState(false);
   const { entitlements, loading, user } = useProfile();
   const tierLabel = entitlements?.tier === "plus" ? "Plus" : entitlements?.tier === "free" ? "Free" : undefined;
-  return <Screen contentStyle={{ paddingTop: 64 }}>
+  return <Screen contentStyle={{ paddingTop: modal ? 0 : 64 }}>
     <EditorialHeading eyebrow="MY NOTEBOOK" title="나의 여행 수첩" />
     <Card>
       <AppText variant="heading">{user?.displayName ?? "여행자"}</AppText>

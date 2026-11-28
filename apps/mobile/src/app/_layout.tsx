@@ -58,6 +58,8 @@ export default function RootLayout() {
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                 <Stack.Screen name="save-place" options={{ title: "장소 저장", presentation: "card", animation: "slide_from_right" }} />
                 <Stack.Screen name="profile/upgrade" options={{ title: "Plus 플랜", presentation: "card", animation: "slide_from_right" }} />
+                <Stack.Screen name="overlays/profile" options={{ title: "프로필", presentation: "card", animation: "slide_from_right" }} />
+                <Stack.Screen name="overlays/completed" options={{ title: "지난 여행", presentation: "card", animation: "slide_from_right" }} />
                 <Stack.Screen name="trips/new" options={{ title: "새 여행", presentation: "card", animation: "slide_from_right", gestureEnabled: false }} />
                 <Stack.Screen name="trips/[tripId]" options={{ headerShown: false, presentation: "card", animation: "slide_from_right", gestureEnabled: false }} />
               </Stack>
