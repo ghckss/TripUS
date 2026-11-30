@@ -34,7 +34,7 @@ export function useLogin() {
   const loginForDevelopment = () => run("development", developmentLogin);
 
   const loginWithGoogle = () => run("google", async () => {
-    if (!googleConfigured || !googleWebClientId) throw new Error("Google OAuth 클라이언트 ID가 설정되지 않았어요.");
+    if (!googleConfigured || !googleWebClientId) throw new Error("Google 로그인을 사용할 수 없어요. 잠시 후 다시 시도해 주세요.");
     GoogleSignin.configure({
       webClientId: googleWebClientId,
       iosClientId: Platform.OS === "ios" ? googlePlatformClientId : undefined,
@@ -46,7 +46,7 @@ export function useLogin() {
       }
       const result = await GoogleSignin.signIn();
       if (result.type === "cancelled") return LOGIN_CANCELLED;
-      if (!result.data.idToken) throw new Error("Google ID 토큰을 받지 못했어요.");
+      if (!result.data.idToken) throw new Error("Google 로그인을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.");
       await socialLogin("google", result.data.idToken, result.data.user.name ?? undefined);
     } catch (caught) {
       if (isErrorWithCode(caught) && caught.code === statusCodes.SIGN_IN_CANCELLED) return LOGIN_CANCELLED;
@@ -68,7 +68,7 @@ export function useLogin() {
     const credential = await AppleAuthentication.signInAsync({
       requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL],
     });
-    if (!credential.identityToken) throw new Error("Apple ID 토큰을 받지 못했어요.");
+    if (!credential.identityToken) throw new Error("Apple 로그인을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.");
     const displayName = [credential.fullName?.givenName, credential.fullName?.familyName].filter(Boolean).join(" ") || undefined;
     await socialLogin("apple", credential.identityToken, displayName);
   });

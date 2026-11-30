@@ -111,7 +111,7 @@ export default function ItineraryScreen() {
 
   const confirmDayUpdate = () => showDialog({
     title: `Day ${dayIndex + 1} 일정을 업데이트할까요?`,
-    message: "사용자가 추가한 장소를 포함해 이 날짜만 다시 구성하고, 다른 날짜 일정은 변경하지 않아요.",
+    message: "선택한 날짜의 일정을 새로 다듬어요.",
     actions: [
       { label: "취소", variant: "ghost" },
       { label: "업데이트", onPress: () => void updateDayWithAi(selectedDate) },
@@ -169,7 +169,6 @@ export default function ItineraryScreen() {
           startId={hasFixedStart ? firstItem?.id : undefined} endId={hasFixedEnd ? lastItem?.id : undefined}
           onPlacePress={focusPlaceOnMap} />
         <Button label={showPlaceEditor ? "장소 순서 편집 닫기" : "장소 순서 편집"} variant="ghost" onPress={() => setShowPlaceEditor(!showPlaceEditor)} />
-        {showPlaceEditor && <AppText variant="caption" color={colors.muted}>방문 시각까지 다시 구성하려면 일정 업데이트를 사용하세요.</AppText>}
       </>}
       {(dayActivities.length === 0 || showPlaceEditor) && <View style={styles.placeList}>
         {hasFixedStart && <DraggableItineraryItem

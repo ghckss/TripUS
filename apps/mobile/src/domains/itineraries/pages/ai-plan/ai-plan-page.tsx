@@ -130,7 +130,7 @@ export default function AiPlanScreen() {
       </View>
       {missingRegions && <Card>
         <AppText variant="heading">도시/지역을 먼저 설정해 주세요</AppText>
-        <AppText color={colors.muted}>현재 여행에는 도시/지역 정보가 없어 AI가 장소 주소만 보고 판단해요. 여러 지역을 설정하면 장거리 장소도 날짜별로 더 정확히 나눌 수 있어요.</AppText>
+        <AppText color={colors.muted}>더 알맞은 일정을 위해 여행할 도시·지역을 설정해 주세요.</AppText>
         <Button label="도시/지역 설정하기" variant="ghost" onPress={() => router.push(`/trips/${tripId}/edit`)} />
       </Card>}
       {error && <Card><AppText color={colors.danger}>{error}</AppText></Card>}

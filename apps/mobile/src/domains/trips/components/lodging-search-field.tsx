@@ -48,7 +48,7 @@ export function LodgingSearchField({ destination, value, onChange }: LodgingSear
 
   return <View style={styles.container}>
     <AppText variant="heading">기본 숙소</AppText>
-    <AppText color={colors.muted}>지도 검색 결과에서 선택하세요. 숙소는 첫날 종료부터 마지막 날 시작까지 자동 연결돼요.</AppText>
+    <AppText color={colors.muted}>여행 중 머물 숙소를 선택해 주세요.</AppText>
     {value && <Card style={styles.selected}>
       <AppText variant="label">선택한 숙소</AppText>
       <AppText variant="heading">{value.name}</AppText>

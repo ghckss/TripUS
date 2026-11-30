@@ -9,10 +9,10 @@ describe("AiPlanLoadingScreen", () => {
     const screen = await render(<AiPlanLoadingScreen />);
 
     expect(screen.getByTestId("ai-plan-loading")).toBeTruthy();
-    expect(screen.getByText("저장한 장소를 살펴보고 있어요")).toBeTruthy();
+    expect(screen.getByText("여행을 살펴보고 있어요")).toBeTruthy();
 
     await act(() => { jest.advanceTimersByTime(3500); });
 
-    expect(screen.getByText("가까운 장소끼리 묶고 있어요")).toBeTruthy();
+    expect(screen.getByText("하루의 흐름을 만들고 있어요")).toBeTruthy();
   });
 });

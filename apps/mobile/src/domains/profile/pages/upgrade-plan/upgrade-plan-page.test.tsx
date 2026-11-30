@@ -23,7 +23,7 @@ describe("UpgradePlanScreen", () => {
     await fireEvent.press(screen.getByTestId("upgrade-plan-submit"));
 
     expect(upgrade).toHaveBeenCalledTimes(1);
-    expect(screen.getByText("테스트 환경에서는 실제 결제 없이 Plus 전환만 검증합니다.")).toBeTruthy();
+    expect(screen.queryByText(/테스트 환경/)).not.toBeOnTheScreen();
   });
 
   it("shows the applied Plus state", async () => {

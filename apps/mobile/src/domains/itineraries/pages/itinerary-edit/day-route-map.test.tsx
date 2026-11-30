@@ -26,7 +26,7 @@ describe("DayRouteMap", () => {
   it("renders a Google map using the saved place coordinates", async () => {
     const screen = await render(<DayRouteMap items={[itineraryItem()]} />);
 
-    expect(screen.getByLabelText("오늘의 Google 지도 동선, 1개 장소")).toBeOnTheScreen();
+    expect(screen.getByLabelText("오늘의 지도 동선, 1개 장소")).toBeOnTheScreen();
     expect(screen.getByTestId("route-marker-1")).toBeOnTheScreen();
     expect(screen.getByText("실제 위치 기반 방문 동선")).toBeOnTheScreen();
   });
@@ -35,7 +35,7 @@ describe("DayRouteMap", () => {
     const screen = await render(<DayRouteMap items={[itineraryItem({ latitude: null, longitude: null })]} />);
 
     expect(screen.getByText("장소 위치를 확인하고 있어요")).toBeOnTheScreen();
-    expect(screen.queryByLabelText(/오늘의 Google 지도 동선/)).not.toBeOnTheScreen();
+    expect(screen.queryByLabelText(/오늘의 지도 동선/)).not.toBeOnTheScreen();
   });
 
   it("combines itinerary markers at the same lodging coordinates", async () => {

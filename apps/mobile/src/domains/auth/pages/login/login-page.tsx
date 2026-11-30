@@ -42,7 +42,7 @@ export default function LoginScreen() {
         </Pressable>
         {Platform.OS === "ios" && appleSignInEnabled && <Button label={loading === "apple" ? "Apple 로그인 중…" : "Apple로 계속하기"} disabled={Boolean(loading)} variant="secondary" onPress={() => void loginWithApple()} />}
         {process.env.EXPO_PUBLIC_AUTH_MODE !== "production" && <Button label={loading === "development" ? "개발 로그인 중…" : "개발용 로그인"} disabled={Boolean(loading)} variant="ghost" testID="login-development" onPress={() => void loginForDevelopment()} />}
-        {!googleConfigured && <AppText variant="caption" color={colors.muted}>Google 클라이언트 ID를 설정하면 소셜 로그인이 활성화돼요.</AppText>}
+        {!googleConfigured && <AppText variant="caption" color={colors.muted}>로그인을 준비하지 못했어요. 잠시 후 다시 시도해 주세요.</AppText>}
         {error && <AppText color={colors.danger}>{error}</AppText>}
       </Card>
     </Screen>

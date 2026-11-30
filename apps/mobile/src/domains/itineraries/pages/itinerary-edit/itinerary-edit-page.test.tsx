@@ -61,7 +61,7 @@ describe("ItineraryScreen day editing", () => {
   it("selects travel places from an individual day", async () => {
     const screen = await renderItineraryScreen();
 
-    expect(screen.queryByText("미배치 장소")).not.toBeOnTheScreen();
+    expect(screen.queryByText("이 날짜에 추가할 장소를 선택하세요.")).not.toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("itinerary-add-places-2026-11-08"));
     expect(screen.getByText("Day 1 장소")).toBeOnTheScreen();
 
@@ -212,7 +212,7 @@ describe("ItineraryScreen day editing", () => {
     await fireEvent.press(screen.getByTestId("itinerary-ai-update-2026-11-08"));
 
     expect(screen.getByText("Day 1 일정을 업데이트할까요?")).toBeOnTheScreen();
-    expect(screen.getByText(/다른 날짜 일정은 변경하지 않아요/)).toBeOnTheScreen();
+    expect(screen.getByText("선택한 날짜의 일정을 새로 다듬어요.")).toBeOnTheScreen();
     await fireEvent.press(screen.getByText("업데이트"));
     expect(mockUpdateDayWithAi).toHaveBeenCalledWith("2026-11-08");
   });
@@ -233,7 +233,7 @@ describe("ItineraryScreen day editing", () => {
     const screen = await renderItineraryScreen();
 
     expect(screen.getByTestId("ai-plan-loading")).toBeOnTheScreen();
-    expect(screen.getByText("Day 1 장소를 살펴보고 있어요")).toBeOnTheScreen();
+    expect(screen.getByText("Day 1 일정을 살펴보고 있어요")).toBeOnTheScreen();
     expect(screen.getByLabelText("AI가 Day 1 일정을 업데이트하는 중")).toBeOnTheScreen();
   });
 

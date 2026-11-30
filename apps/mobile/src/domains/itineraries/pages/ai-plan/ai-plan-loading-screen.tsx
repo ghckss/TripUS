@@ -7,21 +7,21 @@ import { AppText } from "@/shared/ui/app-text";
 import { Screen } from "@/shared/ui/screen";
 
 const fullPlanStages = [
-  { title: "저장한 장소를 살펴보고 있어요", detail: "꼭 가고 싶은 곳과 여행 취향을 확인하고 있어요." },
-  { title: "가까운 장소끼리 묶고 있어요", detail: "이동이 꼬이지 않도록 날짜별 동선을 만들고 있어요." },
-  { title: "이동 시간을 계산하고 있어요", detail: "장소 사이의 이동 방법과 시간을 맞추고 있어요." },
-  { title: "빈 시간에 어울리는 곳을 찾고 있어요", detail: "식사와 카페, 주변 추천 장소를 자연스럽게 채우고 있어요." },
-  { title: "마지막으로 일정을 다듬고 있어요", detail: "무리한 시간이나 빠진 장소가 없는지 확인하고 있어요." },
+  { title: "여행을 살펴보고 있어요", detail: "여행에 어울리는 장소를 살펴보고 있어요." },
+  { title: "하루의 흐름을 만들고 있어요", detail: "일정이 자연스럽게 이어지도록 정리하고 있어요." },
+  { title: "여행을 편안하게 다듬고 있어요", detail: "부담 없이 즐길 수 있는 일정을 준비하고 있어요." },
+  { title: "새로운 즐거움을 더하고 있어요", detail: "여행에서 만날 특별한 순간을 채우고 있어요." },
+  { title: "마지막으로 확인하고 있어요", detail: "곧 완성된 일정을 보여드릴게요." },
 ] as const;
 
 function loadingStages(dayLabel?: string) {
   if (!dayLabel) return fullPlanStages;
   return [
-    { title: `${dayLabel} 장소를 살펴보고 있어요`, detail: "사용자가 추가한 장소와 최근 여행 설정을 확인하고 있어요." },
-    { title: `${dayLabel} 동선을 다시 짜고 있어요`, detail: "다른 날짜는 그대로 두고 가까운 장소끼리 묶고 있어요." },
-    { title: "이동 시간을 계산하고 있어요", detail: "장소 사이의 이동 방법과 도착 시간을 맞추고 있어요." },
-    { title: "빈 시간에 어울리는 곳을 찾고 있어요", detail: "현지 경험을 더할 주변 장소를 자연스럽게 채우고 있어요." },
-    { title: `${dayLabel} 일정을 마무리하고 있어요`, detail: "새 일정이 완전히 저장될 때까지 잠시만 기다려 주세요." },
+    { title: `${dayLabel} 일정을 살펴보고 있어요`, detail: "더 좋은 하루를 위해 일정을 확인하고 있어요." },
+    { title: "하루의 흐름을 만들고 있어요", detail: "일정이 자연스럽게 이어지도록 정리하고 있어요." },
+    { title: "여행을 편안하게 다듬고 있어요", detail: "부담 없이 즐길 수 있는 일정을 준비하고 있어요." },
+    { title: "새로운 즐거움을 더하고 있어요", detail: "여행에서 만날 특별한 순간을 채우고 있어요." },
+    { title: `${dayLabel} 일정을 확인하고 있어요`, detail: "곧 새 일정을 보여드릴게요." },
   ] as const;
 }
 

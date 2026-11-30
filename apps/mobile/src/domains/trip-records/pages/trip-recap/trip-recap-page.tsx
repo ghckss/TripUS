@@ -159,7 +159,7 @@ export default function TripRecapPage() {
   if (error && (!trip || !itinerary)) return <Screen><Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card></Screen>;
 
   return <Screen contentStyle={styles.page}>
-    <View style={styles.previewHeader}><AppText variant="title">후기 카드 미리보기</AppText><AppText color={colors.muted}>사진과 여행 기록으로 {slides.length}장의 카드를 자동 구성했어요.</AppText></View>
+    <View style={styles.previewHeader}><AppText variant="title">후기 카드 미리보기</AppText><AppText color={colors.muted}>{slides.length}장의 여행 후기 카드를 준비했어요.</AppText></View>
     {error && <Card><AppText color={colors.danger}>{error}</AppText></Card>}
     <ScrollView testID="trip-recap-carousel" horizontal pagingEnabled snapToInterval={slideWidth + spacing.md} decelerationRate="fast" showsHorizontalScrollIndicator={false} contentContainerStyle={styles.carousel} onScroll={updateActiveSlide} scrollEventThrottle={16} onMomentumScrollEnd={updateActiveSlide}>
       {slides.map((slide, index) => <ViewShot key={slide.id} style={[styles.slideFrame, { width: slideWidth, height: slideHeight }]} options={{ format: "png", quality: 1, result: "tmpfile" }} ref={(view) => { slideRefs.current[index] = view; }}><Slide slide={slide} accessToken={accessToken} /><View style={styles.pageNumber}><AppText variant="caption" color={colors.white}>{index + 1}/{slides.length}</AppText></View></ViewShot>)}
@@ -167,7 +167,7 @@ export default function TripRecapPage() {
     <View style={styles.dots} accessible accessibilityLabel={`전체 ${slides.length}장 중 ${activeIndex + 1}번째 이미지`}>{slides.map((slide, index) => <View key={slide.id} style={[styles.dot, activeIndex === index && styles.activeDot]} />)}</View>
     <Button label={exporting ? "이미지 준비 중…" : `전체 ${slides.length}장 사진 앱에 저장`} disabled={exporting} onPress={() => void saveAll()} />
     <Button label="현재 장 공유" variant="secondary" disabled={exporting} onPress={() => void shareCurrent()} />
-    <AppText variant="caption" color={colors.muted}>날짜마다 일정표 한 장을 만들고, 사진이 있는 날에는 가장 높은 평가의 장소를 한 장 더 보여줘요.</AppText>
+    <AppText variant="caption" color={colors.muted}>여행 기록을 공유하기 좋은 카드로 정리했어요.</AppText>
   </Screen>;
 }
 

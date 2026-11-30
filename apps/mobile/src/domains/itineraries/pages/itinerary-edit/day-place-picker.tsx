@@ -93,13 +93,13 @@ export function DayPlacePicker({ tripId, date, dayIndex, items, places, onApply,
         </View>
         <Button label="닫기" variant="ghost" onPress={onClose} style={styles.closeButton} />
       </View>
-      <AppText color={colors.muted} style={styles.description}>미배치 장소를 고르거나 전체 장소에서 반복 방문할 장소를 추가하세요.</AppText>
+      <AppText color={colors.muted} style={styles.description}>이 날짜에 추가할 장소를 선택하세요.</AppText>
       <View accessibilityRole="tablist" style={styles.tabs}>
         <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === "unplaced" }} onPress={() => setTab("unplaced")} style={[styles.tab, tab === "unplaced" && styles.tabSelected]} testID="itinerary-place-tab-unplaced">
-          <AppText variant="label" color={tab === "unplaced" ? colors.primary : colors.muted}>미배치 · {unplacedPlaces.length}</AppText>
+          <AppText variant="label" color={tab === "unplaced" ? colors.primary : colors.muted}>추가할 장소 · {unplacedPlaces.length}</AppText>
         </Pressable>
         <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === "all" }} onPress={() => setTab("all")} style={[styles.tab, tab === "all" && styles.tabSelected]} testID="itinerary-place-tab-all">
-          <AppText variant="label" color={tab === "all" ? colors.primary : colors.muted}>전체 장소 · {selectablePlaces.length}</AppText>
+          <AppText variant="label" color={tab === "all" ? colors.primary : colors.muted}>모든 장소 · {selectablePlaces.length}</AppText>
         </Pressable>
       </View>
       <View style={styles.searchSection}>
@@ -118,8 +118,8 @@ export function DayPlacePicker({ tripId, date, dayIndex, items, places, onApply,
       </View>
       <ScrollView contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
         {displayedPlaces.length === 0 && <View style={styles.empty}>
-          <AppText variant="heading">{selectablePlaces.length === 0 ? "저장한 여행 장소가 없어요" : "미배치 장소가 없어요"}</AppText>
-          <AppText color={colors.muted}>{selectablePlaces.length === 0 ? "위의 검색으로 새 장소를 바로 추가해 보세요." : "전체 장소 탭에서 이미 배치한 장소를 다시 추가할 수 있어요."}</AppText>
+          <AppText variant="heading">{selectablePlaces.length === 0 ? "저장한 여행 장소가 없어요" : "추가할 장소가 없어요"}</AppText>
+          <AppText color={colors.muted}>{selectablePlaces.length === 0 ? "위의 검색으로 새 장소를 바로 추가해 보세요." : "모든 장소에서 원하는 곳을 찾아보세요."}</AppText>
         </View>}
         {displayedPlaces.map((place) => {
           const placedOnAnotherDay = items.some((item) => item.savedPlaceId === place.id && item.date !== date);

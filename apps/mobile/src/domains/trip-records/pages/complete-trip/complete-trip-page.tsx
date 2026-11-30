@@ -73,7 +73,7 @@ export default function CompleteTripScreen() {
         { label: "나가기", variant: "danger", onPress: () => { allowNavigation(); navigate(); } },
       ] });
     }} />}>
-      <EditorialHeading eyebrow="KEEP A MOMENT" title={completed ? "여행의 기억을 다듬어요." : "어떤 순간이\n가장 오래 남았나요?"} /><AppText color={colors.muted}>{completed ? "완료한 여행도 사진, 별점과 후기를 언제든 다시 추가하거나 수정할 수 있어요." : "탭을 고르지 않아도 돼요. 방문 장소는 별점을 주고, 가지 못한 곳만 미방문으로 표시하세요."}</AppText>
+      <EditorialHeading eyebrow="KEEP A MOMENT" title={completed ? "여행의 기억을 다듬어요." : "어떤 순간이\n가장 오래 남았나요?"} /><AppText color={colors.muted}>{completed ? "완료한 여행도 사진, 별점과 후기를 언제든 다시 추가하거나 수정할 수 있어요." : "기억에 남은 장소에 사진과 별점, 후기를 남겨 보세요."}</AppText>
       {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void retry()} /></Card>}
       {message && <AppText color={colors.success}>{message}</AppText>}
       {!itinerary && !error && <Card><AppText color={colors.muted}>방문 장소를 불러오는 중이에요…</AppText></Card>}
@@ -95,7 +95,7 @@ export default function CompleteTripScreen() {
               <Button label={uploading ? "교체 중…" : "사진 교체"} disabled={Boolean(uploadingItemId) || Boolean(managingPhotoId)} style={styles.photoAction} variant="secondary" onPress={() => void addPhoto(place.id, photo.id)} />
               <Button label={managingPhotoId === photo.id ? "처리 중…" : "원본 저장"} disabled={Boolean(uploadingItemId) || Boolean(managingPhotoId)} style={styles.photoAction} variant="ghost" onPress={() => void downloadOriginal(photo)} />
               <Button label="사진 삭제" disabled={Boolean(uploadingItemId) || Boolean(managingPhotoId)} style={styles.photoAction} variant="danger" onPress={() => showDialog({
-                title: "이 사진을 삭제할까요?", message: "원본과 최적화된 이미지가 모두 삭제되며 복구할 수 없어요.", actions: [
+                title: "이 사진을 삭제할까요?", message: "삭제한 사진은 복구할 수 없어요.", actions: [
                   { label: "취소", variant: "ghost" },
                   { label: "삭제", variant: "danger", onPress: () => void removePhoto(photo.id) },
                 ],
@@ -103,7 +103,7 @@ export default function CompleteTripScreen() {
             </View> : <Button label={uploading ? "사진 처리 중…" : "사진 추가"} disabled={Boolean(uploadingItemId) || Boolean(managingPhotoId)} variant="secondary" onPress={() => void addPhoto(place.id)} />}
           </>}
           <Button label={review?.unvisited ? "미방문 취소" : "미방문으로 설정"} disabled={Boolean(uploadingItemId)} variant="ghost" onPress={() => toggleUnvisited(place.savedPlaceId)} />
-          {!review?.rating && !review?.unvisited && <AppText variant="caption" color={colors.muted}>별점 없이 정리하면 미평가로 보관돼요.</AppText>}
+          {!review?.rating && !review?.unvisited && <AppText variant="caption" color={colors.muted}>별점은 나중에 남겨도 괜찮아요.</AppText>}
         </Card>;
       })}
       <Button label={saving ? "저장 중…" : completed ? "여행 기록 저장" : "정리하고 여행 보관"} disabled={!itinerary || saving || Boolean(uploadingItemId)} testID="complete-trip-submit" onPress={submitReviews} />

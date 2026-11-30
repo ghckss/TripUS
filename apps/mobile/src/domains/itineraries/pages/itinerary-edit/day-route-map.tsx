@@ -154,9 +154,9 @@ export const DayRouteMap = memo(function DayRouteMap({ animationPaused = false, 
   }, [animationPaused, coordinates, movingCoordinate, signature]);
 
   if (items.length === 0) return <MapEmptyState title="오늘의 동선이 비어 있어요" description="장소를 추가하면 실제 위치를 지도에 보여줄게요." />;
-  if (locatedItems.length === 0) return <MapEmptyState title="장소 위치를 확인하고 있어요" description="Google Places 위치 정보가 확인되면 실제 지도 동선이 표시돼요." />;
+  if (locatedItems.length === 0) return <MapEmptyState title="장소 위치를 확인하고 있어요" description="장소 위치를 확인하지 못했어요. 잠시 후 다시 확인해 주세요." />;
 
-  return <View accessibilityLabel={`오늘의 Google 지도 동선, ${locatedItems.length}개 장소`} style={styles.container}>
+  return <View accessibilityLabel={`오늘의 지도 동선, ${locatedItems.length}개 장소`} style={styles.container}>
     <MapView
       initialRegion={{ ...firstCoordinate, latitudeDelta: 0.05, longitudeDelta: 0.05 }}
       mapType="standard"

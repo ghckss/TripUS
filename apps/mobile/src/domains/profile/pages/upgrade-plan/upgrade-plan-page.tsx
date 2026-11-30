@@ -31,7 +31,7 @@ export default function UpgradePlanScreen() {
       <AppText color={colors.muted}>새로운 플랜 혜택이 바로 적용됐어요.</AppText>
       <Button label="프로필로 돌아가기" onPress={() => router.back()} />
     </Card> : <>
-      {available ? <AppText variant="caption" color={colors.muted}>테스트 환경에서는 실제 결제 없이 Plus 전환만 검증합니다.</AppText> : <AppText color={colors.muted}>Plus 결제 상품을 준비하고 있어요.</AppText>}
+      {!available && <AppText color={colors.muted}>Plus 결제 상품을 준비하고 있어요.</AppText>}
       {error && <AppText color={colors.danger} accessibilityLiveRegion="polite">{error}</AppText>}
       <Button label={upgrading ? "업그레이드 중…" : "Plus로 업그레이드"} disabled={!available || upgrading} testID="upgrade-plan-submit" onPress={() => void upgrade()} />
     </>}
