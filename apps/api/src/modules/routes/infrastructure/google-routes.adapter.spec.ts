@@ -1,8 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GoogleRoutesAdapter, representativeDepartureTime } from './google-routes.adapter';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 describe('representativeDepartureTime', () => {
   it('keeps a future departure unchanged', () => {
@@ -21,6 +24,11 @@ describe('representativeDepartureTime', () => {
 });
 
 describe('GoogleRoutesAdapter route coverage fallback', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-24T00:00:00.000Z'));
+  });
+
   it('returns a labelled walking duration when transit has no route', async () => {
     const fetch = vi.fn()
       .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({}) })
