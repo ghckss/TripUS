@@ -41,14 +41,38 @@ describe('travel brief and selected preferences', () => {
     expect(AI_PLANNER_REVIEW_SYSTEM_PROMPT).not.toMatch(/preferences|themes|companions|transportModes|budgetLevel/);
   });
 
+  it('defines experience quality without fixed counts and limits redundant verification', () => {
+    const prompt = buildPlannerSystemPrompt();
+    expect(prompt).toContain('필수 제약');
+    expect(prompt).toContain('날짜별 중심 경험·권역 결정');
+    expect(prompt).toContain('여유로운 여행은 의미 있는 장소를 충분히 경험');
+    expect(prompt).toContain('알찬 여행은 필요한 관람시간을 유지');
+    expect(prompt).toContain('지역 음식 문화를 경험할 식당');
+    expect(prompt).toContain('60분 이상의 공백은 금지가 아닌 품질 검토 기준');
+    expect(prompt).toContain('모든 장소에 동일한 검색을 강제하지');
+    expect(prompt).toContain('목적지와 국가가 달라도');
+    expect(prompt).toContain('실제 방문이 불가능한 날짜에 방문을 강제하지');
+    expect(AI_PLANNER_REVIEW_SYSTEM_PROMPT).toContain('수정으로 새로 필요한 정보만 검색');
+  });
+
   it.each([
-    ['14~18시 사이에만 여행', { startTime: '14:00', endTime: '18:00' }],
-    ['오후 2시부터 오후 6시까지 관광', { startTime: '14:00', endTime: '18:00' }],
-    ['10:30시~16:45시 일정', { startTime: '10:30', endTime: '16:45' }],
+    ['매일 14~18시 사이에만 여행', { startTime: '14:00', endTime: '18:00' }],
+    ['모든 날 오후 2시부터 오후 6시까지 관광', { startTime: '14:00', endTime: '18:00' }],
+    ['여행 내내 10:30시~16:45시 일정', { startTime: '10:30', endTime: '16:45' }],
   ])('structures an explicit user time range: %s', (additionalRequests, expected) => {
     expect(requestedDailyTimeWindow(additionalRequests)).toEqual(expected);
     expect(buildPlannerUserInput({ ...input, additionalRequests }))
       .toMatchObject({ additionalRequests, dailyTimeWindow: expected });
+  });
+
+  it.each([
+    '3일차 14~18시 관광', '매일 점심은 12~13시', '첫날 14~18시 관광',
+    '매일 박물관 방문은 14~18시', '매일 박물관은 14~18시', '매일 14~18시 박물관', '매일 14~18시는 관광하지 마세요', '매일 14~18시를 피해 관광',
+    '매일 월요일은 14~18시 관광', '매일 14~18시 관광, 마지막 날 제외',
+    '매일 관광 10~12시, 14~18시', '14~18시 관광',
+  ])('keeps scoped or ambiguous time requests as free text: %s', (request) => {
+    expect(requestedDailyTimeWindow(request)).toBeUndefined();
+    expect(buildPlannerUserInput({ ...input, additionalRequests: request })).not.toHaveProperty('dailyTimeWindow');
   });
 
   it('does not interpret unrelated numeric ranges as a daily time window', () => {

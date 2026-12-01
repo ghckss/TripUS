@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import * as logs from '../../../common/http/json-logger';
 import type { AiPlannerInput } from '../domain/ai-planner.port';
 import { ConfigService } from '@nestjs/config';
-import { constrainAiPlanToTimeWindow, createAiPlanSchema, OpenAiPlannerAdapter } from './openai-ai-planner.adapter';
+import { createAiPlanSchema, validateAiPlan, OpenAiPlannerAdapter } from './openai-ai-planner.adapter';
 
-const date = '2026-11-08';
+const date = '2026-12-03';
 const savedPlaceId = '30000000-0000-4000-8000-000000000001';
 const visit = {
   savedPlaceId: null, placeName: '서울숲', regionName: '서울특별시',
@@ -39,23 +40,24 @@ describe('day visit response schema', () => {
       expect(schema.safeParse({ days: [{ date, visits: [{ ...visit, ...extra }] }] }).success).toBe(false);
     }
   });
-  it('restricts every visit start to an explicitly requested daily time range', () => {
-    const schema = createAiPlanSchema([], [date], { startTime: '14:00', endTime: '18:00' });
-    expect(schema.safeParse({ days: [{ date, visits: [{ ...visit, startTime: '14:00' }, { ...visit, startTime: '17:59' }] }] }).success).toBe(true);
-    expect(schema.safeParse({ days: [{ date, visits: [{ ...visit, startTime: '09:00' }] }] }).success).toBe(false);
-    expect(schema.safeParse({ days: [{ date, visits: [{ ...visit, startTime: '18:00' }] }] }).success).toBe(false);
+  it('uses HH:mm rather than a per-minute enum and requires positive dwell time', () => {
+    const schema = createAiPlanSchema([], [date]);
+    for (const durationMinutes of [0, -1, 1.5]) {
+      expect(schema.safeParse({ days: [{ date, visits: [{ ...visit, durationMinutes }] }] }).success).toBe(false);
+    }
+    expect(schema.safeParse({ days: [{ date, visits: [{ ...visit, startTime: '24:00' }] }] }).success).toBe(false);
   });
-  it('caps the final dwell time so a visit cannot finish after the requested range', () => {
+  it('rejects a time violation without mutating dwell time', () => {
     const output = { days: [{ date, visits: [{ ...visit, startTime: '17:30', durationMinutes: 90 }] }] };
-    expect(constrainAiPlanToTimeWindow(output, { startTime: '14:00', endTime: '18:00' }).days[0]?.visits[0])
-      .toMatchObject({ startTime: '17:30', durationMinutes: 30 });
+    expect(validateAiPlan(output, { ...plannerInput, additionalRequests: '매일 14~18시 사이에만 관광' })).toContainEqual({ issue: 'time_boundary', date, visitIndex: 0 });
+    expect(output.days[0]?.visits[0]?.durationMinutes).toBe(90);
   });
 });
 
 const plannerInput: AiPlannerInput = {
   additionalRequests: '야경은 저녁에 보고 싶어요.',
   trip: { title: 'Paris', destination: '프랑스', regions: [], timezone: 'Europe/Paris', startDate: '2026-12-01', endDate: '2026-12-07', startPoint: null, endPoint: null, lodgings: [] },
-  places: [], days: [],
+  places: [], days: [{ date, startLodging: null, endLodging: null }],
 };
 function streamingFixture() {
   const adapter = new OpenAiPlannerAdapter(new ConfigService({
@@ -66,7 +68,7 @@ function streamingFixture() {
   const on = vi.fn();
   const finalResponse = vi.fn().mockResolvedValue({
     status: 'completed', output: [{ type: 'web_search_call' }],
-    output_parsed: { days: [] }, usage: { input_tokens: 10, output_tokens: 20 },
+    output_parsed: { days: [{ date, visits: [visit] }] }, usage: { input_tokens: 10, output_tokens: 20 },
   });
   const stream = vi.spyOn(client.responses, 'stream').mockReturnValue({ on, finalResponse });
   return { adapter, stream, on, finalResponse };
@@ -77,6 +79,7 @@ describe('web-backed streaming generation', () => {
     const { adapter, stream } = streamingFixture();
     expect(await adapter.generate(plannerInput)).toMatchObject({ usage: { inputTokens: 20, outputTokens: 40 } });
     expect(stream).toHaveBeenCalledTimes(2);
+    expect(stream.mock.calls[1]?.[0]).toMatchObject({ tool_choice: 'auto' });
     expect(stream.mock.calls[0]?.[0]).toMatchObject({
       tools: [{ type: 'web_search', external_web_access: true, user_location: { type: 'approximate' } }],
       tool_choice: 'required', include: ['web_search_call.action.sources'],
@@ -87,7 +90,7 @@ describe('web-backed streaming generation', () => {
     expect(payload).toMatchObject({ additionalRequests: plannerInput.additionalRequests });
     const { input: reviewMessages } = stream.mock.calls[1]?.[0] as { input: Array<{ role: string; content: string }> };
     const reviewPayload: unknown = JSON.parse(reviewMessages.find((message) => message.role === 'user')!.content);
-    expect(reviewPayload).toMatchObject({ request: { additionalRequests: plannerInput.additionalRequests }, draft: { days: [] } });
+    expect(reviewPayload).toMatchObject({ request: { additionalRequests: plannerInput.additionalRequests }, draft: { days: [{ date, visits: [visit] }] } });
     expect(reviewMessages.find((message) => message.role === 'system')?.content).toContain('여행 일정의 최종 검토자');
     expect(reviewMessages.find((message) => message.role === 'system')?.content).toContain('해당 여행 연도·월의 공식 달력');
     const { text } = stream.mock.calls[0]?.[0] as { text: { format: { schema: unknown } } };
@@ -111,6 +114,72 @@ describe('web-backed streaming generation', () => {
       days: [{ date, visits: [visit] }], usage: { inputTokens: 10, outputTokens: 20 },
     });
     expect(stream).toHaveBeenCalledTimes(2);
+  });
+
+  it('rejects an invalid review and includes its tokens when falling back', async () => {
+    const { adapter, finalResponse } = streamingFixture();
+    finalResponse.mockResolvedValueOnce({ status: 'completed', output: [], output_parsed: { days: [{ date, visits: [visit] }] }, usage: { input_tokens: 10, output_tokens: 20 } })
+      .mockResolvedValueOnce({ status: 'completed', output: [], output_parsed: { days: [] }, usage: { input_tokens: 30, output_tokens: 40 } });
+    await expect(adapter.generate(plannerInput)).resolves.toMatchObject({ days: [{ date, visits: [visit] }], usage: { inputTokens: 40, outputTokens: 60 } });
+  });
+
+  it('logs per-call billing inputs and carries bounded search metadata into review', async () => {
+    const { adapter, stream, finalResponse } = streamingFixture();
+    const log = vi.spyOn(logs, 'writeStructuredLog');
+    try {
+      finalResponse.mockResolvedValue({ id: 'response-1', model: 'model-snapshot', status: 'completed', output: [{ type: 'web_search_call', action: { type: 'search', query: 'opening hours', sources: [{ url: 'https://example.com' }] } }], output_parsed: { days: [{ date, visits: [visit] }] }, usage: { input_tokens: 10, input_tokens_details: { cached_tokens: 5 }, output_tokens: 20, output_tokens_details: { reasoning_tokens: 4 }, total_tokens: 30 } });
+      await adapter.generate(plannerInput);
+      const messages = (stream.mock.calls[1]![0] as { input: Array<{ role: string; content: string }> }).input;
+      const payload = JSON.parse(messages.find((message) => message.role === 'user')!.content) as { searchContext: string[] };
+      expect(payload.searchContext[0]).toContain('https://example.com');
+      expect(log).toHaveBeenCalledWith('info', 'ai.planner.call_usage', expect.objectContaining({ pass: 'review', model: 'model-snapshot', responseId: 'response-1', webSearchCalls: 1, usageKnown: true, usage: { input_tokens: 10, input_tokens_details: { cached_tokens: 5 }, output_tokens: 20, output_tokens_details: { reasoning_tokens: 4 }, total_tokens: 30 } }));
+    } finally { log.mockRestore(); }
+  });
+
+  it('retains usage from a terminal stream event if review transport later fails', async () => {
+    const { adapter, on, finalResponse } = streamingFixture();
+    finalResponse.mockResolvedValueOnce({ status: 'completed', output: [], output_parsed: { days: [{ date, visits: [visit] }] }, usage: { input_tokens: 10, output_tokens: 20 } })
+      .mockImplementationOnce(() => {
+        const listener = on.mock.calls[1]![1] as (event: unknown) => void;
+        listener({ type: 'response.completed', response: { id: 'review-usage', status: 'completed', usage: { input_tokens: 30, output_tokens: 40 } } });
+        throw new Error('stream disconnected');
+      });
+    await expect(adapter.generate(plannerInput)).resolves.toMatchObject({ usage: { inputTokens: 40, outputTokens: 60 } });
+  });
+
+  it('passes draft errors to review and accepts a valid repair without truncation', async () => {
+    const { adapter, stream, finalResponse } = streamingFixture();
+    const request = { ...plannerInput, additionalRequests: '매일 14~18시 사이에만 관광' };
+    const response = (startTime: string) => ({ status: 'completed', output: [], output_parsed: { days: [{ date, visits: [{ ...visit, startTime }] }] }, usage: { input_tokens: 10, output_tokens: 20 } });
+    finalResponse.mockResolvedValueOnce(response('17:30')).mockResolvedValueOnce(response('14:00'));
+    await expect(adapter.generate(request)).resolves.toMatchObject({ days: [{ visits: [{ startTime: '14:00', durationMinutes: 120 }] }] });
+    const messages = (stream.mock.calls[1]![0] as { input: Array<{ role: string; content: string }> }).input;
+    expect(JSON.parse(messages.find((message) => message.role === 'user')!.content)).toMatchObject({ validationIssues: [{ issue: 'time_boundary', date, visitIndex: 0 }] });
+  });
+
+  it('fails when both passes are invalid', async () => {
+    const { adapter, finalResponse } = streamingFixture();
+    finalResponse.mockResolvedValue({ status: 'completed', output: [], output_parsed: { days: [] }, usage: { input_tokens: 10, output_tokens: 20 } });
+    await expect(adapter.generate(plannerInput)).rejects.toMatchObject({ reason: 'invalid_output', details: { issue: 'no_valid_plan', calls: [{ pass: 'generate' }, { pass: 'review' }] } });
+  });
+
+  it('does not fallback to an invalid draft after a review failure', async () => {
+    const { adapter, finalResponse } = streamingFixture();
+    finalResponse.mockResolvedValueOnce({ status: 'completed', output: [], output_parsed: { days: [] } }).mockRejectedValueOnce(new Error('offline'));
+    await expect(adapter.generate(plannerInput)).rejects.toMatchObject({ reason: 'invalid_output' });
+  });
+
+  it('skips review when a valid draft leaves insufficient time', async () => {
+    vi.useFakeTimers();
+    try {
+      const { adapter, stream, finalResponse } = streamingFixture();
+      finalResponse.mockImplementation(() => {
+        vi.setSystemTime(Date.now() + 850);
+        return Promise.resolve({ status: 'completed', output: [], output_parsed: { days: [{ date, visits: [visit] }] }, usage: { input_tokens: 10, output_tokens: 20 } });
+      });
+      await expect(adapter.generate(plannerInput)).resolves.toMatchObject({ usage: { inputTokens: 10, outputTokens: 20 } });
+      expect(stream).toHaveBeenCalledTimes(1);
+    } finally { vi.useRealTimers(); }
   });
 
   it('aborts at the total deadline and preserves the last known search progress in timeout details', async () => {
@@ -146,5 +215,41 @@ describe('web-backed streaming generation', () => {
     const { adapter, finalResponse } = streamingFixture();
     finalResponse.mockRejectedValue(new Error('connection lost'));
     await expect(adapter.generate(plannerInput)).rejects.toMatchObject({ reason: 'provider_failure', details: { phase: 'connecting' } });
+  });
+});
+
+
+describe('request-aware plan validity', () => {
+  const plan = { days: [{ date, visits: [visit] }] };
+  it.each([
+    { days: [] }, { days: [{ date, visits: [] }] },
+    { days: [plan.days[0], plan.days[0]] },
+    { days: [{ date, visits: [{ ...visit, durationMinutes: 0 }] }] },
+    { days: [{ date, visits: [{ ...visit, placeName: '점심 식사' }] }] },
+    { days: [{ date, visits: [visit, { ...visit, startTime: '10:00' }] }] },
+  ])('rejects incomplete, duplicate, empty or overlapping visits: %j', (output) => {
+    expect(validateAiPlan(output as typeof plan, plannerInput).length).toBeGreaterThan(0);
+  });
+  it('checks missing dates and does not confuse a middle date with travel boundaries', () => {
+    expect(validateAiPlan(plan, { ...plannerInput, trip: { ...plannerInput.trip, startPoint: { name: 'Airport', address: null, latitude: 0, longitude: 0, time: '18:00' } } })).toEqual([]);
+    expect(validateAiPlan(plan, { ...plannerInput, days: [...plannerInput.days, { date: '2026-12-04', startLodging: null, endLodging: null }] })).toContainEqual({ issue: 'missing_date', date: '2026-12-04' });
+  });
+  it('enforces actual first and last day boundary times', () => {
+    const point = { name: 'Airport', address: null, latitude: 0, longitude: 0, time: '10:00' };
+    for (const trip of [
+      { ...plannerInput.trip, startDate: date, startPoint: point },
+      { ...plannerInput.trip, endDate: date, endPoint: point },
+    ]) {
+      expect(validateAiPlan(plan, { ...plannerInput, trip })).toContainEqual({ issue: 'time_boundary', date, visitIndex: 0 });
+    }
+  });
+  it('permits an empty day only when explicit boundaries leave no activity time', () => {
+    const point = { name: 'Airport', address: null, latitude: 0, longitude: 0, time: '18:00' };
+    const input = { ...plannerInput, trip: { ...plannerInput.trip, startDate: date, endDate: date, startPoint: point, endPoint: { ...point, time: '17:00' } } };
+    expect(validateAiPlan({ days: [{ date, visits: [] }] }, input)).toEqual([]);
+    expect(validateAiPlan(plan, input)).toContainEqual({ issue: 'time_boundary', date, visitIndex: 0 });
+  });
+  it('does not count app-managed lodging or airport visits as tourism', () => {
+    expect(validateAiPlan({ days: [{ date, visits: [{ ...visit, savedPlaceId }] }] }, { ...plannerInput, places: [{ id: savedPlaceId, name: 'Hotel', address: null, latitude: 0, longitude: 0, tag: 'lodging', preference: 'normal', note: null }], trip: { ...plannerInput.trip, lodgings: [{ savedPlaceId, name: 'Hotel', address: null, latitude: 0, longitude: 0 }] } })).toContainEqual({ issue: 'boundary_visit', date, visitIndex: 0 });
   });
 });
