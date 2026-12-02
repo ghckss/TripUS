@@ -163,3 +163,8 @@ GOOGLE_MAPS_ANDROID_API_KEY=<Android 앱 제한 Maps SDK 키>
 ```
 
 운영 `ACCESS_TOKEN_SECRET`은 `openssl rand -base64 48` 같은 방식으로 새로 생성하고 로컬 기본값을 재사용하지 않는다. 자세한 secret 등록과 Lambda 배포 순서는 [AWS 배포 가이드](./aws-deployment.md)를 따른다.
+
+
+## AI 일정 상세 추적 (로컬·개발·테스트 전용)
+
+`AI_PLANNER_DEBUG_ENABLED`는 기본 false다. true이면 `AI_PLANNER_DEBUG_DIRECTORY`(기본 `.data/ai-planner-debug`)에 generationId별 요청·단계 결과·매칭·저장 전후 파일을 남긴다. 보관 기본 24시간, 최대 168시간은 `AI_PLANNER_DEBUG_RETENTION_HOURS`로 정한다. prod에서는 활성화를 허용하지 않는다. 원문 파일은 일반 CloudWatch 로그와 분리하며 개발·테스트 후 정리한다. 사용법과 정리 시점, 용량 제한, 재현 명령은 [AI 플래너 디버깅](./ai-planner-debugging.md)을 참고한다.

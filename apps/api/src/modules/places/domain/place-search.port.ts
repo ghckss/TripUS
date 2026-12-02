@@ -45,9 +45,9 @@ export interface PlaceSearchBounds {
 }
 
 export interface PlaceSearchPort {
-  search(query: string, destination: string, bounds?: PlaceSearchBounds): Promise<PlaceSearchCandidate[]>;
+  search(query: string, destination: string, bounds?: PlaceSearchBounds, options?: { signal?: AbortSignal }): Promise<PlaceSearchCandidate[]>;
   getCoordinates(googlePlaceId: string): Promise<{ latitude: number; longitude: number } | null>;
   getPrimaryType?(googlePlaceId: string): Promise<string | null>;
-  getSchedulingDetails?(googlePlaceId: string): Promise<PlaceSchedulingDetails | null>;
+  getSchedulingDetails?(googlePlaceId: string, options?: { signal?: AbortSignal }): Promise<PlaceSchedulingDetails | null>;
   getPhoto(googlePlaceId: string, dimensions?: { maxWidthPx: number; maxHeightPx: number }): Promise<PlacePhoto | null>;
 }

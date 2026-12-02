@@ -17,3 +17,9 @@
 - [최종 검토 기록](./qa/final-review-2026-11-24.md)
 - [일정 이동시간 제거 검증](./qa/itinerary-travel-time-removal-2026-11-25.md)
 - [오프라인 캐시 검증](./qa/offline-cache-2026-11-27.md)
+
+- [AI 생성·검토 추적 재현 결과](./ai-planner/debug-reproduction-2026-12-02.md)
+
+- [장소 매칭 이후 검증과 제한된 수정](ai-planner/resolved-validation-2026-12-02.md): 실제 처리 흐름, 오류·확인 불가 구분, 경로·캐시·시간 예산, mealType DB/API 영향과 한계.
+
+- [AI 장소 식별 보존과 시간표 보정](ai-planner/stable-identity-2026-12-02.md): v25 내부 계약, 고정 fixture 회귀, 제한과 후속 시험.

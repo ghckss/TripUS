@@ -1,0 +1,250 @@
+{
+  "generationId": "83a0d1e8-5ffa-4f38-bd78-3f04ca33713f",
+  "date": "2026-11-05",
+  "visits": [
+    {
+      "savedPlaceId": null,
+      "placeName": "Yehliu Geopark",
+      "regionName": "완리(예류), 신베이시",
+      "startTime": "07:30",
+      "durationMinutes": 90,
+      "description": "해안의 바람과 파도로 깎인 기암괴석(퀸스헤드 등)을 감상하는 해안 지질 공원입니다.",
+      "mealType": null
+    },
+    {
+      "savedPlaceId": null,
+      "placeName": "Shifen Waterfall",
+      "regionName": "핑시/신펀",
+      "startTime": "10:30",
+      "durationMinutes": 60,
+      "description": "넓고 장쾌한 폭포로 산책로를 따라 여러 전망 포인트가 있습니다.",
+      "mealType": null
+    }
+  ],
+  "places": [
+    {
+      "googlePlaceId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "name": "예류지질공원",
+      "address": "207 대만 New Taipei City, Wanli District, 港東路167-1號",
+      "primaryType": "nature_preserve",
+      "latitude": 25.210557599999998,
+      "longitude": 121.69537629999999,
+      "regularOpeningHours": {
+        "openNow": false,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "월요일: 오전 8:00 ~ 오후 5:00",
+          "화요일: 오전 8:00 ~ 오후 5:00",
+          "수요일: 오전 8:00 ~ 오후 5:00",
+          "목요일: 오전 8:00 ~ 오후 5:00",
+          "금요일: 오전 8:00 ~ 오후 5:00",
+          "토요일: 오전 8:00 ~ 오후 5:00",
+          "일요일: 오전 8:00 ~ 오후 5:00"
+        ],
+        "nextOpenTime": "2026-12-02T00:00:00Z"
+      },
+      "utcOffsetMinutes": 480
+    },
+    {
+      "googlePlaceId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "name": "스펀폭포",
+      "address": "No. 136號, 南山坪, Nanshan Village, Pingxi District, New Taipei City, 대만 226",
+      "primaryType": "tourist_attraction",
+      "latitude": 25.048960899999997,
+      "longitude": 121.78745079999999,
+      "regularOpeningHours": {
+        "openNow": false,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 16,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 16,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 16,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 16,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 16,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 16,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 16,
+              "minute": 30
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "월요일: 오전 9:00 ~ 오후 4:30",
+          "화요일: 오전 9:00 ~ 오후 4:30",
+          "수요일: 오전 9:00 ~ 오후 4:30",
+          "목요일: 오전 9:00 ~ 오후 4:30",
+          "금요일: 오전 9:00 ~ 오후 4:30",
+          "토요일: 오전 9:00 ~ 오후 4:30",
+          "일요일: 오전 9:00 ~ 오후 4:30"
+        ],
+        "nextOpenTime": "2026-12-02T01:00:00Z"
+      },
+      "utcOffsetMinutes": 480
+    }
+  ],
+  "route": {
+    "durationMinutes": 148,
+    "distanceMeters": 45174,
+    "travelMode": "public_transit",
+    "isFallback": false
+  },
+  "originalGapMinutes": 90,
+  "basis": "representative_weekday_not_historical"
+}

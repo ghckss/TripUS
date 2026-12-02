@@ -1,3 +1,4 @@
+import { RoutesModule } from '../routes/routes.module';
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -19,7 +20,7 @@ import { EntitlementsModule } from '../entitlements/entitlements.module';
 import { PlacesModule } from '../places/places.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([TripEntity, SavedPlaceEntity, AiPlanGenerationEntity]), IdentityModule, ItinerariesModule, EntitlementsModule, PlacesModule],
+  imports: [TypeOrmModule.forFeature([TripEntity, SavedPlaceEntity, AiPlanGenerationEntity]), IdentityModule, ItinerariesModule, EntitlementsModule, PlacesModule, RoutesModule],
   controllers: [AiPlanningController],
   providers: [
     AiPlanningService,

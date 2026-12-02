@@ -1,16 +1,24 @@
+import { compareAssessments } from '../domain/assessment-comparison';
+import { createCorrectionSchema, interpretCorrection } from '../domain/plan-correction';
+import type { PlanValidationContext } from '../domain/plan-validation';
+import { createAiPlanSchema, validateAiPlan, type PlanValidationIssue } from '../domain/ai-plan-schema';
+export { createAiPlanSchema, validateAiPlan, type PlanValidationIssue } from '../domain/ai-plan-schema';
+import type { PlanAssessment } from '../domain/plan-validation';
+import { randomUUID } from 'node:crypto';
+import { plannerTraceEnabled, tracePlanner, withPlannerTrace } from '../debug/planner-trace';
+import { comparePlans, debugPlan } from '../debug/planner-comparison';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
-import { z } from 'zod';
 
-import { isGenericActivityName } from '../domain/ai-planner-place';
 import { writeStructuredLog } from '../../../common/http/json-logger';
 import {
   AiPlannerError,
   AiPlannerInput,
   AiPlannerOutput,
   AiPlannerPort,
+  AiPlannerContext,
 } from '../domain/ai-planner.port';
 
 import {
@@ -18,73 +26,8 @@ import {
   AI_PLANNER_REVIEW_SYSTEM_PROMPT,
   buildPlannerSystemPrompt,
   buildPlannerUserInput,
-  requestedDailyTimeWindow,
 } from './ai-planner-prompts';
 export { AI_PLANNER_SYSTEM_PROMPT } from './ai-planner-prompts';
-
-const timeMinutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
-
-export type PlanValidationIssue = { issue: string; date?: string; visitIndex?: number };
-
-/** Structural validation belongs to the schema; cross-visit and request constraints belong here. */
-export function validateAiPlan(output: AiPlannerOutput, input: AiPlannerInput): PlanValidationIssue[] {
-  const parsed = createAiPlanSchema(input.places.map((place) => place.id), input.days.map((day) => day.date)).safeParse(output);
-  if (!parsed.success) return [{ issue: 'schema' }];
-  const issues: PlanValidationIssue[] = [];
-  const expected = new Set(input.days.map((day) => day.date));
-  const seen = new Set<string>();
-  const window = requestedDailyTimeWindow(input.additionalRequests);
-  if (output.days.length === 0) issues.push({ issue: 'empty_days' });
-  for (const day of output.days) {
-    if (!expected.has(day.date) || seen.has(day.date)) issues.push({ issue: 'invalid_day_reference', date: day.date });
-    seen.add(day.date);
-    // 09:00–21:00 is planning guidance, not a hard boundary. Only explicit limits can make a day unavailable.
-    const lower = Math.max(window ? timeMinutes(window.startTime) : 0,
-      day.date === input.trip.startDate && input.trip.startPoint?.time ? timeMinutes(input.trip.startPoint.time) : 0);
-    const upper = Math.min(window ? timeMinutes(window.endTime) : 1440,
-      day.date === input.trip.endDate && input.trip.endPoint?.time ? timeMinutes(input.trip.endPoint.time) : 1440);
-    if (day.visits.length === 0 && upper > lower) issues.push({ issue: 'empty_visits', date: day.date });
-    if (day.visits.length > 0 && day.visits.every((visit) => visit.savedPlaceId === null && isGenericActivityName(visit.placeName))) {
-      issues.push({ issue: 'no_place_visits', date: day.date });
-    }
-    let previousEnd = -1;
-    for (const { visit, index } of day.visits.map((visit, index) => ({ visit, index })).sort((a, b) => timeMinutes(a.visit.startTime) - timeMinutes(b.visit.startTime))) {
-      const start = timeMinutes(visit.startTime);
-      const end = start + visit.durationMinutes;
-      if (start < lower || end > upper) issues.push({ issue: 'time_boundary', date: day.date, visitIndex: index });
-      if (start < previousEnd) issues.push({ issue: 'overlap', date: day.date, visitIndex: index });
-      previousEnd = Math.max(previousEnd, end);
-      // App-managed boundary connections are not real tourism or meal visits.
-      if (input.trip.lodgings.some((lodging) => lodging.savedPlaceId === visit.savedPlaceId || lodging.name === visit.placeName)
-        || [input.trip.startPoint, input.trip.endPoint].some((point) => point?.name === visit.placeName)) {
-        issues.push({ issue: 'boundary_visit', date: day.date, visitIndex: index });
-      }
-    }
-  }
-  for (const date of expected) if (!seen.has(date)) issues.push({ issue: 'missing_date', date });
-  return issues;
-}
-
-export function createAiPlanSchema(allowedPlaceIds: string[], itineraryDates: string[]) {
-  const savedPlaceId = allowedPlaceIds.length > 0
-    ? z.enum(allowedPlaceIds as [string, ...string[]]).nullable()
-    : z.null();
-  const date = itineraryDates.length > 0
-    ? z.enum(itineraryDates as [string, ...string[]])
-    : z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-  const visit = z.strictObject({
-    savedPlaceId,
-    placeName: z.string().min(1),
-    regionName: z.string().min(1),
-    startTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
-    durationMinutes: z.number().int().min(1),
-    description: z.string().min(1).max(500),
-    mealType: z.enum(['breakfast', 'lunch', 'dinner']).nullable(),
-  });
-  return z.strictObject({
-    days: z.array(z.strictObject({ date, visits: z.array(visit) })),
-  });
-}
 
 @Injectable()
 export class OpenAiPlannerAdapter implements AiPlannerPort {
@@ -93,7 +36,7 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
   private readonly maxOutputTokens: number;
   private readonly timeoutMs: number;
 
-  constructor(config: ConfigService) {
+  constructor(private readonly config: ConfigService) {
     this.timeoutMs = config.getOrThrow<number>('OPENAI_TIMEOUT_MS');
     this.client = new OpenAI({
       apiKey: config.getOrThrow<string>('OPENAI_API_KEY'),
@@ -105,10 +48,15 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
     writeStructuredLog('info', 'ai.planner.config', { model: this.model, timeoutMs: this.timeoutMs, maxOutputTokens: this.maxOutputTokens, maxRetries: this.client.maxRetries, streaming: true });
   }
 
-  async generate(input: AiPlannerInput, context?: { generationId: string; tripId: string }): Promise<AiPlannerOutput> {
+  async generate(input: AiPlannerInput, context?: AiPlannerContext): Promise<AiPlannerOutput> {
+    return withPlannerTrace(this.config, context ?? { generationId: randomUUID(), tripId: 'standalone' }, () => this.executeGenerate(input, context));
+  }
+
+  private async executeGenerate(input: AiPlannerInput, context?: AiPlannerContext): Promise<AiPlannerOutput> {
     const startedAt = Date.now();
     const controller = new AbortController();
-    const deadline = setTimeout(() => controller.abort(), this.timeoutMs);
+    const deadlineMs = Math.min(startedAt + this.timeoutMs, context?.deadlineMs ?? Infinity);
+    const deadline = setTimeout(() => controller.abort(), Math.max(0, deadlineMs - startedAt));
     let responseId: string | undefined;
     let phase = 'connecting';
     let lastEventAt = startedAt;
@@ -123,15 +71,19 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
         input.days.map((day) => day.date),
       );
       const request = buildPlannerUserInput(input);
+      let correctionIds: string[] = [];
       const runPass = async (
-        pass: 'generate' | 'review',
+        pass: 'generate' | 'review' | 'repair',
         messages: Array<{ role: 'system' | 'user'; content: string }>,
       ): Promise<AiPlannerOutput> => {
         writeStructuredLog('info', 'ai.planner.prompt', {
-          ...context, version: AI_PLANNER_PROMPT_VERSION, model: this.model,
+          generationId: context?.generationId, tripId: context?.tripId, version: AI_PLANNER_PROMPT_VERSION, model: this.model,
           timeoutMs: this.timeoutMs, maxOutputTokens: this.maxOutputTokens, phase: pass,
         });
         const callStartedAt = Date.now();
+        let rawOutputText = '';
+        let rawTextTruncated = false;
+        tracePlanner(`${pass}.request`, { messages, promptVersion: AI_PLANNER_PROMPT_VERSION, model: this.model, reasoning: 'not_explicitly_set', maxOutputTokens: this.maxOutputTokens, toolChoice: pass === 'generate' ? 'required' : 'auto' });
         let callModel = this.model;
         let webSearchCalls = 0;
         let callUsage: OpenAI.Responses.ResponseUsage | undefined;
@@ -145,7 +97,7 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
             tool_choice: pass === 'generate' ? 'required' : 'auto',
             include: ['web_search_call.action.sources'],
             input: messages,
-            text: { format: zodTextFormat(schema, 'trip_itinerary') },
+            text: { format: zodTextFormat(pass !== 'generate' && correctionIds.length ? createCorrectionSchema(input, correctionIds) : schema, 'trip_itinerary') },
           }, { signal: controller.signal });
           stream.on('event', (event) => {
             lastEventAt = Date.now();
@@ -155,19 +107,25 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
               const snapshot = event.response;
               callResponseId = snapshot.id;
               if (snapshot.usage) callUsage = snapshot.usage;
-            if (snapshot.model) callModel = snapshot.model;
-            if (snapshot.status) callStatus = snapshot.status;
+              if (snapshot.model) callModel = snapshot.model;
+              if (snapshot.status) callStatus = snapshot.status;
             }
             if (event.type === 'response.created') responseId = event.response.id;
             if (event.type === 'response.in_progress') phase = passPhase('planning');
             if (event.type.startsWith('response.web_search_call.')) phase = passPhase('web_search');
             if (event.type === 'response.web_search_call.completed') { completedSearches += 1; webSearchCalls += 1; }
-            if (event.type === 'response.output_text.delta') phase = passPhase('writing');
+            if (event.type === 'response.output_text.delta') {
+              phase = passPhase('writing');
+              if (plannerTraceEnabled()) {
+                if (rawOutputText.length + event.delta.length <= 256 * 1024) rawOutputText += event.delta;
+                else rawTextTruncated = true;
+              }
+            }
             if (event.type === 'response.completed') phase = passPhase('completed');
             if (phase !== previousPhase || event.type === 'response.web_search_call.completed' || lastEventAt - lastProgressLogAt >= 15_000) {
               lastProgressLogAt = lastEventAt;
               writeStructuredLog('info', 'ai.planner.progress', {
-                ...context, responseId, model: this.model, phase, pass, streamEvent: event.type,
+                generationId: context?.generationId, tripId: context?.tripId, responseId, model: this.model, phase, pass, streamEvent: event.type,
                 elapsedMs: lastEventAt - startedAt, completedSearches,
               });
             }
@@ -178,6 +136,14 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
           webSearchCalls = Math.max(webSearchCalls, response.output.filter((item) => item.type === 'web_search_call').length);
           callStatus = response.status ?? 'unknown';
           callUsage = response.usage ?? callUsage;
+          tracePlanner(`${pass}.response`, () => ({
+            rawOutputText: response.output.flatMap((item) => item.type === 'message' ? item.content.flatMap((part) => part.type === 'output_text' ? [part.text] : []) : []).join(''),
+            parsed: response.output_parsed ?? null, responseId: callResponseId, status: callStatus, model: callModel,
+            reasoning: response.reasoning ? { effort: response.reasoning.effort } : null,
+            elapsedMs: Date.now() - callStartedAt,
+            webSearchCalls, searches: response.output.filter((item) => item.type === 'web_search_call'),
+            usageRef: { event: 'ai.planner.call_usage', generationId: context?.generationId ?? null, pass, responseId: callResponseId },
+          }));
           if (pass === 'generate') {
             // Compact discovery metadata, not evidence of opening hours or reservation availability.
             for (const item of response.output) {
@@ -187,11 +153,11 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
             }
           }
           writeStructuredLog('info', 'ai.planner.web_search', {
-            ...context, responseId, pass,
+            generationId: context?.generationId, tripId: context?.tripId, responseId, pass,
             calls: response.output.filter((item) => item.type === 'web_search_call').length,
           });
           writeStructuredLog('info', 'ai.planner.response', {
-            ...context, responseId, pass, status: response.status, maxOutputTokens: this.maxOutputTokens,
+            generationId: context?.generationId, tripId: context?.tripId, responseId, pass, status: response.status, maxOutputTokens: this.maxOutputTokens,
             usage: response.usage, incompleteDetails: response.incomplete_details,
           });
           if (response.status === 'incomplete') throw new AiPlannerError(
@@ -204,48 +170,94 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
             throw new AiPlannerError('refused', { responseId, pass });
           }
           if (!response.output_parsed) throw new AiPlannerError('invalid_output', { responseId, pass });
+          if (pass !== 'generate' && correctionIds.length && !createCorrectionSchema(input, correctionIds).safeParse(response.output_parsed).success) throw new AiPlannerError('invalid_output', { issue: 'correction_schema' });
           return { days: response.output_parsed.days };
+        } catch (error) {
+          tracePlanner(`${pass}.failure`, { rawOutputText, rawTextTruncated, responseId: callResponseId, status: callStatus,
+            errorName: error instanceof Error ? error.name : 'UnknownError', reason: error instanceof AiPlannerError ? error.reason : 'provider_or_parse_failure',
+            usageRef: { event: 'ai.planner.call_usage', generationId: context?.generationId ?? null, pass, responseId: callResponseId },
+          });
+          throw error;
         } finally {
           usage.inputTokens += callUsage?.input_tokens ?? 0;
           usage.outputTokens += callUsage?.output_tokens ?? 0;
           const call = { pass, responseId: callResponseId, status: callStatus, usage: callUsage ?? null, model: callModel, webSearchCalls, elapsedMs: Date.now() - callStartedAt };
           calls.push(call);
           writeStructuredLog('info', 'ai.planner.call_usage', {
-            ...context, ...call, usageKnown: Boolean(callUsage),
+            generationId: context?.generationId, tripId: context?.tripId, ...call, usageKnown: Boolean(callUsage),
             // Pricing depends on model, cached tokens, reasoning tokens and search usage; never invent a charge.
             cost: null,
           });
         }
       };
 
-      const draft = await runPass('generate', [
+      let draft = await runPass('generate', [
         { role: 'system', content: buildPlannerSystemPrompt() },
         { role: 'user', content: JSON.stringify(request) },
       ]);
-      const draftIssues = validateAiPlan(draft, input);
-      writeStructuredLog('info', 'ai.planner.validation', { ...context, pass: 'generate', issues: draftIssues });
-      const remainingMs = this.timeoutMs - (Date.now() - startedAt);
+      const assess = async (plan: AiPlannerOutput, identities?: PlanValidationContext['identities']): Promise<PlanAssessment> => {
+        controller.signal.throwIfAborted();
+        return context?.assess ? context.assess(plan, { signal: controller.signal, deadlineMs, identities }) : { issues: [], resolvedVisits: [] };
+      };
+      let structuralIssues = validateAiPlan(draft, input);
+      let draftAssessment: PlanAssessment = structuralIssues.some((i) => i.issue !== 'overlap') ? { issues: [], resolvedVisits: [] } : await assess(draft);
+      if (context?.correctTimes) {
+        const corrected = await context.correctTimes(draft, draftAssessment, { signal: controller.signal, deadlineMs });
+        draft = corrected.plan; draftAssessment = corrected.assessment; structuralIssues = validateAiPlan(draft, input);
+      }
+      const draftIssues = [...structuralIssues, ...draftAssessment.issues.filter((issue) => issue.severity === 'error')];
+      writeStructuredLog('info', 'ai.planner.validation', { generationId: context?.generationId, tripId: context?.tripId, pass: 'generate', issues: draftIssues.map(publicIssue) });
+      tracePlanner('generate.validation', { issues: draftIssues });
+      const remainingMs = deadlineMs - Date.now();
       const reviewBudgetMs = Math.min(30_000, Math.ceil(this.timeoutMs * 0.2));
       if (draftIssues.length === 0 && remainingMs < reviewBudgetMs) {
-        writeStructuredLog('info', 'ai.planner.review_skipped', { ...context, remainingMs, reviewBudgetMs });
+        tracePlanner('review.selection', { selected: 'generate', reason: 'insufficient_remaining_time', remainingMs, reviewBudgetMs });
+        writeStructuredLog('info', 'ai.planner.review_skipped', { generationId: context?.generationId, tripId: context?.tripId, remainingMs, reviewBudgetMs });
         return { ...draft, usage };
       }
+      const semanticReview = Boolean(input.additionalRequests?.trim());
+      const needsRepair = draftIssues.length > 0 || draftAssessment.issues.some((issue) => issue.severity === 'review');
+      if (context?.assess && !needsRepair && !semanticReview) {
+        tracePlanner('review.selection', { selected: 'generate', reason: 'no_issues_or_semantic_request', fallback: false });
+        return { ...draft, usage };
+      }
+      if (context?.assess && remainingMs <= 1_000) throw new AiPlannerError('timeout', { issue: 'insufficient_repair_budget', draftIssues });
+      const correctionPass = context?.assess && needsRepair ? 'repair' : 'review';
+      correctionIds = draftAssessment.resolvedVisits.flatMap((r) => r.visitId ? [r.visitId] : []);
       try {
-        const reviewed = await runPass('review', [
+        const rawReviewed = await runPass(correctionPass, [
           { role: 'system', content: `${buildPlannerSystemPrompt()}\n\n${AI_PLANNER_REVIEW_SYSTEM_PROMPT}` },
-          { role: 'user', content: JSON.stringify({ request, draft: { days: draft.days }, validationIssues: draftIssues, searchContext }) },
+          { role: 'user', content: JSON.stringify({ request, draft: { days: draft.days }, ...(correctionIds.length ? { visitIdentities: draftAssessment.resolvedVisits.map(({ date, visitIndex, visitId, place }) => ({ date, visitIndex, visitId, googlePlaceId: place?.googlePlaceId ?? null })) } : {}), ...compactValidationContext([...structuralIssues, ...draftAssessment.issues], draftAssessment.resolvedVisits), semanticReview: input.additionalRequests, searchContext }) },
         ]);
-        const reviewIssues = validateAiPlan(reviewed, input);
-        writeStructuredLog('info', 'ai.planner.validation', { ...context, draftIssues, reviewIssues });
-        if (reviewIssues.length > 0) throw new AiPlannerError('invalid_output', { pass: 'review', issues: reviewIssues });
+        const correction = correctionIds.length ? interpretCorrection(rawReviewed, draft, draftAssessment, input) : null;
+        const reviewed = correction?.plan ?? rawReviewed;
+        const reviewStructuralIssues = [...validateAiPlan(reviewed, input), ...(correction?.issues ?? [])];
+        const reviewAssessment = reviewStructuralIssues.length ? { issues: [], resolvedVisits: [] } : await assess(reviewed, correction?.identities);
+        tracePlanner('correction.identities', { identities: correction?.identities ?? [], issues: correction?.issues ?? [] });
+        tracePlanner('correction.assessment_comparison', compareAssessments(draftAssessment, reviewAssessment));
+        const reviewIssues: PlanValidationIssue[] = [...reviewStructuralIssues, ...reviewAssessment.issues.filter((issue) => issue.severity === 'error')];
+        // A localized repair must not silently rewrite unrelated dates. Free-form requests may span dates.
+        if (context?.assess && !semanticReview) {
+          const affected = new Set([...draftIssues, ...draftAssessment.issues.filter((issue) => issue.severity === 'review')].map((issue) => issue.date));
+          for (const day of draft.days) if (!affected.has(day.date) && JSON.stringify(day) !== JSON.stringify(reviewed.days.find((d) => d.date === day.date))) {
+            reviewIssues.push({ issue: 'UNRELATED_DAY_CHANGED', date: day.date });
+          }
+        }
+        if (correctionPass === 'repair') tracePlanner('repair.validation', { issues: reviewIssues, assessment: reviewAssessment });
+        tracePlanner('review.validation', { issues: reviewIssues, draftIssues, assessment: reviewAssessment });
+        tracePlanner('compare.generate_review', () => comparePlans(debugPlan(draft), debugPlan(reviewed), input.days.map((day) => day.date)));
+        writeStructuredLog('info', 'ai.planner.validation', { generationId: context?.generationId, tripId: context?.tripId, draftIssues: draftIssues.map(publicIssue), reviewIssues: reviewIssues.map(publicIssue) });
+        if (reviewIssues.length > 0) throw new AiPlannerError('invalid_output', { pass: correctionPass, issues: reviewIssues });
         writeStructuredLog('info', 'ai.planner.review_accepted', {
-          ...context, repairedDraft: draftIssues.length > 0,
+          generationId: context?.generationId, tripId: context?.tripId, repairedDraft: draftIssues.length > 0,
           changedDayCount: reviewed.days.filter((day) => JSON.stringify(day) !== JSON.stringify(draft.days.find((candidate) => candidate.date === day.date))).length,
         });
+        tracePlanner('review.selection', { selected: correctionPass, fallback: false });
         return { ...reviewed, usage };
       } catch (reviewError) {
+        tracePlanner('review.selection', { selected: draftIssues.length === 0 ? 'generate' : null, fallback: draftIssues.length === 0, reason: reviewError instanceof AiPlannerError ? reviewError.reason : 'provider_failure', draftIssues });
         writeStructuredLog('warn', 'ai.planner.review_fallback', {
-          ...context, draftValid: draftIssues.length === 0,
+          generationId: context?.generationId, tripId: context?.tripId, draftValid: draftIssues.length === 0,
           reason: reviewError instanceof AiPlannerError ? reviewError.reason : 'provider_failure',
           errorName: reviewError instanceof Error ? reviewError.name : typeof reviewError,
         });
@@ -262,7 +274,7 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
       }
       const timedOut = controller.signal.aborted || error instanceof OpenAI.APIConnectionTimeoutError;
       const details = {
-        ...context, ...providerErrorDetails(error), responseId, model: this.model, phase,
+        generationId: context?.generationId, tripId: context?.tripId, ...providerErrorDetails(error), responseId, model: this.model, phase,
         timeoutMs: this.timeoutMs, elapsedMs: Date.now() - startedAt,
         lastEventAgoMs: Date.now() - lastEventAt, completedSearches, calls,
       };
@@ -288,4 +300,18 @@ function providerErrorDetails(error: unknown): Record<string, unknown> {
       ? candidate.request_id
       : typeof candidate.requestId === 'string' ? candidate.requestId : undefined,
   };
+}
+
+function publicIssue(issue: PlanValidationIssue) { return { issue: issue.issue, date: issue.date, visitIndex: issue.visitIndex }; }
+
+/** Remove repeated provider presentation data; keep IDs, periods and actual route evidence. */
+function compactValidationContext(issues: PlanValidationIssue[], resolvedVisits: PlanAssessment['resolvedVisits']) {
+  const compact = (value: unknown, issueEvidence: boolean): unknown => {
+    if (Array.isArray(value)) return value.map((item: unknown) => compact(item, issueEvidence));
+    if (!value || typeof value !== 'object') return value;
+    return Object.fromEntries(Object.entries(value).filter(([key]) => !['weekdayDescriptions', 'openNow', 'nextOpenTime'].includes(key)
+      && !(issueEvidence && ['regularOpeningHours', 'address', 'latitude', 'longitude'].includes(key)))
+      .map(([key, item]) => [key, compact(item, issueEvidence)]));
+  };
+  return { validationIssues: compact(issues, true), resolvedVisits: compact(resolvedVisits, false) };
 }

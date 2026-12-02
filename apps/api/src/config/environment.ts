@@ -119,6 +119,12 @@ export function validateEnvironment(
   if (typeof deploymentStage !== 'string' || deploymentStage.length === 0) {
     throw new Error('DEPLOYMENT_STAGE must be a non-empty string');
   }
+  const debugFlag = environment.AI_PLANNER_DEBUG_ENABLED ?? false;
+  if (![true, false, 'true', 'false'].includes(debugFlag as boolean | string)) throw new Error('AI_PLANNER_DEBUG_ENABLED must be true or false');
+  const debugEnabled = debugFlag === true || debugFlag === 'true';
+  if (debugEnabled && !['local', 'dev', 'test'].includes(deploymentStage)) throw new Error('AI planner debug is restricted to local, dev and test');
+  const debugRetentionHours = positiveInteger(environment.AI_PLANNER_DEBUG_RETENTION_HOURS ?? 24, 'AI_PLANNER_DEBUG_RETENTION_HOURS');
+  if (debugRetentionHours > 168) throw new Error('AI planner debug retention must not exceed 168 hours');
   if (deploymentStage === 'prod' && billingProvider === BillingProvider.Mock) {
     throw new Error('BILLING_PROVIDER=mock is not allowed in prod');
   }
@@ -142,6 +148,9 @@ export function validateEnvironment(
     PHOTO_STORAGE_PROVIDER: photoStorageProvider,
     BILLING_PROVIDER: billingProvider,
     DEPLOYMENT_STAGE: deploymentStage,
+    AI_PLANNER_DEBUG_ENABLED: debugEnabled,
+    AI_PLANNER_DEBUG_DIRECTORY: environment.AI_PLANNER_DEBUG_DIRECTORY ?? '.data/ai-planner-debug',
+    AI_PLANNER_DEBUG_RETENTION_HOURS: debugRetentionHours,
     PHOTO_LOCAL_DIRECTORY: environment.PHOTO_LOCAL_DIRECTORY ?? '.data/photos',
     API_PUBLIC_URL: environment.API_PUBLIC_URL ?? `http://localhost:${port}`,
     PORT: port,

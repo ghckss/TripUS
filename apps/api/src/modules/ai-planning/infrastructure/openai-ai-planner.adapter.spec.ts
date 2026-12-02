@@ -1,3 +1,7 @@
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 
 import * as logs from '../../../common/http/json-logger';
@@ -59,10 +63,10 @@ const plannerInput: AiPlannerInput = {
   trip: { title: 'Paris', destination: '프랑스', regions: [], timezone: 'Europe/Paris', startDate: '2026-12-01', endDate: '2026-12-07', startPoint: null, endPoint: null, lodgings: [] },
   places: [], days: [{ date, startLodging: null, endLodging: null }],
 };
-function streamingFixture() {
+function streamingFixture(debug: Record<string, unknown> = {}) {
   const adapter = new OpenAiPlannerAdapter(new ConfigService({
     OPENAI_API_KEY: 'test-key', OPENAI_TIMEOUT_MS: 1000, OPENAI_MAX_RETRIES: 0,
-    OPENAI_MODEL: 'gpt-4.1-mini', OPENAI_MAX_OUTPUT_TOKENS: 20000,
+    OPENAI_MODEL: 'gpt-4.1-mini', OPENAI_MAX_OUTPUT_TOKENS: 20000, ...debug,
   }));
   const client = (adapter as unknown as { client: { responses: { stream: (...args: unknown[]) => unknown } } }).client;
   const on = vi.fn();
@@ -75,6 +79,46 @@ function streamingFixture() {
 }
 
 describe('web-backed streaming generation', () => {
+  it('captures exact inputs, raw JSON, parsing and validation without duplicating usage or hidden reasoning', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'tripus-adapter-trace-'));
+    try {
+      const generationId = randomUUID();
+      const { adapter, finalResponse } = streamingFixture({ AI_PLANNER_DEBUG_ENABLED: true, AI_PLANNER_DEBUG_DIRECTORY: root });
+      const output = { days: [{ date, visits: [visit] }] };
+      finalResponse.mockResolvedValue({ id: 'response-debug', status: 'completed', model: 'actual-model', reasoning: { effort: 'medium' },
+        output: [{ type: 'reasoning', encrypted_content: 'hidden-internal-data' }, { type: 'web_search_call', action: { type: 'search', query: 'hours', sources: [{ url: 'https://example.com' }] } },
+          { type: 'message', content: [{ type: 'output_text', text: JSON.stringify(output) }] }],
+        output_parsed: output, usage: { input_tokens: 10, output_tokens: 20 } });
+      await adapter.generate(plannerInput, { generationId, tripId: 'trip' });
+      const files = readdirSync(join(root, generationId)).map((name) => readFileSync(join(root, generationId, name), 'utf8'));
+      const response = JSON.parse(files.find((text) => text.includes('"stage": "generate.response"'))!) as unknown;
+      expect(response).toMatchObject({ data: { rawOutputText: JSON.stringify(output), parsed: output, model: 'actual-model', reasoning: { effort: 'medium' }, usageRef: { event: 'ai.planner.call_usage' } } });
+      const all = files.join('');
+      expect(all).toContain('"generate.request"');
+      expect(all).toContain('"review.request"');
+      expect(all).toContain('"generate.validation"');
+      expect(all).toContain('"compare.generate_review"');
+      expect(all).not.toContain('hidden-internal-data');
+      expect(all).not.toContain('input_tokens');
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  });
+
+  it('retains partial raw text when SDK parsing fails without changing the failure policy', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'tripus-parse-trace-'));
+    try {
+      const generationId = randomUUID();
+      const { adapter, on, finalResponse } = streamingFixture({ AI_PLANNER_DEBUG_ENABLED: true, AI_PLANNER_DEBUG_DIRECTORY: root });
+      finalResponse.mockImplementation(() => {
+        const listener = on.mock.calls[0]![1] as (event: unknown) => void;
+        listener({ type: 'response.output_text.delta', delta: '{"days":[' });
+        throw new SyntaxError('malformed JSON');
+      });
+      await expect(adapter.generate(plannerInput, { generationId, tripId: 'trip' })).rejects.toMatchObject({ reason: 'provider_failure' });
+      const file = readdirSync(join(root, generationId)).find((name) => name.includes('generate.failure'))!;
+      expect(JSON.parse(readFileSync(join(root, generationId, file), 'utf8')) as unknown).toMatchObject({ data: { rawOutputText: '{"days":[', errorName: 'SyntaxError' } });
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  });
+
   it('requires live search and JSON output with a shared cancellation deadline', async () => {
     const { adapter, stream } = streamingFixture();
     expect(await adapter.generate(plannerInput)).toMatchObject({ usage: { inputTokens: 20, outputTokens: 40 } });
@@ -252,4 +296,69 @@ describe('request-aware plan validity', () => {
   it('does not count app-managed lodging or airport visits as tourism', () => {
     expect(validateAiPlan({ days: [{ date, visits: [{ ...visit, savedPlaceId }] }] }, { ...plannerInput, places: [{ id: savedPlaceId, name: 'Hotel', address: null, latitude: 0, longitude: 0, tag: 'lodging', preference: 'normal', note: null }], trip: { ...plannerInput.trip, lodgings: [{ savedPlaceId, name: 'Hotel', address: null, latitude: 0, longitude: 0 }] } })).toContainEqual({ issue: 'boundary_visit', date, visitIndex: 0 });
   });
+});
+
+describe('resolved validation and bounded repair', () => {
+  it('accepts server-side usage metadata while validating the AI days schema', () => {
+    expect(validateAiPlan({ days: [{ date, visits: [visit] }], usage: { inputTokens: 1, outputTokens: 2 } }, plannerInput)).toEqual([]);
+  });
+  const context = (assess: NonNullable<import('../domain/ai-planner.port').AiPlannerContext['assess']>) => ({ generationId: 'test',tripId:'trip',assess });
+  it('passes real-place errors to repair and revalidates the result', async () => {
+    const {adapter,stream}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+    const assess=vi.fn().mockResolvedValueOnce({issues:[{issue:'OUTSIDE_OPENING_HOURS',severity:'error',date,visitIndex:0}],resolvedVisits:[]}).mockResolvedValueOnce({issues:[],resolvedVisits:[]});
+    await adapter.generate(plannerInput,context(assess));
+    expect(assess).toHaveBeenCalledTimes(2);expect(stream).toHaveBeenCalledTimes(2);
+    const request=stream.mock.calls[1]![0] as {input:Array<{content:string}>};
+    expect(JSON.parse(request.input[1]!.content)).toMatchObject({validationIssues:[{issue:'OUTSIDE_OPENING_HOURS'}],semanticReview:plannerInput.additionalRequests});
+  });
+  it('never adopts a repair with new errors or falls back to an invalid draft', async () => {
+    const {adapter,stream}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+    const assess=vi.fn().mockResolvedValueOnce({issues:[{issue:'DUPLICATE_RESOLVED_PLACE',severity:'error',date}],resolvedVisits:[]}).mockResolvedValueOnce({issues:[{issue:'MISSING_MEAL',severity:'error',date}],resolvedVisits:[]});
+    await expect(adapter.generate(plannerInput,context(assess))).rejects.toMatchObject({reason:'invalid_output'});
+    expect(stream).toHaveBeenCalledTimes(2);
+  });
+  it('falls back only to a draft already valid against resolved metadata', async () => {
+    const {adapter,finalResponse}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+    finalResponse.mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[visit]}]},usage:{input_tokens:1,output_tokens:2}}).mockRejectedValueOnce(new Error('transport'));
+    const assess=vi.fn().mockResolvedValue({issues:[],resolvedVisits:[]});
+    await expect(adapter.generate(plannerInput,context(assess))).resolves.toMatchObject({days:[{date,visits:[visit]}],usage:{inputTokens:1,outputTokens:2}});
+  });
+  it('skips full review when objective validation is clear and there is no semantic request', async () => {
+    const {adapter,stream}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+    await adapter.generate({...plannerInput,additionalRequests:null},context(()=>Promise.resolve({issues:[],resolvedVisits:[]})));
+    expect(stream).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('localized correction boundaries', () => {
+  it('rejects changes to an unrelated healthy date during objective-only repair', async () => {
+    const nextDate='2026-12-04';
+    const {adapter,finalResponse}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+    const original={days:[{date,visits:[visit]},{date:nextDate,visits:[visit]}]};
+    finalResponse.mockResolvedValueOnce({status:'completed',output:[],output_parsed:original}).mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[original.days[0],{date:nextDate,visits:[{...visit,startTime:'12:00'}]}]}});
+    const assess=vi.fn().mockResolvedValueOnce({issues:[{issue:'OUTSIDE_OPENING_HOURS',severity:'error',date}],resolvedVisits:[]}).mockResolvedValueOnce({issues:[],resolvedVisits:[]});
+    const input={...plannerInput,additionalRequests:null,days:[...plannerInput.days,{date:nextDate,startLodging:null,endLodging:null}]};
+    await expect(adapter.generate(input,{generationId:'test',tripId:'trip',assess})).rejects.toMatchObject({reason:'invalid_output'});
+  });
+});
+
+describe('time correction and identity-aware correction integration', () => {
+ it.each([false,true])('keeps semantic Review policy after successful server correction: additional request %s', async (semantic) => {
+  const {adapter,stream,finalResponse}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+  const corrected={days:[{date,visits:[{...visit,startTime:'13:00'}]}]};
+  const resolvedVisits=[{date,visitIndex:0,visitId:'one',place:{googlePlaceId:'real',name:visit.placeName,latitude:25,longitude:121}}];
+  const assess=vi.fn().mockResolvedValue({issues:[],resolvedVisits});
+  const correctTimes=vi.fn().mockResolvedValue({plan:corrected,assessment:{issues:[],resolvedVisits}});
+  finalResponse.mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[visit]}]}}).mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[{...corrected.days[0]!.visits[0],sourceVisitId:'one',placeAction:'preserve',requestEvidence:null}]}]}});
+  const result=await adapter.generate({...plannerInput,additionalRequests:semantic?'자연 중심':null},{generationId:'test',tripId:'trip',assess,correctTimes});
+  expect(correctTimes).toHaveBeenCalledTimes(1);expect(stream).toHaveBeenCalledTimes(semantic?2:1);
+  expect(result.days[0]!.visits[0]!.startTime).toBe('13:00');
+  if(semantic) expect(assess).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({identities:[{date,visitIndex:0,sourceVisitId:'one',action:'preserve'}]}));
+ });
+ it('rejects a missing correction identity instead of accepting a parseable plan', async()=>{
+  const {adapter,stream}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+  const assess=vi.fn().mockResolvedValue({issues:[{issue:'PLACE_MATCH_FAILED',severity:'error',date,visitIndex:0}],resolvedVisits:[{date,visitIndex:0,visitId:'one',place:null}]});
+  await expect(adapter.generate(plannerInput,{generationId:'test',tripId:'trip',assess})).rejects.toMatchObject({reason:'invalid_output'});
+  expect(stream).toHaveBeenCalledTimes(2);expect(assess).toHaveBeenCalledTimes(1);
+ });
 });

@@ -113,7 +113,7 @@ export class AiPlanningJobsService {
     const job = await this.jobs.findOneBy({ id: jobId, ownerId });
     if (!job) return;
     try {
-      const result = await this.planning.generate(job.tripId, job.request, job.targetDate ?? undefined);
+      const result = await this.planning.generate(job.tripId, job.request, job.targetDate ?? undefined, job.id);
       job.status = result.status === AiPlanGenerationStatus.Generated
         ? AiPlanGenerationJobStatus.Generated
         : result.status === AiPlanGenerationStatus.Conflict

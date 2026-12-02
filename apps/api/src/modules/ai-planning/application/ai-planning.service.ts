@@ -1,8 +1,17 @@
+import { correctPlanTimes } from './plan-time-corrector';
+import type { PlanValidationContext } from '../domain/plan-validation';
+import { PlanAssessor } from './plan-assessor';
+import type { PlanAssessment, ResolvedVisit } from '../domain/plan-validation';
+import { ROUTES_PORT, type RoutesPort } from '../../routes/domain/routes.port';
+import { validateAiPlan } from '../domain/ai-plan-schema';
+import { ConfigService } from '@nestjs/config';
+import { tracePlanner, withPlannerTrace } from '../debug/planner-trace';
+import { debugPlan, observeTimeGaps } from '../debug/planner-comparison';
 import { isGenericActivityName } from '../domain/ai-planner-place';
 export { isGenericActivityName } from '../domain/ai-planner-place';
 import { randomUUID } from 'node:crypto';
 
-import { BadRequestException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
@@ -64,6 +73,8 @@ export class AiPlanningService {
     @Inject(AiPlanningRateLimiter) private readonly rateLimiter: AiPlanningRateLimiter,
     @Inject(EntitlementsService) private readonly entitlements: EntitlementsService,
     @Inject(PLACE_SEARCH_PORT) private readonly placeSearch: PlaceSearchPort,
+    @Optional() private readonly debugConfig: ConfigService = new ConfigService(),
+    @Optional() @Inject(ROUTES_PORT) private readonly routing?: RoutesPort,
   ) {}
 
   async getLatestRequest(tripId: string): Promise<LatestAiPlanRequestResponseDto> {
@@ -103,8 +114,15 @@ export class AiPlanningService {
     return this.generate(tripId, normalizeLatestAiPlanRequest(trip.latestAiPlanRequest) ?? defaultAiPlanRequest(), date);
   }
 
-  async generate(tripId: string, request: GenerateAiPlanDto, targetDate?: string): Promise<GenerateAiPlanResponseDto> {
+  async generate(tripId: string, request: GenerateAiPlanDto, targetDate?: string, jobId?: string): Promise<GenerateAiPlanResponseDto> {
     const generationId = randomUUID();
+    return withPlannerTrace(this.debugConfig, { generationId, tripId }, () => {
+      tracePlanner('job.link', { jobId: jobId ?? null, generationId });
+      return this.executeGenerate(tripId, request, generationId, targetDate);
+    });
+  }
+
+  private async executeGenerate(tripId: string, request: GenerateAiPlanDto, generationId: string, targetDate?: string): Promise<GenerateAiPlanResponseDto> {
     const startedAt = performance.now();
     this.rateLimiter.assertAllowed(this.identity.getCurrentUserId());
     await this.entitlements.assertCanGenerateAiPlan();
@@ -143,6 +161,8 @@ export class AiPlanningService {
       .filter((day) => !targetDate || day.date === targetDate);
     let createdRecommendationEntities: SavedPlaceEntity[] = [];
     let stage = 'preparing';
+    const deadlineMs = Date.now() + this.debugConfig.get<number>('OPENAI_TIMEOUT_MS', 600_000);
+    const signal = AbortSignal.timeout(Math.max(1, deadlineMs - Date.now()));
     this.executionStatuses.set(tripId, {
       generationId,
       status: AiPlanExecutionStatus.Running,
@@ -183,7 +203,42 @@ export class AiPlanningService {
         days,
       };
       stage = 'initial_generation';
-      const output = normalizeVisitOrder(await this.planner.generate(plannerInput, { generationId, tripId }));
+      tracePlanner('server.input', { plannerInput, targetDate: targetDate ?? null, current, locked, removedPlaceholderIds: invalidAiPlaceholders.map((place) => place.id) });
+      const assessor = new PlanAssessor(plannerInput, this.placeSearch, this.routing, new Map(places.map((place) => [place.id, {
+        googlePlaceId: place.googlePlaceId ?? '', name: place.name, address: place.address,
+        latitude: place.latitude, longitude: place.longitude, primaryType: null,
+      }])));
+      const assessments = new Map<string, PlanAssessment>();
+      const assess = async (plan: AiPlannerOutput, context: PlanValidationContext) => {
+        const key = JSON.stringify(plan.days);
+        let result = assessments.get(key);
+        if (!result) { result = await assessor.assess(plan, context); assessments.set(key, result); }
+        return result;
+      };
+      const selected = await this.planner.generate(plannerInput, { generationId, tripId, assess, deadlineMs,
+        correctTimes: (plan, assessment, context) => correctPlanTimes(plan, assessment, plannerInput, assess, context, locked.flatMap((p) => {
+          if (!p.date || !p.scheduledTime) return [];
+          const [hour, minute] = p.scheduledTime.split(':').map(Number);
+          const start = hour! * 60 + minute!;
+          return [{ date: p.date, start, end: start + Math.max(1, p.durationMinutes ?? 0) }];
+        })),
+      });
+      const structuralIssues = validateAiPlan(selected, plannerInput);
+      if (structuralIssues.length) throw new AiPlannerError('invalid_output', { issues: structuralIssues });
+      const finalAssessment = await assess(selected, { signal, deadlineMs });
+      const errors = finalAssessment.issues.filter((issue) => issue.severity === 'error');
+      if (errors.length) throw new AiPlannerError('invalid_output', { issues: errors });
+      signal.throwIfAborted();
+      tracePlanner('server.before_processing', { days: selected.days });
+      const output = normalizeVisitOrder(selected);
+      const orderedResolved = output.days.flatMap((day) => day.visits.map((visit, visitIndex) => ({
+        ...finalAssessment.resolvedVisits.find((resolved) => resolved.date === day.date && selected.days.find((d) => d.date === day.date)?.visits[resolved.visitIndex] === visit)!,
+        date: day.date, visitIndex,
+      })));
+      tracePlanner('server.normalized', { days: output.days });
+      tracePlanner('routes.observation', () => ({
+        status: this.routing ? 'validated_before_save' : 'provider_unavailable', timeAdjustment: 'not_performed', gaps: observeTimeGaps(debugPlan(output)),
+      }));
       writeStructuredLog('info', 'ai.generation.output_received', {
         generationId, tripId,
         receivedDayCount: output.days.length,
@@ -195,7 +250,9 @@ export class AiPlanningService {
       const materialized = await this.materializeVisits(
         trip.id, trip.destination, output.days, places,
         new Set(planningPlaces.map((place) => place.id)), validDates, lockedIds,
+        orderedResolved,
       );
+      tracePlanner('server.materialized', materialized);
       createdRecommendationEntities = materialized.created;
       writeStructuredLog('info', 'ai.generation.visits_materialized', {
         generationId, tripId,
@@ -203,11 +260,13 @@ export class AiPlanningService {
         createdPlaceCount: materialized.created.length,
         unresolved: materialized.unresolved,
       });
+      signal.throwIfAborted();
       stage = 'saving';
       const placementsWithLodging = addLodgingEndpoints(
         mergeLockedPlacements(locked, materialized.placements),
         days,
       );
+      tracePlanner('server.postprocessing', { before: materialized.placements, locked, after: placementsWithLodging, dayLodgings: days });
       const persistedPlacements = placementsWithLodging.map((placement) => ({
         savedPlaceId: placement.savedPlaceId,
         date: placement.date,
@@ -219,10 +278,12 @@ export class AiPlanningService {
         ...(placement.travelMethod !== undefined ? { travelMethod: placement.travelMethod } : {}),
         ...(placement.travelDurationMinutes !== undefined ? { travelDurationMinutes: placement.travelDurationMinutes } : {}),
       }));
+      tracePlanner('server.save_input', { items: persistedPlacements, activities: [], targetDate: targetDate ?? null });
       const result = targetDate
         ? await this.itineraries.replaceDay(tripId, targetDate, persistedPlacements, ItinerarySource.Ai, [])
         : await this.itineraries.replace(tripId, persistedPlacements, ItinerarySource.Ai, []);
       const finalItinerary = result.itinerary;
+      tracePlanner('server.final', { status: result.status, conflicts: result.conflicts, itinerary: finalItinerary });
       if (result.status === ItineraryUpdateStatus.Updated) {
         await this.applyMissingPlaceDescriptions(places, output.days);
         await this.entitlements.recordSuccessfulAiGeneration();
@@ -263,12 +324,13 @@ export class AiPlanningService {
         failureReason: null,
       };
     } catch (error) {
-      const reason = error instanceof AiPlannerError ? error.reason : 'provider_failure';
+      const reason = error instanceof AiPlannerError ? error.reason : signal.aborted ? 'timeout' : 'provider_failure';
+      tracePlanner('server.failure', { stage, reason, details: error instanceof AiPlannerError ? error.details : null });
       // Write before cleanup so a cleanup failure cannot hide the original reason.
       writeStructuredLog('error', 'ai.generation.failed', {
         generationId, tripId, stage, reason,
         durationMs: Math.round(performance.now() - startedAt),
-        ...(error instanceof AiPlannerError ? { details: error.details } : {
+        ...(error instanceof AiPlannerError ? { details: { issue: error.details.issue, calls: error.details.calls, issueCount: Array.isArray(error.details.issues) ? error.details.issues.length : undefined } } : {
           errorName: error instanceof Error ? error.name : typeof error,
           errorMessage: error instanceof Error ? error.message.slice(0, 500) : undefined,
         }),
@@ -320,8 +382,9 @@ export class AiPlanningService {
     tripId: string, destination: string, days: AiPlannerOutput['days'],
     existingPlaces: SavedPlaceEntity[], allowedPlaceIds: Set<string>,
     validDates: Set<string>, lockedIds: Set<string>,
+    resolvedVisits: ResolvedVisit[],
   ): Promise<{ placements: PlannedPlacement[]; created: SavedPlaceEntity[]; unresolved: Array<{ placeName: string; reason: string }> }> {
-    // Check only reference/date integrity before any place is written. Empty or sparse plans are not vetoed.
+    // Final structural and resolved-place validation has completed before any recommendation is written.
     const seenDates = new Set<string>();
     for (const day of days) {
       if (!validDates.has(day.date) || seenDates.has(day.date)) {
@@ -340,23 +403,23 @@ export class AiPlanningService {
     try {
       for (const day of days) {
         let materializedPosition = 0;
-        for (const visit of day.visits) {
-          if (visit.savedPlaceId && lockedIds.has(visit.savedPlaceId)) continue;
+        for (const [visitIndex, visit] of day.visits.entries()) {
+          const provenance = { date: day.date, visitIndex, sourceVisit: visit };
+          if (visit.savedPlaceId && lockedIds.has(visit.savedPlaceId)) {
+            tracePlanner('place.match', { ...provenance, outcome: 'locked_visit_preserved' });
+            continue;
+          }
           let entity = existingPlaces.find((place) => place.id === visit.savedPlaceId);
+          let searchInput: { query: string; destination: string } | null = null;
+          let selectedCandidate: PlaceSearchCandidate | undefined;
+          let matchFailure: string | null = null;
+          const reusedSavedPlace = Boolean(entity);
           if (!entity) {
-            let candidate: PlaceSearchCandidate | undefined;
-            let unresolvedReason: 'not_found' | 'lookup_failed' = 'not_found';
-            try {
-              candidate = (await this.placeSearch.search(visit.placeName, `${visit.regionName}, ${destination}`))[0];
-            } catch {
-              unresolvedReason = 'lookup_failed';
-            }
-            if (!candidate && isGenericActivityName(visit.placeName)) {
-              unresolved.push({ placeName: visit.placeName, reason: 'generic_activity' });
-              continue;
-            }
-            if (!candidate) unresolved.push({ placeName: visit.placeName, reason: unresolvedReason });
-            // Lookup supplies metadata only. Missing search results do not delete AI visits.
+            searchInput = { query: visit.placeName, destination: `${visit.regionName}, ${destination}` };
+            const candidate = resolvedVisits.find((resolved) => resolved.date === day.date && resolved.visitIndex === visitIndex)?.place ?? undefined;
+            selectedCandidate = candidate;
+            matchFailure = candidate ? null : 'not_found';
+            if (!candidate) throw new AiPlannerError('invalid_output', { issue: 'PLACE_MATCH_FAILED', date: day.date, visitIndex });
             entity = [...existingPlaces, ...created].find((place) => candidate?.googlePlaceId
               ? place.googlePlaceId === candidate.googlePlaceId
               : place.name.trim().toLocaleLowerCase() === visit.placeName.trim().toLocaleLowerCase());
@@ -380,6 +443,12 @@ export class AiPlanningService {
               }
             }
           }
+          tracePlanner('place.match', () => ({
+            ...provenance, searchInput, candidate: selectedCandidate ?? null, matchFailure,
+            outcome: reusedSavedPlace ? 'saved_place_reference' : 'matched',
+            selectedPlace: { id: entity.id, name: entity.name, googlePlaceId: entity.googlePlaceId, address: entity.address, latitude: entity.latitude, longitude: entity.longitude },
+            placement: { date: day.date, position: materializedPosition, startTime: visit.startTime, durationMinutes: visit.durationMinutes },
+          }));
           placements.push({
             savedPlaceId: entity.id, date: day.date, position: materializedPosition++,
             scheduledTime: visit.startTime, durationMinutes: visit.durationMinutes,

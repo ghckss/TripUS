@@ -10,6 +10,7 @@ TripUS의 현재 제품 기준, 기술 구조와 운영 방법을 관리한다.
 - [AWS 배포 가이드](./aws-deployment.md)
 - [모바일 배포 가이드](./mobile-deployment.md)
 - [환경 변수 설정](./environment.md)
+- [AI 일정 생성 디버깅](./ai-planner-debugging.md)
 - [테스트 가이드](./testing.md)
 - [과거 작업·검증 자료](./internal/README.md)
 

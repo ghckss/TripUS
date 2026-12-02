@@ -20,7 +20,7 @@ describe('AiPlanningJobsService', () => {
       generationId: 'generation-1',
       status: 'running',
     });
-    await vi.waitFor(() => expect(generate).toHaveBeenCalledWith('trip-1', request, undefined));
+    await vi.waitFor(() => expect(generate).toHaveBeenCalledWith('trip-1', request, undefined, 'generation-1'));
     expect(records[0]?.status).toBe(AiPlanGenerationJobStatus.Running);
 
     resolveGeneration({

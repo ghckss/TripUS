@@ -1,0 +1,60 @@
+import { z } from 'zod';
+import { createAiPlanSchema } from './ai-plan-schema';
+import type { AiPlannerInput, AiPlannerOutput, AiPlannerVisit } from './ai-planner.port';
+import type { PlanAssessment, PlanIssue, PlanValidationContext } from './plan-validation';
+
+export function createCorrectionSchema(input: AiPlannerInput, ids: string[]) {
+  const schema = createAiPlanSchema(input.places.map((p) => p.id), input.days.map((d) => d.date));
+  return schema.extend({ days: z.array(schema.shape.days.element.extend({ visits: z.array(schema.shape.days.element.shape.visits.element.extend({
+    sourceVisitId: z.enum(ids as [string, ...string[]]).nullable(),
+    placeAction: z.enum(['preserve', 'replace', 'new']),
+    requestEvidence: z.string().max(500).nullable(),
+  })) })) });
+}
+export type CorrectionVisit = AiPlannerVisit & { sourceVisitId: string | null; placeAction: 'preserve' | 'replace' | 'new'; requestEvidence: string | null };
+
+/** IDs exist only for the correction request; Generate and persisted visits keep their existing schema. */
+export function interpretCorrection(raw: AiPlannerOutput, draft: AiPlannerOutput, assessment: PlanAssessment, input: AiPlannerInput) {
+  const issues: PlanIssue[] = [], identities: NonNullable<PlanValidationContext['identities']> = [];
+  const original = new Map(assessment.resolvedVisits.filter((r) => r.visitId).map((r) => [r.visitId!, {
+    ...r, visit: draft.days.find((d) => d.date === r.date)!.visits[r.visitIndex]!,
+  }]));
+  const affected = (id: string) => {
+    const r = original.get(id)!;
+    return assessment.issues.some((i) => i.severity !== 'unknown' && i.date === r.date && (i.visitIndex === undefined || i.visitIndex === r.visitIndex));
+  };
+  const seen = new Set<string>();
+  const days = raw.days.map((day) => ({ date: day.date, visits: day.visits.map((item, visitIndex) => {
+    const { sourceVisitId, placeAction, requestEvidence, ...visit } = item as CorrectionVisit;
+    const previous = sourceVisitId ? original.get(sourceVisitId) : undefined;
+    const semantic = Boolean(requestEvidence?.trim() && input.additionalRequests?.includes(requestEvidence.trim()));
+    const add = (issue: string) => issues.push({ issue, severity: 'error', date: day.date, visitIndex });
+    if ((placeAction !== 'new' && !previous) || (placeAction === 'new' && sourceVisitId) || (sourceVisitId && seen.has(sourceVisitId))) add('INVALID_VISIT_IDENTITY');
+    if (sourceVisitId) seen.add(sourceVisitId);
+    if (previous) {
+      const changed = day.date !== previous.date || visit.startTime !== previous.visit.startTime || visit.durationMinutes !== previous.visit.durationMinutes || visit.mealType !== previous.visit.mealType || placeAction === 'replace';
+      // Route errors also permit adjusting the origin of the affected leg, not every visit on that date.
+      const routeOrigin = assessment.issues.some((i) => i.issue === 'INSUFFICIENT_TRAVEL_TIME' && i.date === previous.date && i.visitIndex === previous.visitIndex + 1);
+      if (changed && !affected(sourceVisitId!) && !routeOrigin && !semantic) add('UNRELATED_VISIT_CHANGED');
+      const note = input.places.find((p) => p.id === previous.visit.savedPlaceId)?.note ?? '';
+      if (/예약|고정|확정|reservation|booked|fixed time/i.test(`${previous.visit.description} ${note}`) && (day.date !== previous.date || visit.startTime !== previous.visit.startTime || visit.durationMinutes !== previous.visit.durationMinutes || placeAction !== 'preserve')) add('FIXED_VISIT_CHANGED');
+      if (placeAction === 'replace' && previous.visit.savedPlaceId && visit.savedPlaceId === previous.visit.savedPlaceId) add('INVALID_PLACE_REPLACEMENT');
+      if (placeAction === 'preserve') {
+        if (visit.savedPlaceId !== previous.visit.savedPlaceId) add('INVALID_VISIT_IDENTITY');
+        // Spelling, region, description and schedule edits never change the physical POI.
+        visit.placeName = previous.visit.placeName;
+        visit.regionName = previous.visit.regionName;
+        if (!affected(sourceVisitId!) && !semantic) visit.description = previous.visit.description;
+        if (visit.mealType !== previous.visit.mealType && !affected(sourceVisitId!) && !semantic) add('VISIT_PURPOSE_CHANGED');
+      } else if (!semantic && !assessment.issues.some((i) => i.date === previous.date && i.visitIndex === previous.visitIndex && /PLACE_MATCH|DUPLICATE|OPENING_HOURS|MEAL_|VISIT_POINT/.test(i.issue))) add('UNJUSTIFIED_PLACE_REPLACEMENT');
+    } else if (!semantic && !assessment.issues.some((i) => i.date === day.date && i.severity !== 'unknown')) add('UNRELATED_VISIT_CHANGED');
+    identities.push({ date: day.date, visitIndex, sourceVisitId, action: placeAction });
+    return visit;
+  }) }));
+  for (const [id, r] of original) if (!seen.has(id)) {
+    const note = input.places.find((p) => p.id === r.visit.savedPlaceId)?.note ?? '';
+    const fixed = /예약|고정|확정|reservation|booked|fixed time/i.test(`${r.visit.description} ${note}`);
+    if (fixed || !affected(id)) issues.push({ issue: fixed ? 'FIXED_VISIT_REMOVED' : 'UNRELATED_VISIT_REMOVED', severity: 'error', date: r.date, visitIndex: r.visitIndex });
+  }
+  return { plan: { days }, identities, issues };
+}

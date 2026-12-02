@@ -1,3 +1,8 @@
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ConfigService } from '@nestjs/config';
+import { buildPlannerReport, type TraceRecord } from '../debug/planner-report';
 import { describe, expect, it, vi } from 'vitest';
 import { AiPlanningService, addLodgingEndpoints, isGenericActivityName, isInvalidAiPlaceholderPlace } from './ai-planning.service';
 import { AiPlannerError, type AiPlannerInput, type AiPlannerOutput, type AiPlannerVisit } from '../domain/ai-planner.port';
@@ -7,7 +12,7 @@ type StoredPlacement = { savedPlaceId: string; date: string; position: number; l
 const date = '2026-12-03';
 const visit: AiPlannerVisit = {
   savedPlaceId: null, placeName: 'AI 추천 장소', regionName: '파리',
-  startTime: '23:00', durationMinutes: 30, description: '강변의 정원과 파리 풍경', mealType: 'lunch',
+  startTime: '23:00', durationMinutes: 30, description: '강변의 정원과 파리 풍경', mealType: null,
 };
 const draft: AiPlannerOutput = { days: [{ date, visits: [visit] }] };
 const request = {
@@ -16,13 +21,13 @@ const request = {
 function place(id: string, note: string | null = null, lodging = false) {
   return { id, name: id, tripId: 'trip', tag: lodging ? 'lodging' : 'attraction', isPrimaryLodging: lodging, note, googlePlaceId: id, address: 'Paris', latitude: 48.85, longitude: 2.35 };
 }
-function setup(latestAiPlanRequest: Record<string, unknown> | null = null) {
+function setup(latestAiPlanRequest: Record<string, unknown> | null = null, debugConfig?: ConfigService) {
   let sequence = 0;
   const trip = { id: 'trip', title: 'Paris', destination: '프랑스', timezone: 'Europe/Paris', regions: [{ name: '파리', latitude: 48.85, longitude: 2.35 }], startDate: date, endDate: date, startPoint: null, endPoint: null, latestAiPlanRequest };
   const original = { items: [] as StoredPlacement[], unplaced: [] };
   const savedPlaces: ReturnType<typeof place>[] = [];
   const generate = vi.fn<(input: AiPlannerInput) => Promise<AiPlannerOutput>>().mockResolvedValue(draft);
-  const search = vi.fn().mockResolvedValue([{ googlePlaceId: 'school', name: '파리 이름의 한국 학교', address: '대한민국 서울', primaryType: 'school', latitude: 37.55, longitude: 126.98 }]);
+  const search = vi.fn().mockImplementation((query: string) => Promise.resolve([{ googlePlaceId: `matched-${query}`, name: '파리 정원', address: '프랑스 파리', primaryType: /점심|저녁/.test(query) ? 'restaurant' : 'tourist_attraction', latitude: 48.85, longitude: 2.35 }]));
   const save = vi.fn((value: object | object[]) => Promise.resolve(Array.isArray(value) ? value : { ...value, id: `place-${++sequence}` }));
   const findOneByPlace = vi.fn(({ googlePlaceId }: { googlePlaceId: string }) => Promise.resolve(savedPlaces.find((item) => item.googlePlaceId === googlePlaceId) ?? null));
   const remove = vi.fn().mockResolvedValue(undefined);
@@ -40,19 +45,41 @@ function setup(latestAiPlanRequest: Record<string, unknown> | null = null) {
     { generate }, { get, replace, replaceDay } as never,
     { getCurrentUserId: () => 'user' }, { assertAllowed: vi.fn() } as never,
     { assertCanGenerateAiPlan: vi.fn(), recordSuccessfulAiGeneration: record } as never,
-    { search } as never,
+    { search } as never, debugConfig,
   );
   return { service, generate, search, replace, replaceDay, save, saveTrip, remove, record, original, savedPlaces, trip, findOneByPlace };
 }
 
 describe('day visit materialization', () => {
+  it('persists a validated result carrying aggregate API usage metadata', async () => {
+    const {service,generate,replace}=setup();
+    generate.mockResolvedValue({...draft,usage:{inputTokens:10,outputTokens:20}});
+    expect((await service.generate('trip',request)).status).toBe('generated');
+    expect(replace).toHaveBeenCalledTimes(1);
+  });
+  it('captures matching and save transformations without changing normal results', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'tripus-service-trace-'));
+    try {
+      const { service, savedPlaces, search } = setup(null, new ConfigService({ AI_PLANNER_DEBUG_ENABLED: true, AI_PLANNER_DEBUG_DIRECTORY: directory }));
+      savedPlaces.push(place('hotel', null, true));
+      expect((await service.generate('trip', request)).status).toBe('generated');
+      expect(search).toHaveBeenCalledWith(visit.placeName, '파리, 프랑스', undefined, expect.objectContaining({ signal: expect.any(AbortSignal) as unknown }));
+      const root = join(directory, readdirSync(directory)[0]!);
+      const records = readdirSync(root).filter((file) => /^\d{4}-/.test(file)).sort().map((file) => JSON.parse(readFileSync(join(root, file), 'utf8')) as TraceRecord);
+      expect(records.find((record) => record.stage === 'place.match')?.data).toMatchObject({ sourceVisit: { placeName: visit.placeName }, selectedPlace: { name: '파리 정원' }, outcome: 'matched' });
+      expect(records.find((record) => record.stage === 'server.save_input')?.data).toHaveProperty('items');
+      expect(records.find((record) => record.stage === 'server.final')?.data).toHaveProperty('itinerary');
+      expect(buildPlannerReport(records)).toMatchObject({ completeness: { finalAvailable: true }, selectedFinal: { after: { days: [{ visitCount: 1, lunch: null }] } } });
+    } finally { rmSync(directory, { recursive: true, force: true }); }
+  });
+
   it('merges registered and new visits in array order and preserves user notes', async () => {
     const { service, generate, savedPlaces, replace, search, save } = setup();
     savedPlaces.push(place('museum', '사용자가 남긴 메모'), place('garden'));
     generate.mockResolvedValue({ days: [{ date, visits: [
-      { ...visit, savedPlaceId: 'museum', description: '박물관의 고전 회화' },
+      { ...visit, savedPlaceId: 'museum', startTime: '09:00', description: '박물관의 고전 회화' },
       visit,
-      { ...visit, savedPlaceId: 'garden', description: '계절별 정원 풍경' },
+      { ...visit, savedPlaceId: 'garden', startTime: '23:30', description: '계절별 정원 풍경' },
     ] }] });
     expect((await service.generate('trip', request)).status).toBe('generated');
     expect(replace).toHaveBeenCalledWith('trip', [
@@ -66,30 +93,24 @@ describe('day visit materialization', () => {
     expect(savedPlaces[1]?.note).toBe('계절별 정원 풍경');
   });
 
-  it('retains search failures and empty results as visits with unknown metadata', async () => {
-    const { service, search, generate, save, replace } = setup();
-    generate.mockResolvedValue({ days: [{ date, visits: [visit, { ...visit, placeName: '다른 장소' }] }] });
-    search.mockRejectedValueOnce(new Error('lookup unavailable')).mockResolvedValueOnce([]);
-    expect((await service.generate('trip', request)).status).toBe('generated');
-    expect(save).toHaveBeenCalledWith(expect.objectContaining({ name: visit.placeName, googlePlaceId: null, latitude: null, longitude: null }));
-    expect(replace.mock.calls[0]![1]).toHaveLength(2);
+  it('rejects unresolved matching without writing visits', async () => {
+    const { service, search, save, replace } = setup();
+    search.mockRejectedValueOnce(new Error('lookup unavailable'));
+    expect((await service.generate('trip', request)).status).toBe('unavailable');
+    expect(save).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
   });
 
-  it('does not save an unresolved activity description as a map place', async () => {
+  it('does not discard an unresolved activity and save the rest as normal', async () => {
     const { service, search, generate, save, replace } = setup();
     generate.mockResolvedValue({ days: [{ date, visits: [
       { ...visit, placeName: '편의점 도시락 픽업' },
       { ...visit, placeName: '에펠탑', startTime: '14:00' },
     ] }] });
     search.mockResolvedValue([]);
-
-    expect((await service.generate('trip', request)).status).toBe('generated');
-
-    expect(save).toHaveBeenCalledTimes(1);
-    expect(save).toHaveBeenCalledWith(expect.objectContaining({ name: '에펠탑' }));
-    expect(replace.mock.calls[0]![1]).toEqual([
-      expect.objectContaining({ savedPlaceId: 'place-1', position: 0, scheduledTime: '14:00' }),
-    ]);
+    expect((await service.generate('trip', request)).status).toBe('unavailable');
+    expect(save).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
   });
 
   it('removes a previously saved coordinate-less AI activity placeholder before replanning', async () => {
@@ -126,7 +147,7 @@ describe('day visit materialization', () => {
     const { service, original, savedPlaces, generate, replace } = setup();
     savedPlaces.push(place('locked'));
     original.items.push({ savedPlaceId: 'locked', date, position: 0, locked: true, scheduledTime: '10:00', durationMinutes: 60 });
-    generate.mockResolvedValue({ days: [{ date, visits: [{ ...visit, savedPlaceId: 'locked' }, visit] }] });
+    generate.mockResolvedValue({ days: [{ date, visits: [{ ...visit, savedPlaceId: 'locked', startTime: '10:00' }, visit] }] });
     await service.generate('trip', request);
     expect(replace.mock.calls[0]![1]).toMatchObject([
       { savedPlaceId: 'locked', locked: true, scheduledTime: '10:00', durationMinutes: 60 },
@@ -136,7 +157,8 @@ describe('day visit materialization', () => {
   });
 
   it('reorders generated visits around a preserved visit so stored times never run backwards', async () => {
-    const { service, original, savedPlaces, generate, replace } = setup();
+    const { service, original, savedPlaces, generate, replace, search } = setup();
+    search.mockResolvedValueOnce([{ googlePlaceId: 'early', name: '이른 식당', primaryType: 'restaurant' }]).mockResolvedValueOnce([{ googlePlaceId: 'late', name: '저녁 장소', primaryType: 'restaurant' }]);
     savedPlaces.push(place('locked'));
     original.items.push({ savedPlaceId: 'locked', date, position: 0, locked: true, scheduledTime: '17:05', durationMinutes: 30 });
     generate.mockResolvedValue({ days: [{ date, visits: [
@@ -149,7 +171,7 @@ describe('day visit materialization', () => {
     expect((replace.mock.calls[0]![1] as StoredPlacement[]).map((item) => [item.savedPlaceId, item.scheduledTime, item.position])).toEqual([
       ['place-1', '16:45', 0],
       ['locked', '17:05', 1],
-      ['place-1', '18:00', 2],
+      ['place-2', '18:00', 2],
     ]);
   });
 
@@ -173,8 +195,8 @@ describe('day visit materialization', () => {
 
   it('cleans up partially created places if a later place write fails', async () => {
     const { service, generate, save, search, remove, replace } = setup();
-    generate.mockResolvedValue({ days: [{ date, visits: [visit, { ...visit, placeName: '두 번째' }] }] });
-    search.mockResolvedValue([]);
+    generate.mockResolvedValue({ days: [{ date, visits: [visit, { ...visit, placeName: '두 번째', startTime: '23:30' }] }] });
+    search.mockResolvedValueOnce([{ googlePlaceId: 'first', name: 'First' }]).mockResolvedValueOnce([{ googlePlaceId: 'second', name: 'Second' }]);
     save.mockResolvedValueOnce({ id: 'first' }).mockRejectedValueOnce(new Error('database unavailable'));
     expect((await service.generate('trip', request)).status).toBe('unavailable');
     expect(remove).toHaveBeenCalledWith([{ id: 'first' }]);
@@ -184,7 +206,7 @@ describe('day visit materialization', () => {
   it('reuses the concurrently inserted Google place instead of failing generation', async () => {
     const { service, generate, save, findOneByPlace, replace } = setup();
     const concurrent = place('concurrent-place', 'AI 추천 · 다른 생성에서 저장');
-    concurrent.googlePlaceId = 'school';
+    concurrent.googlePlaceId = `matched-${visit.placeName}`;
     generate.mockResolvedValue({ days: [{ date, visits: [visit] }] });
     save.mockRejectedValueOnce({ driverError: { code: '23505' } });
     findOneByPlace.mockResolvedValueOnce(concurrent);
@@ -237,7 +259,7 @@ describe('AI-owned itinerary quality and diagnostics', () => {
     expect((replace.mock.calls[0]![1] as StoredPlacement[]).map((item) => item.scheduledTime))
       .toEqual(['14:00', '14:45', '17:10']);
   });
-  it('stores sparse, meal-only, wrong-region/type and out-of-hours results without a quality veto or timing rewrite', async () => {
+  it('preserves times when matching succeeds and opening hours are unknown', async () => {
     const { service, generate, replace } = setup();
     expect((await service.generate('trip', request)).status).toBe('generated');
     expect(generate).toHaveBeenCalledTimes(1);
@@ -248,30 +270,24 @@ describe('AI-owned itinerary quality and diagnostics', () => {
     expect(stored[0]).not.toHaveProperty('travelDurationMinutes');
   });
 
-  it.each([{ days: [] }, { days: [{ date, visits: [] }] }])('logs empty output honestly without a server quality rejection: %j', async ({ days }) => {
-    const { service, generate, trip, savedPlaces } = setup();
-    trip.endDate = '2026-12-05';
-    savedPlaces.push(place('hotel', null, true));
-    generate.mockResolvedValue({ days });
-    const log = vi.spyOn(logs, 'writeStructuredLog');
-    try {
-      expect((await service.generate('trip', request)).status).toBe('generated');
-      expect(log).toHaveBeenCalledWith('info', 'ai.generation.completed', expect.objectContaining({
-        receivedDayCount: days.length, receivedVisitCount: 0, savedVisitCount: 0, lodgingConnectionCount: 4,
-      }));
-    } finally { log.mockRestore(); }
+  it.each([{ days: [] }, { days: [{ date, visits: [] }] }])('rejects empty results before persistence: %j', async (output) => {
+    const { service, generate, replace, save } = setup();
+    generate.mockResolvedValue(output);
+    expect((await service.generate('trip', request)).status).toBe('unavailable');
+    expect(replace).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
   });
 
   it('logs received and saved real visit counts separately from hotel endpoints', async () => {
     const { service, trip, savedPlaces, generate } = setup();
     trip.endDate = '2026-12-05';
     savedPlaces.push(place('hotel', null, true));
-    generate.mockResolvedValue({ days: [{ date, visits: [visit] }, { date: '2026-12-04', visits: [visit] }, { date: trip.endDate, visits: [] }] });
+    generate.mockResolvedValue({ days: [{ date, visits: [visit] }, { date: '2026-12-04', visits: [{ ...visit, placeName: '점심 업장', startTime: '12:00', mealType: 'lunch' }, { ...visit, placeName: '저녁 업장', startTime: '18:00', mealType: 'dinner' }] }, { date: trip.endDate, visits: [visit] }] });
     const log = vi.spyOn(logs, 'writeStructuredLog');
     try {
       await service.generate('trip', request);
-      expect(log).toHaveBeenCalledWith('info', 'ai.generation.output_received', expect.objectContaining({ receivedDayCount: 3, receivedVisitCount: 2 }));
-      expect(log).toHaveBeenCalledWith('info', 'ai.generation.completed', expect.objectContaining({ savedVisitCount: 2, lodgingConnectionCount: 4 }));
+      expect(log).toHaveBeenCalledWith('info', 'ai.generation.output_received', expect.objectContaining({ receivedDayCount: 3, receivedVisitCount: 4 }));
+      expect(log).toHaveBeenCalledWith('info', 'ai.generation.completed', expect.objectContaining({ savedVisitCount: 4, lodgingConnectionCount: 4 }));
     } finally { log.mockRestore(); }
   });
 
@@ -284,7 +300,7 @@ describe('AI-owned itinerary quality and diagnostics', () => {
 
   it('limits a day update to the selected date and clears only that day’s legacy activities', async () => {
     const { service, replace, replaceDay, trip } = setup();
-    trip.startDate = '2026-12-01'; trip.endDate = '2026-12-07';
+    trip.startDate = date; trip.endDate = date;
     expect((await service.generate('trip', request, date)).status).toBe('generated');
     expect(replaceDay).toHaveBeenCalledWith('trip', date, expect.any(Array), 'ai', []);
     expect(replace).not.toHaveBeenCalled();
@@ -292,7 +308,7 @@ describe('AI-owned itinerary quality and diagnostics', () => {
 
   it('counts only the generation date when a day update returns the entire itinerary', async () => {
     const { service, trip, replaceDay } = setup();
-    trip.startDate = '2026-12-01'; trip.endDate = '2026-12-07';
+    trip.startDate = date; trip.endDate = date;
     replaceDay.mockResolvedValue({ status: 'updated', conflicts: [], itinerary: { items: [
       { savedPlaceId: 'other-day', date: '2026-12-02', position: 0 },
       { savedPlaceId: 'place-1', date, position: 0 },

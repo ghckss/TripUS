@@ -1,3 +1,4 @@
+import { tracePlanner } from '../../ai-planning/debug/planner-trace';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
@@ -28,7 +29,7 @@ export class GoogleRoutesAdapter implements RoutesPort {
   async transit(input: TransitRouteInput): Promise<TransitRouteEstimate | null> {
     const departureTime = representativeDepartureTime(input.departureTime);
     const modes: Array<{ api: 'TRANSIT' | 'WALK' | 'DRIVE'; domain: RouteTravelMode }> = [
-      { api: 'TRANSIT', domain: 'public_transit' },
+      { api: input.travelMode === 'walking' ? 'WALK' : input.travelMode === 'car' ? 'DRIVE' : 'TRANSIT', domain: input.travelMode ?? 'public_transit' },
       ...(input.fallbackTravelModes ?? []).map((mode) => mode === 'car'
         ? { api: 'DRIVE' as const, domain: mode }
         : { api: 'WALK' as const, domain: mode }),
@@ -56,6 +57,7 @@ export class GoogleRoutesAdapter implements RoutesPort {
     travelMode: 'TRANSIT' | 'WALK' | 'DRIVE',
     departureTime?: string,
   ): Promise<NonNullable<GoogleRoutesResponse['routes']>[number] | null> {
+    tracePlanner('route.api_request', { originGooglePlaceId: input.originGooglePlaceId, destinationGooglePlaceId: input.destinationGooglePlaceId, travelMode, requestedDepartureTime: input.departureTime, effectiveDepartureTime: departureTime ?? null });
     const response = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
       method: 'POST',
       headers: {
@@ -71,8 +73,9 @@ export class GoogleRoutesAdapter implements RoutesPort {
         units: 'METRIC',
         ...(departureTime ? { departureTime } : {}),
       }),
-      signal: AbortSignal.timeout(8_000),
+      signal: AbortSignal.any([AbortSignal.timeout(8_000), ...(input.signal ? [input.signal] : [])]),
     });
+    tracePlanner('route.api_status', { status: response.status });
     if (!response.ok) throw new ServiceUnavailableException(`Google Routes request failed (${response.status})`);
     const body = await response.json() as GoogleRoutesResponse;
     return body.routes?.[0] ?? null;

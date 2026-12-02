@@ -1,3 +1,4 @@
+import { tracePlanner } from '../../ai-planning/debug/planner-trace';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
@@ -37,7 +38,7 @@ export class GooglePlaceSearchAdapter implements PlaceSearchPort {
     this.apiKey = config.getOrThrow<string>('GOOGLE_MAPS_API_KEY');
   }
 
-  async search(query: string, destination: string, bounds?: PlaceSearchBounds): Promise<PlaceSearchCandidate[]> {
+  async search(query: string, destination: string, bounds?: PlaceSearchBounds, options?: { signal?: AbortSignal }): Promise<PlaceSearchCandidate[]> {
     const candidates = await this.textSearch({
       textQuery: bounds ? query : `${query} ${destination}`,
       languageCode: 'ko', pageSize: 10,
@@ -45,14 +46,15 @@ export class GooglePlaceSearchAdapter implements PlaceSearchPort {
         low: { latitude: bounds.south, longitude: bounds.west },
         high: { latitude: bounds.north, longitude: bounds.east },
       } } } : {}),
-    });
+    }, options?.signal);
     // Specific address queries can ignore Google's restriction. Keep map results inside the viewport.
     return bounds ? candidates.filter(({ latitude, longitude }) => latitude != null && longitude != null &&
       latitude >= bounds.south && latitude <= bounds.north &&
       (bounds.west <= bounds.east ? longitude >= bounds.west && longitude <= bounds.east : longitude >= bounds.west || longitude <= bounds.east)) : candidates;
   }
 
-  private async textSearch(requestBody: Record<string, unknown>): Promise<PlaceSearchCandidate[]> {
+  private async textSearch(requestBody: Record<string, unknown>, signal?: AbortSignal): Promise<PlaceSearchCandidate[]> {
+    tracePlanner('place.api_request', { requestBody });
     const response = await fetch('https://places.googleapis.com/v1/places:searchText', {
       method: 'POST',
       headers: {
@@ -61,8 +63,9 @@ export class GooglePlaceSearchAdapter implements PlaceSearchPort {
         'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.primaryType,places.location,places.regularOpeningHours,places.utcOffsetMinutes',
       },
       body: JSON.stringify(requestBody),
-      signal: AbortSignal.timeout(8_000),
+      signal: AbortSignal.any([AbortSignal.timeout(8_000), ...(signal ? [signal] : [])]),
     });
+    tracePlanner('place.api_status', { status: response.status });
     if (!response.ok) {
       throw new ServiceUnavailableException(`Google Places request failed (${response.status})`);
     }
@@ -106,13 +109,13 @@ export class GooglePlaceSearchAdapter implements PlaceSearchPort {
     return body.primaryType ?? null;
   }
 
-  async getSchedulingDetails(googlePlaceId: string): Promise<PlaceSchedulingDetails | null> {
+  async getSchedulingDetails(googlePlaceId: string, options?: { signal?: AbortSignal }): Promise<PlaceSchedulingDetails | null> {
     const response = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(googlePlaceId)}?languageCode=ko`, {
       headers: {
         'X-Goog-Api-Key': this.apiKey,
         'X-Goog-FieldMask': 'primaryType,regularOpeningHours,utcOffsetMinutes',
       },
-      signal: AbortSignal.timeout(8_000),
+      signal: AbortSignal.any([AbortSignal.timeout(8_000), ...(options?.signal ? [options.signal] : [])]),
     });
     if (!response.ok) throw new ServiceUnavailableException(`Google Place Details request failed (${response.status})`);
     const body = await response.json() as {

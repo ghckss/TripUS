@@ -1,0 +1,841 @@
+{
+  "generationId": "83a0d1e8-5ffa-4f38-bd78-3f04ca33713f",
+  "cases": [
+    {
+      "phase": "generate",
+      "date": "2026-11-04",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Qingcaiyuan (竹子湖 青菜園)",
+        "regionName": "Zhuzihu, 양명산",
+        "startTime": "12:30",
+        "durationMinutes": 60,
+        "description": "지역 농산물과 산채 요리로 유명한 산속 식당가에서 점심을 즐깁니다.",
+        "mealType": "lunch"
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJH0ado_axQjQRa2QHjI-yODI",
+        "name": "青菜園",
+        "address": "No. 55-11號, Yangming Creek Walkway, Hutian Village, Beitou District, Taipei City, 대만 112",
+        "primaryType": "taiwanese_restaurant",
+        "latitude": 25.1774068,
+        "longitude": 121.5308643,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 30
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 11:00 ~ 오후 6:30",
+            "화요일: 오전 11:00 ~ 오후 6:30",
+            "수요일: 휴무일",
+            "목요일: 오전 11:00 ~ 오후 6:30",
+            "금요일: 오전 11:00 ~ 오후 6:30",
+            "토요일: 오전 11:00 ~ 오후 6:30",
+            "일요일: 오전 11:00 ~ 오후 6:30"
+          ],
+          "nextOpenTime": "2026-12-03T03:00:00Z"
+        }
+      }
+    },
+    {
+      "phase": "generate",
+      "date": "2026-11-05",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Jiufen Old Street",
+        "regionName": "지우펀, 루이팡",
+        "startTime": "14:30",
+        "durationMinutes": 150,
+        "description": "옛 금광 마을의 골목과 찻집, 전망을 느긋하게 둘러보는 시간입니다.",
+        "mealType": null
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+        "name": "지우펀 라오지에",
+        "address": "Jishan St, Ruifang District, New Taipei City, 대만 224",
+        "primaryType": "tourist_attraction",
+        "latitude": 25.109806,
+        "longitude": 121.84522299999999,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 10:00 ~ 오후 8:00",
+            "화요일: 오전 10:00 ~ 오후 8:00",
+            "수요일: 오전 10:00 ~ 오후 8:00",
+            "목요일: 오전 10:00 ~ 오후 8:00",
+            "금요일: 오전 10:00 ~ 오후 8:00",
+            "토요일: 오전 10:00 ~ 오후 8:00",
+            "일요일: 오전 10:00 ~ 오후 8:00"
+          ],
+          "nextOpenTime": "2026-12-02T02:00:00Z"
+        }
+      }
+    },
+    {
+      "phase": "generate",
+      "date": "2026-11-06",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Caoling Historic Trail",
+        "regionName": "훙롱/공랴오 지역",
+        "startTime": "09:00",
+        "durationMinutes": 120,
+        "description": "해안 절벽과 숲길을 잇는 트레일로 해안 풍경과 자연 산책을 즐기기에 좋습니다.",
+        "mealType": null
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJmUjPHA1dXTQRB-tXTydBtUo",
+        "name": "Old Caoling Tunnel",
+        "address": "228 대만 New Taipei City, Gongliao District, 福隆里",
+        "primaryType": "transportation_service",
+        "latitude": 25.0039454,
+        "longitude": 121.9583462,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 30
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 8:30 ~ 오후 4:30",
+            "화요일: 오전 8:30 ~ 오후 4:30",
+            "수요일: 오전 8:30 ~ 오후 4:30",
+            "목요일: 오전 8:30 ~ 오후 4:30",
+            "금요일: 오전 8:30 ~ 오후 4:30",
+            "토요일: 오전 8:30 ~ 오후 4:30",
+            "일요일: 오전 8:30 ~ 오후 4:30"
+          ],
+          "nextOpenTime": "2026-12-02T00:30:00Z"
+        }
+      }
+    },
+    {
+      "phase": "generate",
+      "date": "2026-11-06",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Fulong Old Street",
+        "regionName": "훙롱(福隆), 공랴오",
+        "startTime": "12:00",
+        "durationMinutes": 60,
+        "description": "해변 근처의 오래된 상점가에서 해산물 및 지역 음식을 점심으로 즐깁니다.",
+        "mealType": "lunch"
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJmUjPHA1dXTQRB-tXTydBtUo",
+        "name": "Old Caoling Tunnel",
+        "address": "228 대만 New Taipei City, Gongliao District, 福隆里",
+        "primaryType": "transportation_service",
+        "latitude": 25.0039454,
+        "longitude": 121.9583462,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 30
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 8:30 ~ 오후 4:30",
+            "화요일: 오전 8:30 ~ 오후 4:30",
+            "수요일: 오전 8:30 ~ 오후 4:30",
+            "목요일: 오전 8:30 ~ 오후 4:30",
+            "금요일: 오전 8:30 ~ 오후 4:30",
+            "토요일: 오전 8:30 ~ 오후 4:30",
+            "일요일: 오전 8:30 ~ 오후 4:30"
+          ],
+          "nextOpenTime": "2026-12-02T00:30:00Z"
+        }
+      }
+    },
+    {
+      "phase": "generate",
+      "date": "2026-11-07",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Tamsui Riverside Park",
+        "regionName": "단수이",
+        "startTime": "13:00",
+        "durationMinutes": 60,
+        "description": "바닷바람을 맞으며 강변을 따라 천천히 걷기 좋은 공원 구간입니다.",
+        "mealType": null
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJ6dZLazGvQjQRPtJPREmo0PI",
+        "name": "Tamsui Riverside Park",
+        "address": "241 대만 신베이 시 싼충 구",
+        "primaryType": "park",
+        "latitude": 25.0917975,
+        "longitude": 121.49203209999999,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        }
+      }
+    },
+    {
+      "phase": "repair",
+      "date": "2026-11-04",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Qingcaiyuan",
+        "regionName": "주즈후, 양명산",
+        "startTime": "13:00",
+        "durationMinutes": 60,
+        "description": "지역 농산물과 산채 요리로 유명한 산속 식당가에서 점심을 즐길 수 있습니다.",
+        "mealType": "lunch"
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJS8fPJPitQjQRebDDT6PjC1w",
+        "name": "양밍 산",
+        "address": "대만",
+        "primaryType": "national_park",
+        "latitude": 25.1942462,
+        "longitude": 121.5609363,
+        "regularOpeningHours": null
+      }
+    },
+    {
+      "phase": "repair",
+      "date": "2026-11-05",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Jiufen Old Street",
+        "regionName": "루이팡/지우펀, 신베이시",
+        "startTime": "15:30",
+        "durationMinutes": 150,
+        "description": "옛 금광 마을의 골목과 찻집, 전망을 느긋하게 둘러보며 저녁 전후 분위기를 즐깁니다.",
+        "mealType": null
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJBZfwMRhFXTQRyFPHvlybIhU",
+        "name": "Jiufen Old Street",
+        "address": "224 대만 신베이 시 루이팡 구",
+        "primaryType": "bus_stop",
+        "latitude": 25.110384999999997,
+        "longitude": 121.84579399999998,
+        "regularOpeningHours": null
+      }
+    },
+    {
+      "phase": "repair",
+      "date": "2026-11-06",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Caoling Historic Trail",
+        "regionName": "공랴오/훙롱 지역",
+        "startTime": "09:00",
+        "durationMinutes": 120,
+        "description": "해안 절벽과 숲을 잇는 트레일로 해안 풍경과 자연 산책을 즐기기에 좋은 코스입니다.",
+        "mealType": null
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJmUjPHA1dXTQRB-tXTydBtUo",
+        "name": "Old Caoling Tunnel",
+        "address": "228 대만 New Taipei City, Gongliao District, 福隆里",
+        "primaryType": "transportation_service",
+        "latitude": 25.0039454,
+        "longitude": 121.9583462,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 30
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 8:30 ~ 오후 4:30",
+            "화요일: 오전 8:30 ~ 오후 4:30",
+            "수요일: 오전 8:30 ~ 오후 4:30",
+            "목요일: 오전 8:30 ~ 오후 4:30",
+            "금요일: 오전 8:30 ~ 오후 4:30",
+            "토요일: 오전 8:30 ~ 오후 4:30",
+            "일요일: 오전 8:30 ~ 오후 4:30"
+          ],
+          "nextOpenTime": "2026-12-02T00:30:00Z"
+        }
+      }
+    },
+    {
+      "phase": "repair",
+      "date": "2026-11-06",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Fulong Old Street",
+        "regionName": "훙롱(福隆), 공랴오",
+        "startTime": "12:30",
+        "durationMinutes": 60,
+        "description": "해변 근처의 오래된 상점가에서 해산물과 지역 음식을 점심으로 즐기기 좋습니다.",
+        "mealType": "lunch"
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJmUjPHA1dXTQRB-tXTydBtUo",
+        "name": "Old Caoling Tunnel",
+        "address": "228 대만 New Taipei City, Gongliao District, 福隆里",
+        "primaryType": "transportation_service",
+        "latitude": 25.0039454,
+        "longitude": 121.9583462,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 30
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 8:30 ~ 오후 4:30",
+            "화요일: 오전 8:30 ~ 오후 4:30",
+            "수요일: 오전 8:30 ~ 오후 4:30",
+            "목요일: 오전 8:30 ~ 오후 4:30",
+            "금요일: 오전 8:30 ~ 오후 4:30",
+            "토요일: 오전 8:30 ~ 오후 4:30",
+            "일요일: 오전 8:30 ~ 오후 4:30"
+          ],
+          "nextOpenTime": "2026-12-02T00:30:00Z"
+        }
+      }
+    },
+    {
+      "phase": "repair",
+      "date": "2026-11-07",
+      "visit": {
+        "savedPlaceId": null,
+        "placeName": "Tamsui Riverside Park",
+        "regionName": "단수이, 신베이시",
+        "startTime": "13:45",
+        "durationMinutes": 60,
+        "description": "강변을 따라 바닷바람을 맞으며 천천히 걷기 좋은 공원 구간입니다.",
+        "mealType": null
+      },
+      "candidate": {
+        "googlePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+        "name": "Tamsui Golden Anchor",
+        "address": "Huanhe Rd, Tamsui District, New Taipei City, 대만 251",
+        "primaryType": "tourist_attraction",
+        "latitude": 25.168909400000004,
+        "longitude": 121.4414592,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        }
+      }
+    }
+  ]
+}

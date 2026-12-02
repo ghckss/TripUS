@@ -1,3 +1,4 @@
+import type { PlanAssessment, PlanValidationContext, AssessPlan } from './plan-validation';
 export const AI_PLANNER_PORT = Symbol('AI_PLANNER_PORT');
 
 export interface AiPlannerPlace {
@@ -84,7 +85,15 @@ export class AiPlannerError extends Error {
   }
 }
 
+export interface AiPlannerContext {
+  generationId: string;
+  tripId: string;
+  assess?: AssessPlan;
+  correctTimes?: (plan: AiPlannerOutput, assessment: PlanAssessment, context: PlanValidationContext) => Promise<{ plan: AiPlannerOutput; assessment: PlanAssessment }>;
+  deadlineMs?: number;
+}
+
 export interface AiPlannerPort {
-  generate(input: AiPlannerInput, context?: { generationId: string; tripId: string }): Promise<AiPlannerOutput>;
+  generate(input: AiPlannerInput, context?: AiPlannerContext): Promise<AiPlannerOutput>;
 
 }

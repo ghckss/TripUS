@@ -6,6 +6,8 @@ export interface TransitRouteInput {
   originGooglePlaceId: string;
   destinationGooglePlaceId: string;
   departureTime?: string;
+  travelMode?: RouteTravelMode;
+  signal?: AbortSignal;
   fallbackTravelModes?: Array<Exclude<RouteTravelMode, 'public_transit'>>;
   maxFallbackWalkingMinutes?: number;
 }
