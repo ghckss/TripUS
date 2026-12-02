@@ -1,0 +1,150 @@
+{
+  "generationId": "d6e8f04d-519c-43b3-a842-7914d03e4843",
+  "source": "actual provider candidate responses, generate then repair",
+  "cases": [
+    {
+      "date": "2026-11-06",
+      "visitIndex": 1,
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "草嶺古道 (Caoling Historic Trail)",
+        "regionName": "新北市 貢寮區 / 平溪區 경계",
+        "startTime": "11:15",
+        "durationMinutes": 120,
+        "description": "해안 전망을 품은 역사적 도보 코스로 경치가 뛰어남.",
+        "mealType": null
+      },
+      "candidates": [
+        {
+          "googlePlaceId": "ChIJPz6X2T5cXTQR2kb4ldwcYls",
+          "name": "Caoling Historic Trail",
+          "address": "228 대만 신베이 시 궁랴오 구",
+          "primaryType": "hiking_area",
+          "latitude": 24.999822899999998,
+          "longitude": 121.9295568,
+          "regularOpeningHours": {
+            "openNow": true,
+            "periods": [
+              {
+                "open": {
+                  "day": 0,
+                  "hour": 0,
+                  "minute": 0
+                }
+              }
+            ],
+            "weekdayDescriptions": [
+              "월요일: 24시간 영업",
+              "화요일: 24시간 영업",
+              "수요일: 24시간 영업",
+              "목요일: 24시간 영업",
+              "금요일: 24시간 영업",
+              "토요일: 24시간 영업",
+              "일요일: 24시간 영업"
+            ]
+          },
+          "utcOffsetMinutes": 480
+        }
+      ],
+      "selected": null,
+      "compatibility": [
+        {
+          "googlePlaceId": "ChIJPz6X2T5cXTQR2kb4ldwcYls",
+          "status": "compatible",
+          "reason": "nature_facility",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 1,
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "草嶺古道 (Caoling Historic Trail)",
+        "regionName": "新北市 貢寮區 / 平溪區",
+        "startTime": "11:30",
+        "durationMinutes": 120,
+        "description": "해안 전망을 품은 역사적인 도보 코스로 경치가 뛰어남.",
+        "mealType": null
+      },
+      "candidates": [
+        {
+          "googlePlaceId": "ChIJM3qu_5deXTQRdBk4C-9JAKM",
+          "name": "Caoling Historic Trail",
+          "address": "No. 118, Provincial Highway 2, Shicheng Village, Toucheng Township, Yilan County, 대만 261",
+          "primaryType": "hiking_area",
+          "latitude": 24.970462899999998,
+          "longitude": 121.9254619,
+          "regularOpeningHours": {
+            "openNow": true,
+            "periods": [
+              {
+                "open": {
+                  "day": 0,
+                  "hour": 0,
+                  "minute": 0
+                }
+              }
+            ],
+            "weekdayDescriptions": [
+              "월요일: 24시간 영업",
+              "화요일: 24시간 영업",
+              "수요일: 24시간 영업",
+              "목요일: 24시간 영업",
+              "금요일: 24시간 영업",
+              "토요일: 24시간 영업",
+              "일요일: 24시간 영업"
+            ]
+          },
+          "utcOffsetMinutes": 480
+        },
+        {
+          "googlePlaceId": "ChIJPz6X2T5cXTQR2kb4ldwcYls",
+          "name": "Caoling Historic Trail",
+          "address": "228 대만 신베이 시 궁랴오 구",
+          "primaryType": "hiking_area",
+          "latitude": 24.999822899999998,
+          "longitude": 121.9295568,
+          "regularOpeningHours": {
+            "openNow": true,
+            "periods": [
+              {
+                "open": {
+                  "day": 0,
+                  "hour": 0,
+                  "minute": 0
+                }
+              }
+            ],
+            "weekdayDescriptions": [
+              "월요일: 24시간 영업",
+              "화요일: 24시간 영업",
+              "수요일: 24시간 영업",
+              "목요일: 24시간 영업",
+              "금요일: 24시간 영업",
+              "토요일: 24시간 영업",
+              "일요일: 24시간 영업"
+            ]
+          },
+          "utcOffsetMinutes": 480
+        }
+      ],
+      "selected": null,
+      "compatibility": [
+        {
+          "googlePlaceId": "ChIJM3qu_5deXTQRdBk4C-9JAKM",
+          "status": "compatible",
+          "reason": "nature_facility",
+          "selected": false
+        },
+        {
+          "googlePlaceId": "ChIJPz6X2T5cXTQR2kb4ldwcYls",
+          "status": "compatible",
+          "reason": "nature_facility",
+          "selected": false
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,12 @@ import type { PlanAssessment, PlanIssue } from './plan-validation';
 
 /** An error losing its original POI/route evidence is not a repaired error. */
 export function compareAssessments(before: PlanAssessment, after: PlanAssessment) {
+  const execution = after.execution?.status ?? 'completed';
+  if (execution !== 'completed' || (before.execution && before.execution.status !== 'completed')) return {
+    comparisonStatus: execution !== 'completed' ? execution : 'unverified', newErrorsKnown: false,
+    original: before.issues.filter((i) => i.severity === 'error').map((issue) => ({ issue, status: 'unverified', visitId: before.resolvedVisits.find((r) => r.date === issue.date && r.visitIndex === issue.visitIndex)?.visitId ?? null })),
+    newErrors: [] as PlanIssue[],
+  };
   const locate = (a: PlanAssessment, i: PlanIssue) => a.resolvedVisits.find((r) => r.date === i.date && r.visitIndex === i.visitIndex);
   const anchor = (a: PlanAssessment, i: PlanIssue) => {
     const r = locate(a, i);
@@ -27,5 +33,5 @@ export function compareAssessments(before: PlanAssessment, after: PlanAssessment
     return { issue, status, visitId: r?.visitId ?? null };
   });
   const newErrors = after.issues.filter((i) => i.severity === 'error' && !before.issues.some((old) => old.severity === 'error' && anchor(before, old) === anchor(after, i) && evidence(before, old) === evidence(after, i)));
-  return { original, newErrors };
+  return { comparisonStatus: 'completed', newErrorsKnown: true, original, newErrors };
 }

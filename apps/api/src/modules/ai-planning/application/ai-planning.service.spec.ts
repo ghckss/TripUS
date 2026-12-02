@@ -27,7 +27,7 @@ function setup(latestAiPlanRequest: Record<string, unknown> | null = null, debug
   const original = { items: [] as StoredPlacement[], unplaced: [] };
   const savedPlaces: ReturnType<typeof place>[] = [];
   const generate = vi.fn<(input: AiPlannerInput) => Promise<AiPlannerOutput>>().mockResolvedValue(draft);
-  const search = vi.fn().mockImplementation((query: string) => Promise.resolve([{ googlePlaceId: `matched-${query}`, name: '파리 정원', address: '프랑스 파리', primaryType: /점심|저녁/.test(query) ? 'restaurant' : 'tourist_attraction', latitude: 48.85, longitude: 2.35 }]));
+  const search = vi.fn().mockImplementation((query: string) => Promise.resolve([{ googlePlaceId: `matched-${query}`, name: query, address: '프랑스 파리', primaryType: /점심|저녁/.test(query) ? 'restaurant' : 'tourist_attraction', latitude: 48.85, longitude: 2.35 }]));
   const save = vi.fn((value: object | object[]) => Promise.resolve(Array.isArray(value) ? value : { ...value, id: `place-${++sequence}` }));
   const findOneByPlace = vi.fn(({ googlePlaceId }: { googlePlaceId: string }) => Promise.resolve(savedPlaces.find((item) => item.googlePlaceId === googlePlaceId) ?? null));
   const remove = vi.fn().mockResolvedValue(undefined);
@@ -66,7 +66,7 @@ describe('day visit materialization', () => {
       expect(search).toHaveBeenCalledWith(visit.placeName, '파리, 프랑스', undefined, expect.objectContaining({ signal: expect.any(AbortSignal) as unknown }));
       const root = join(directory, readdirSync(directory)[0]!);
       const records = readdirSync(root).filter((file) => /^\d{4}-/.test(file)).sort().map((file) => JSON.parse(readFileSync(join(root, file), 'utf8')) as TraceRecord);
-      expect(records.find((record) => record.stage === 'place.match')?.data).toMatchObject({ sourceVisit: { placeName: visit.placeName }, selectedPlace: { name: '파리 정원' }, outcome: 'matched' });
+      expect(records.find((record) => record.stage === 'place.match')?.data).toMatchObject({ sourceVisit: { placeName: visit.placeName }, selectedPlace: { name: visit.placeName }, outcome: 'matched' });
       expect(records.find((record) => record.stage === 'server.save_input')?.data).toHaveProperty('items');
       expect(records.find((record) => record.stage === 'server.final')?.data).toHaveProperty('itinerary');
       expect(buildPlannerReport(records)).toMatchObject({ completeness: { finalAvailable: true }, selectedFinal: { after: { days: [{ visitCount: 1, lunch: null }] } } });
@@ -196,7 +196,7 @@ describe('day visit materialization', () => {
   it('cleans up partially created places if a later place write fails', async () => {
     const { service, generate, save, search, remove, replace } = setup();
     generate.mockResolvedValue({ days: [{ date, visits: [visit, { ...visit, placeName: '두 번째', startTime: '23:30' }] }] });
-    search.mockResolvedValueOnce([{ googlePlaceId: 'first', name: 'First' }]).mockResolvedValueOnce([{ googlePlaceId: 'second', name: 'Second' }]);
+    search.mockResolvedValueOnce([{ googlePlaceId: 'first', name: visit.placeName }]).mockResolvedValueOnce([{ googlePlaceId: 'second', name: '두 번째' }]);
     save.mockResolvedValueOnce({ id: 'first' }).mockRejectedValueOnce(new Error('database unavailable'));
     expect((await service.generate('trip', request)).status).toBe('unavailable');
     expect(remove).toHaveBeenCalledWith([{ id: 'first' }]);

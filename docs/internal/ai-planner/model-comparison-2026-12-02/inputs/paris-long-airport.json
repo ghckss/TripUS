@@ -1,0 +1,102 @@
+{
+  "trip": {
+    "title": "파리 장기 여행",
+    "destination": "프랑스",
+    "regions": [
+      {
+        "name": "파리",
+        "address": "파리",
+        "latitude": null,
+        "longitude": null
+      }
+    ],
+    "startDate": "2027-04-06",
+    "endDate": "2027-04-15",
+    "nights": 9,
+    "days": 10,
+    "timezone": "Europe/Paris",
+    "startTimeMeaning": "ready_to_travel",
+    "endTimeMeaning": "arrival_at_end_point"
+  },
+  "additionalRequests": "박물관과 동네 산책을 균형 있게 배치하고 같은 박물관은 반복하지 마세요. 하루는 베르사유 궁전에 가고 싶습니다. 여유로운 여행입니다.",
+  "lodgings": [],
+  "startPoint": {
+    "name": "파리 샤를 드골 국제공항",
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "time": "14:00"
+  },
+  "endPoint": {
+    "name": "파리 샤를 드골 국제공항",
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "time": "16:00"
+  },
+  "places": [],
+  "itineraryDates": [
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-09",
+    "2027-04-10",
+    "2027-04-11",
+    "2027-04-12",
+    "2027-04-13",
+    "2027-04-14",
+    "2027-04-15"
+  ],
+  "dayLodgings": [
+    {
+      "date": "2027-04-06",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-07",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-08",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-09",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-10",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-11",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-12",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-13",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-14",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-15",
+      "startLodging": null,
+      "endLodging": null
+    }
+  ]
+}

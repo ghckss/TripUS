@@ -1,0 +1,244 @@
+{
+  "generate": {
+    "type": "json_schema",
+    "name": "trip_itinerary",
+    "strict": true,
+    "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "enum": [
+                  "2026-11-03",
+                  "2026-11-04",
+                  "2026-11-05",
+                  "2026-11-06",
+                  "2026-11-07"
+                ]
+              },
+              "visits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "savedPlaceId": {
+                      "type": "null"
+                    },
+                    "placeName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "regionName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "startTime": {
+                      "type": "string",
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "durationMinutes": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "mealType": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "breakfast",
+                            "lunch",
+                            "dinner"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "savedPlaceId",
+                    "placeName",
+                    "regionName",
+                    "startTime",
+                    "durationMinutes",
+                    "description",
+                    "mealType"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "date",
+              "visits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "days"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "repairExample": {
+    "type": "json_schema",
+    "name": "trip_itinerary",
+    "strict": true,
+    "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "enum": [
+                  "2026-11-03",
+                  "2026-11-04",
+                  "2026-11-05",
+                  "2026-11-06",
+                  "2026-11-07"
+                ]
+              },
+              "visits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "savedPlaceId": {
+                      "type": "null"
+                    },
+                    "placeName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "regionName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "startTime": {
+                      "type": "string",
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "durationMinutes": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "mealType": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "breakfast",
+                            "lunch",
+                            "dinner"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sourceVisitId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "visit-1",
+                            "visit-2",
+                            "visit-3",
+                            "visit-4",
+                            "visit-5",
+                            "visit-6",
+                            "visit-7",
+                            "visit-8",
+                            "visit-9",
+                            "visit-10",
+                            "visit-11",
+                            "visit-12",
+                            "visit-13",
+                            "visit-14",
+                            "visit-15"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "placeAction": {
+                      "type": "string",
+                      "enum": [
+                        "preserve",
+                        "replace",
+                        "new"
+                      ]
+                    },
+                    "requestEvidence": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 500
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "savedPlaceId",
+                    "placeName",
+                    "regionName",
+                    "startTime",
+                    "durationMinutes",
+                    "description",
+                    "mealType",
+                    "sourceVisitId",
+                    "placeAction",
+                    "requestEvidence"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "date",
+              "visits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "days"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "repairNote": "visit ID enums depend on each generated draft. Freeze schema builder source; do not reuse another draft's concrete IDs."
+}

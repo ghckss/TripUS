@@ -13,7 +13,9 @@ import {
 interface GoogleTextSearchResponse {
   places?: Array<{
     id?: string;
-    displayName?: { text?: string };
+    displayName?: { text?: string; languageCode?: string };
+    types?: string[];
+    addressComponents?: PlaceSearchCandidate['addressComponents'];
     formattedAddress?: string;
     primaryType?: string;
     location?: { latitude?: number; longitude?: number };
@@ -60,7 +62,7 @@ export class GooglePlaceSearchAdapter implements PlaceSearchPort {
       headers: {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': this.apiKey,
-        'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.primaryType,places.location,places.regularOpeningHours,places.utcOffsetMinutes',
+        'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.primaryType,places.location,places.regularOpeningHours,places.utcOffsetMinutes,places.types,places.addressComponents',
       },
       body: JSON.stringify(requestBody),
       signal: AbortSignal.any([AbortSignal.timeout(8_000), ...(signal ? [signal] : [])]),
@@ -73,6 +75,9 @@ export class GooglePlaceSearchAdapter implements PlaceSearchPort {
     return (responseBody.places ?? []).flatMap((place) => place.id && place.displayName?.text ? [{
       googlePlaceId: place.id,
       name: place.displayName.text,
+      ...(place.displayName.languageCode ? { displayNameLanguageCode: place.displayName.languageCode } : {}),
+      ...(place.types ? { types: place.types } : {}),
+      ...(place.addressComponents ? { addressComponents: place.addressComponents, countryCode: place.addressComponents.find((c) => c.types.includes('country'))?.shortText ?? null } : {}),
       address: place.formattedAddress ?? null,
       primaryType: place.primaryType ?? null,
       latitude: place.location?.latitude ?? null,

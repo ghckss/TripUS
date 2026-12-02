@@ -195,19 +195,25 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
         { role: 'system', content: buildPlannerSystemPrompt() },
         { role: 'user', content: JSON.stringify(request) },
       ]);
-      const assess = async (plan: AiPlannerOutput, identities?: PlanValidationContext['identities']): Promise<PlanAssessment> => {
-        controller.signal.throwIfAborted();
-        return context?.assess ? context.assess(plan, { signal: controller.signal, deadlineMs, identities }) : { issues: [], resolvedVisits: [] };
+      const assess = async (plan: AiPlannerOutput, identities?: PlanValidationContext['identities'], pass = 'generate'): Promise<PlanAssessment> => {
+        try {
+          controller.signal.throwIfAborted();
+          const result: PlanAssessment = context?.assess ? await context.assess(plan, { signal: controller.signal, deadlineMs, identities }) : { issues: [], resolvedVisits: [], execution: { status: 'not_executed', reason: 'no_assessor' } };
+          result.execution ??= { status: 'completed' };
+          tracePlanner(`${pass}.assessment_status`, result.execution); return result;
+        } catch (error) {
+          tracePlanner(`${pass}.assessment_status`, { status: controller.signal.aborted ? 'interrupted' : 'failed', reason: error instanceof Error ? error.name : 'UnknownError' }); throw error;
+        }
       };
       let structuralIssues = validateAiPlan(draft, input);
-      let draftAssessment: PlanAssessment = structuralIssues.some((i) => i.issue !== 'overlap') ? { issues: [], resolvedVisits: [] } : await assess(draft);
+      let draftAssessment: PlanAssessment = structuralIssues.some((i) => i.issue !== 'overlap') ? { issues: [], resolvedVisits: [], execution: { status: 'not_executed', reason: 'generate_structure_failed' } } : await assess(draft);
       if (context?.correctTimes) {
         const corrected = await context.correctTimes(draft, draftAssessment, { signal: controller.signal, deadlineMs });
         draft = corrected.plan; draftAssessment = corrected.assessment; structuralIssues = validateAiPlan(draft, input);
       }
       const draftIssues = [...structuralIssues, ...draftAssessment.issues.filter((issue) => issue.severity === 'error')];
       writeStructuredLog('info', 'ai.planner.validation', { generationId: context?.generationId, tripId: context?.tripId, pass: 'generate', issues: draftIssues.map(publicIssue) });
-      tracePlanner('generate.validation', { issues: draftIssues });
+      tracePlanner('generate.validation', { issues: draftIssues, physicalAssessment: draftAssessment.execution });
       const remainingMs = deadlineMs - Date.now();
       const reviewBudgetMs = Math.min(30_000, Math.ceil(this.timeoutMs * 0.2));
       if (draftIssues.length === 0 && remainingMs < reviewBudgetMs) {
@@ -232,7 +238,9 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
         const correction = correctionIds.length ? interpretCorrection(rawReviewed, draft, draftAssessment, input) : null;
         const reviewed = correction?.plan ?? rawReviewed;
         const reviewStructuralIssues = [...validateAiPlan(reviewed, input), ...(correction?.issues ?? [])];
-        const reviewAssessment = reviewStructuralIssues.length ? { issues: [], resolvedVisits: [] } : await assess(reviewed, correction?.identities);
+        tracePlanner('correction.gate', { status: 'completed', passed: reviewStructuralIssues.length === 0, issues: reviewStructuralIssues });
+        const reviewAssessment: PlanAssessment = reviewStructuralIssues.length ? { issues: [], resolvedVisits: [], execution: { status: 'not_executed', reason: 'correction_gate_failed' } } : await assess(reviewed, correction?.identities, correctionPass);
+        if (reviewStructuralIssues.length) tracePlanner(`${correctionPass}.assessment_status`, reviewAssessment.execution);
         tracePlanner('correction.identities', { identities: correction?.identities ?? [], issues: correction?.issues ?? [] });
         tracePlanner('correction.assessment_comparison', compareAssessments(draftAssessment, reviewAssessment));
         const reviewIssues: PlanValidationIssue[] = [...reviewStructuralIssues, ...reviewAssessment.issues.filter((issue) => issue.severity === 'error')];

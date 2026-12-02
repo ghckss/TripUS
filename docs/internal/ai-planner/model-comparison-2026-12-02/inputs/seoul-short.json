@@ -1,0 +1,48 @@
+{
+  "trip": {
+    "title": "서울 짧은 당일",
+    "destination": "대한민국",
+    "regions": [
+      {
+        "name": "서울",
+        "address": "서울",
+        "latitude": null,
+        "longitude": null
+      }
+    ],
+    "startDate": "2027-04-06",
+    "endDate": "2027-04-06",
+    "nights": 0,
+    "days": 1,
+    "timezone": "Asia/Seoul",
+    "startTimeMeaning": "ready_to_travel",
+    "endTimeMeaning": "arrival_at_end_point"
+  },
+  "additionalRequests": "매일 오후 2시부터 오후 6시까지만 활동할 수 있습니다. 서울숲에서 산책하고 저녁 식사도 가능하면 계획해 주세요. 혼잡한 쇼핑몰은 피해주세요.",
+  "lodgings": [],
+  "startPoint": {
+    "name": "서울역",
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "time": "14:00"
+  },
+  "endPoint": {
+    "name": "서울역",
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "time": "18:00"
+  },
+  "places": [],
+  "itineraryDates": [
+    "2027-04-06"
+  ],
+  "dayLodgings": [
+    {
+      "date": "2027-04-06",
+      "startLodging": null,
+      "endLodging": null
+    }
+  ]
+}

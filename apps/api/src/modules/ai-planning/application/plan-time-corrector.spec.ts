@@ -1,3 +1,4 @@
+import type { PlaceSearchCandidate } from '../../places/domain/place-search.port';
 import { describe, expect, it, vi } from 'vitest';
 import { correctPlanTimes } from './plan-time-corrector';
 import { PlanAssessor } from './plan-assessor';
@@ -75,4 +76,74 @@ it('reproduces the actual v24 preopening and 148-minute route together without c
 it('does not certify a correction when its new departure has no route estimate', async()=>{
  const x=setup();const a=await x.assessor.assess(x.plan,x.context);x.transit.mockResolvedValue(null);
  expect((await correctPlanTimes(x.plan,a,x.input,x.assessor.assess.bind(x.assessor),x.context)).plan).toBe(x.plan);
+});
+it('corrects a time-only date while preserving another date requiring place repair',async()=>{
+ const x=setup();const a=await x.assessor.assess(x.plan,x.context);
+ const other='2026-11-06';x.input.days.push({date:other,startLodging:null,endLodging:null});x.plan.days.push({date:other,visits:[{...visit,startTime:'12:00'}]});
+ const complete=await x.assessor.assess(x.plan,x.context);
+ a.resolvedVisits=complete.resolvedVisits;a.routeLegs=complete.routeLegs;
+ a.issues.push({date:other,visitIndex:0,issue:'PLACE_MATCH_FAILED',severity:'error'});
+ const reassess=vi.fn(async(plan:AiPlannerOutput,context:Parameters<typeof x.assessor.assess>[1])=>{
+  const result=await x.assessor.assess(plan,context);
+  return {...result,issues:[...result.issues.filter(i=>i.date!==other),{date:other,visitIndex:0,issue:'PLACE_MATCH_FAILED',severity:'error' as const}]};
+ });
+ const r=await correctPlanTimes(x.plan,a,x.input,reassess,x.context);
+ expect(r.plan.days[0]!.visits[0]!.startTime).toBe('09:00');
+ expect(r.plan.days[1]).toEqual(x.plan.days[1]);
+ expect(r.assessment.issues.filter(i=>i.severity==='error')).toEqual([{date:other,visitIndex:0,issue:'PLACE_MATCH_FAILED',severity:'error'}]);
+});
+it('rejects a newly introduced error on another date rather than comparing only error counts',async()=>{
+ const x=setup();const a=await x.assessor.assess(x.plan,x.context);
+ const reassess=vi.fn(async(plan:AiPlannerOutput,context:Parameters<typeof x.assessor.assess>[1])=>{
+  const result=await x.assessor.assess(plan,context);
+  result.issues.push({date:'2026-11-06',visitIndex:0,issue:'PLACE_MATCH_MISMATCH',severity:'error',evidence:{reason:'new_conflict'}});
+  return result;
+ });
+ const r=await correctPlanTimes(x.plan,a,x.input,reassess,x.context);
+ expect(r.plan).toBe(x.plan);
+});
+it('keeps an unrelated unknown boundary route and unknown hours while correcting a known leg',async()=>{
+ const x=setup(['09:00','10:15','14:00']);
+ const originalSearch=x.search.getMockImplementation()!;
+ x.search.mockImplementation(async(name:string)=>{
+  const rows=await originalSearch(name) as PlaceSearchCandidate[];
+  return name.includes('Gamma')?rows.map((p)=>({...p,regularOpeningHours:null})):rows;
+ });
+ x.input.trip.startPoint={name:'Unsupported international origin',address:null,latitude:null,longitude:null,time:'08:00'};
+ const a=await x.assessor.assess(x.plan,x.context);
+ expect(a.issues).toContainEqual(expect.objectContaining({issue:'ROUTE_UNKNOWN',visitIndex:0}));
+ const r=await correctPlanTimes(x.plan,a,x.input,x.assessor.assess.bind(x.assessor),x.context);
+ expect(r.plan.days[0]!.visits.map(v=>v.startTime)).toEqual(['09:00','10:30','14:00']);
+ expect(r.assessment.issues).toContainEqual(expect.objectContaining({issue:'ROUTE_UNKNOWN',visitIndex:0}));
+ expect(r.assessment.issues).toContainEqual(expect.objectContaining({issue:'OPENING_HOURS_UNKNOWN',visitIndex:2}));
+ expect(r.assessment.issues.filter(i=>i.severity==='error')).toEqual([]);
+ expect(x.search).toHaveBeenCalledTimes(3);
+ // Moving Beta changes its departure to Gamma; the incoming leg to Beta reuses its unchanged departure.
+ expect(x.transit).toHaveBeenCalledTimes(3);
+});
+it('does not move a visit whose own opening hours are unknown',async()=>{
+ const x=setup(['09:00','10:15']);const a=await x.assessor.assess(x.plan,x.context);
+ a.resolvedVisits[1]!.place!.regularOpeningHours=null;
+ expect((await correctPlanTimes(x.plan,a,x.input,x.assessor.assess.bind(x.assessor),x.context)).plan).toBe(x.plan);
+});
+it('rejects worsening an existing error on another date',async()=>{
+ const x=setup();const a=await x.assessor.assess(x.plan,x.context);
+ a.issues.push({date:'2026-11-06',visitIndex:1,issue:'INSUFFICIENT_TRAVEL_TIME',severity:'error',evidence:{insufficientMinutes:2}});
+ const assess=async(plan:AiPlannerOutput,context:Parameters<typeof x.assessor.assess>[1])=>{
+  const r=await x.assessor.assess(plan,context);r.issues.push({date:'2026-11-06',visitIndex:1,issue:'INSUFFICIENT_TRAVEL_TIME',severity:'error',evidence:{insufficientMinutes:20}});return r;
+ };
+ expect((await correctPlanTimes(x.plan,a,x.input,assess,x.context)).plan).toBe(x.plan);
+});
+import { timeCorrectionImpact } from './plan-time-corrector';
+it('tracks changed arrival slack independently of changed departure time',()=>{
+ const x=setup(['09:00','10:15','14:00']);const after=structuredClone(x.plan);after.days[0]!.visits[1]!.startTime='10:30';
+ const legs=[{date,visitIndex:0,durationMinutes:null},{date,visitIndex:1,durationMinutes:30},{date,visitIndex:2,durationMinutes:30}];
+ expect(timeCorrectionImpact(x.plan,after,legs).map(l=>l.visitIndex)).toEqual([1,2]);
+});
+it('rejects a moved visit becoming unknown during final reassessment',async()=>{
+ const x=setup();const a=await x.assessor.assess(x.plan,x.context);
+ const assess=async(plan:AiPlannerOutput,context:Parameters<typeof x.assessor.assess>[1])=>{
+  const r=await x.assessor.assess(plan,context);r.issues.push({date,visitIndex:0,issue:'OPENING_HOURS_UNKNOWN',severity:'unknown'});return r;
+ };
+ expect((await correctPlanTimes(x.plan,a,x.input,assess,x.context)).plan).toBe(x.plan);
 });

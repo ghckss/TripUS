@@ -1,0 +1,59 @@
+{
+  "trip": {
+    "title": "서울 고정 시각 방문",
+    "destination": "대한민국",
+    "regions": [
+      {
+        "name": "서울",
+        "address": "서울",
+        "latitude": null,
+        "longitude": null
+      }
+    ],
+    "startDate": "2027-04-06",
+    "endDate": "2027-04-06",
+    "nights": 0,
+    "days": 1,
+    "timezone": "Asia/Seoul",
+    "startTimeMeaning": "ready_to_travel",
+    "endTimeMeaning": "arrival_at_end_point"
+  },
+  "additionalRequests": "4월 6일 오후 2시에 국립중앙박물관 예약 방문이 있습니다. 이 시각을 유지하고 앞뒤로 점심과 공원 산책을 계획해 주세요.",
+  "lodgings": [],
+  "startPoint": {
+    "name": "서울역",
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "time": "10:00"
+  },
+  "endPoint": {
+    "name": "서울역",
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "time": "19:00"
+  },
+  "places": [
+    {
+      "id": "synthetic-user-museum",
+      "name": "국립중앙박물관",
+      "address": "서울 용산구",
+      "latitude": null,
+      "longitude": null,
+      "tag": "sight",
+      "preference": "must_visit",
+      "note": "모의 사용자 입력: 2027-04-06 14:00 고정 예약 방문. 실제 예약 기록이 아님."
+    }
+  ],
+  "itineraryDates": [
+    "2027-04-06"
+  ],
+  "dayLodgings": [
+    {
+      "date": "2027-04-06",
+      "startLodging": null,
+      "endLodging": null
+    }
+  ]
+}

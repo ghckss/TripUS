@@ -362,3 +362,18 @@ describe('time correction and identity-aware correction integration', () => {
   expect(stream).toHaveBeenCalledTimes(2);expect(assess).toHaveBeenCalledTimes(1);
  });
 });
+it('records a failed correction gate separately from an unexecuted physical assessment',async()=>{
+ const directory=mkdtempSync(join(tmpdir(),'tripus-gate-status-'));
+ const generationId=randomUUID();
+ try {
+  const {adapter,finalResponse}=streamingFixture({OPENAI_TIMEOUT_MS:600000,AI_PLANNER_DEBUG_ENABLED:true,AI_PLANNER_DEBUG_DIRECTORY:directory});
+  finalResponse.mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[visit]}]}}).mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[{...visit,sourceVisitId:null,placeAction:'preserve',requestEvidence:null}]}]}});
+  const assess=vi.fn().mockResolvedValue({issues:[{issue:'PLACE_MATCH_FAILED',severity:'error',date,visitIndex:0}],resolvedVisits:[{date,visitIndex:0,visitId:'one',place:null}]});
+  await expect(adapter.generate(plannerInput,{generationId,tripId:'trip',assess})).rejects.toMatchObject({reason:'invalid_output'});
+  const records=readdirSync(join(directory,generationId)).filter(f=>/^\d{4}-/.test(f)).map(f=>JSON.parse(readFileSync(join(directory,generationId,f),'utf8')) as {stage:string;data:unknown});
+  expect(records.find(r=>r.stage==='correction.gate')?.data).toMatchObject({status:'completed',passed:false});
+  expect(records.find(r=>r.stage==='repair.assessment_status')?.data).toMatchObject({status:'not_executed',reason:'correction_gate_failed'});
+  expect(records.find(r=>r.stage==='correction.assessment_comparison')?.data).toMatchObject({newErrorsKnown:false,original:[{status:'unverified'}]});
+  expect(assess).toHaveBeenCalledTimes(1);
+ }finally{rmSync(directory,{recursive:true,force:true});}
+});

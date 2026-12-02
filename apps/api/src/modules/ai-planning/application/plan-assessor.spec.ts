@@ -83,3 +83,21 @@ it('trusts an authorized saved ID even when the model uses a different display a
  const assessor=new PlanAssessor(brief,{search} as never,{transit},new Map([['saved',place]]));
  expect((await assessor.assess(plan,context)).resolvedVisits[0]!.place?.googlePlaceId).toBe('known');expect(search).not.toHaveBeenCalled();
 });
+it('retains provisional identity evidence across time and description changes without a new search',async()=>{
+ const {context,transit}=setup();
+ const query={...visit,placeName:'Blue Waterfall',description:'폭포 관광'};
+ const search=vi.fn().mockResolvedValue([{googlePlaceId:'translated',name:'푸른 폭포',primaryType:'waterfall',address:'Taiwan',latitude:25,longitude:121}]);
+ const assessor=new PlanAssessor(input,{search} as never,{transit});
+ const first=await assessor.assess({days:[{date,visits:[query]}]},context);
+ expect(first.resolvedVisits[0]?.identityEvidence?.status).toBe('unknown');
+ const second=await assessor.assess({days:[{date,visits:[{...query,startTime:'12:00',description:'다르게 설명'}]}]},{...context,identities:[{date,visitIndex:0,sourceVisitId:first.resolvedVisits[0]!.visitId!,action:'preserve'}]});
+ expect(second.resolvedVisits[0]).toMatchObject({place:{googlePlaceId:'translated'},provenance:'ai_search',identityEvidence:first.resolvedVisits[0]!.identityEvidence});
+ expect(second.issues).toContainEqual(expect.objectContaining({issue:'PLACE_IDENTITY_UNKNOWN'}));
+ expect(second.issues).toContainEqual(expect.objectContaining({issue:'PLACE_IDENTITY_REQUIRES_REVIEW',severity:'review'}));
+ expect(search).toHaveBeenCalledTimes(1);
+ search.mockResolvedValue([{googlePlaceId:'new',name:'New Park',primaryType:'park',address:'Taiwan',latitude:25,longitude:121}]);
+ const third=await assessor.assess({days:[{date,visits:[{...query,placeName:'New Park'}]}]},{...context,identities:[{date,visitIndex:0,sourceVisitId:first.resolvedVisits[0]!.visitId!,action:'replace'}]});
+ expect(third.resolvedVisits[0]).toMatchObject({previousGooglePlaceId:'translated',place:{googlePlaceId:'new'},identityEvidence:{status:'confirmed'}});
+ expect(third.issues.some(i=>i.issue==='PLACE_IDENTITY_UNKNOWN')).toBe(false);
+ expect(search).toHaveBeenCalledTimes(2);
+});

@@ -1,4 +1,7 @@
-import { isFoodFacility, isNonMealFacility } from './place-candidate-selection';
+import { placeNameEvidence } from './place-name-evidence';
+import { requestedCountries } from './place-geography';
+import { effectivePlaceType, placeCompatibility } from './place-compatibility';
+import { candidateEligibility, isFoodFacility, isNonMealFacility } from './place-candidate-selection';
 import { requestedDailyTimeWindow } from './requested-daily-time-window';
 import type { AiPlannerInput, AiPlannerOutput } from './ai-planner.port';
 import type { PlaceSearchCandidate } from '../../places/domain/place-search.port';
@@ -17,9 +20,13 @@ export interface ResolvedVisit {
   failure?: string;
   visitId?: string;
   identityAction?: string;
+  identityEvidence?: ReturnType<typeof placeNameEvidence>;
+  compatibilityEvidence?: ReturnType<typeof placeCompatibility>;
+  provenance?: 'user_saved' | 'ai_search';
   previousGooglePlaceId?: string | null;
 }
 export interface PlanAssessment {
+  execution?: { status: 'completed' | 'not_executed' | 'failed' | 'interrupted'; reason?: string };
   issues: PlanIssue[];
   resolvedVisits: ResolvedVisit[];
   routeLegs?: Array<{ date: string; visitIndex: number; durationMinutes: number | null; originGooglePlaceId?: string; destinationGooglePlaceId?: string }>;
@@ -72,6 +79,19 @@ export function validateResolvedPlan(plan: AiPlannerOutput, input: AiPlannerInpu
       const place = match?.place;
       const add = (issue: PlanIssue) => issues.push({ ...issue, date: day.date, visitIndex });
       if (!place) { add({ issue: 'PLACE_MATCH_FAILED', severity: 'error', evidence: { reason: match?.failure ?? 'not_found', placeName: visit.placeName } }); continue; }
+      const compatibility = placeCompatibility(visit, place, requestedCountries(input));
+      if (compatibility.status === 'incompatible' && compatibility.reason !== 'meal_at_non_food_facility') add({ issue: 'PLACE_MATCH_MISMATCH', severity: 'error', evidence: { reason: compatibility.reason, requested: visit, place } });
+      if (compatibility.status === 'unknown' || match?.compatibilityEvidence?.status === 'unknown') add({ issue: 'PLACE_COMPATIBILITY_UNKNOWN', severity: 'unknown', evidence: { reason: match?.compatibilityEvidence?.status === 'unknown' ? match.compatibilityEvidence.reason : compatibility.reason, requestedRegion: visit.regionName, address: place.address, primaryType: place.primaryType } });
+      // Existing user IDs and explicitly preserved physical POIs are provenance, not new name lookups.
+      if (!visit.savedPlaceId && match?.provenance !== 'user_saved' && (match?.identityAction !== 'preserve' || match.identityEvidence)) {
+        const identity = match?.identityEvidence ?? placeNameEvidence(visit.placeName, place.name, place.address);
+        if (match?.identityAction !== 'preserve' && !candidateEligibility(visit, place, requestedCountries(input)).eligible && identity.accepted && identity.status === 'unknown') add({ issue: 'PLACE_MATCH_UNVERIFIED', severity: 'error', evidence: { reason: candidateEligibility(visit, place, requestedCountries(input)).reason, identity, googlePlaceId: place.googlePlaceId } });
+        if (!identity.accepted) add({ issue: 'PLACE_MATCH_MISMATCH', severity: 'error', evidence: { reason: 'name_identity_conflict', identity, place } });
+        else if (identity.status === 'unknown') {
+          add({ issue: 'PLACE_IDENTITY_UNKNOWN', severity: 'unknown', evidence: { identity, googlePlaceId: place.googlePlaceId, provenance: match?.provenance ?? 'ai_search' } });
+          add({ issue: 'PLACE_IDENTITY_REQUIRES_REVIEW', severity: 'review', evidence: { identity, googlePlaceId: place.googlePlaceId, reason: 'provisional_search_match' } });
+        }
+      }
       const previous = ids.get(place.googlePlaceId);
       if (previous !== undefined) {
         // Explicit repeated saved references are user provenance, unlike collisions between new recommendations.
@@ -81,7 +101,7 @@ export function validateResolvedPlan(plan: AiPlannerOutput, input: AiPlannerInpu
         add({ issue: intentional ? 'REVISIT_REQUIRES_REVIEW' : 'DUPLICATE_RESOLVED_PLACE', severity: intentional ? 'review' : 'error', evidence: { googlePlaceId: place.googlePlaceId, previousVisitIndex: previous, previousName: original.placeName, placeName: visit.placeName } });
       }
       ids.set(place.googlePlaceId, visitIndex);
-      const type = place.primaryType ?? '';
+      const type = effectivePlaceType(place);
       if (broad.has(type)) add({ issue: 'PLACE_MATCH_MISMATCH', severity: 'error', evidence: { reason: 'administrative_area', place } });
       else if (type === 'national_park') add({ issue: 'VISIT_POINT_REQUIRES_REVIEW', severity: 'review', evidence: { place } });
       if (!visit.mealType && !/station|terminal|tunnel|역|정거장|터널|隧道/i.test(visit.placeName) && /bus_stop|transit_station|transportation_service/.test(type)) add({ issue: 'PLACE_MATCH_MISMATCH', severity: 'error', evidence: { reason: 'transport_poi_for_visit', primaryType: type } });
@@ -90,7 +110,7 @@ export function validateResolvedPlan(plan: AiPlannerOutput, input: AiPlannerInpu
         add({ issue: 'PLACE_MATCH_MISMATCH', severity: explicitPurpose ? 'error' : 'review', evidence: { reason: 'incompatible_facility_type', requested: visit.placeName, place } });
       }
       const hours = openingHoursIssue(day.date, visit.startTime, visit.durationMinutes, place);
-      if (hours) add(hours);
+      if (hours) add({ ...hours, evidence: { ...hours.evidence, actualGooglePlaceId: place.googlePlaceId, requestedPlaceName: visit.placeName, actualPlaceName: place.name, identityStatus: match?.identityEvidence?.status ?? (visit.savedPlaceId ? 'user_saved' : 'not_recorded') } });
       if (visit.mealType) {
         const describesFood = food.test(visit.description);
         if (isNonMealFacility(type)) add({ issue: 'MEAL_PURPOSE_MISMATCH', severity: 'error', evidence: { primaryType: type, description: visit.description, mealType: visit.mealType } });

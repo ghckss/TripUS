@@ -1,0 +1,31 @@
+{
+  "a": [
+    {
+      "stage": "generate.request",
+      "systemSha256": "ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91",
+      "matchesFrozenActualSystem": true,
+      "inputMatchesOriginal": true
+    },
+    {
+      "stage": "repair.request",
+      "systemSha256": "ad991e15b3babc5991828d45332fa102a94795aac7b9ef082b7e8e790af64693",
+      "matchesFrozenActualSystem": true,
+      "inputMatchesOriginal": null
+    }
+  ],
+  "b": [
+    {
+      "stage": "generate.request",
+      "systemSha256": "ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91",
+      "matchesFrozenActualSystem": true,
+      "inputMatchesOriginal": true
+    },
+    {
+      "stage": "repair.request",
+      "systemSha256": "ad991e15b3babc5991828d45332fa102a94795aac7b9ef082b7e8e790af64693",
+      "matchesFrozenActualSystem": true,
+      "inputMatchesOriginal": null
+    }
+  ],
+  "sourceUnchangedAfterBoth": true
+}

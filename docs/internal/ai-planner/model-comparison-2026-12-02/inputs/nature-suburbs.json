@@ -1,0 +1,48 @@
+{
+  "trip": {
+    "title": "타이베이 자연 근교",
+    "destination": "대만",
+    "regions": [
+      {
+        "name": "타이베이",
+        "address": "타이베이",
+        "latitude": null,
+        "longitude": null
+      }
+    ],
+    "startDate": "2027-04-06",
+    "endDate": "2027-04-08",
+    "nights": 2,
+    "days": 3,
+    "timezone": "Asia/Taipei",
+    "startTimeMeaning": "ready_to_travel",
+    "endTimeMeaning": "arrival_at_end_point"
+  },
+  "additionalRequests": "도심 쇼핑은 피하고 산책로와 강변, 해변 위주로 여유롭게 여행하고 싶습니다. 매일 오전 9시부터 오후 7시까지 활동합니다. 등산로는 구체적인 방문 지점으로 추천해 주세요.",
+  "lodgings": [],
+  "startPoint": null,
+  "endPoint": null,
+  "places": [],
+  "itineraryDates": [
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08"
+  ],
+  "dayLodgings": [
+    {
+      "date": "2027-04-06",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-07",
+      "startLodging": null,
+      "endLodging": null
+    },
+    {
+      "date": "2027-04-08",
+      "startLodging": null,
+      "endLodging": null
+    }
+  ]
+}

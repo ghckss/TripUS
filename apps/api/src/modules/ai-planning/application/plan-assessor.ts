@@ -1,4 +1,7 @@
-import { selectPlaceCandidate } from '../domain/place-candidate-selection';
+import { placeNameEvidence } from '../domain/place-name-evidence';
+import { placeCompatibility } from '../domain/place-compatibility';
+import { requestedCountries } from '../domain/place-geography';
+import { candidateEligibility, selectPlaceCandidate } from '../domain/place-candidate-selection';
 import type { AiPlannerInput, AiPlannerOutput } from '../domain/ai-planner.port';
 import type { PlanAssessment, PlanValidationContext, ResolvedVisit } from '../domain/plan-validation';
 import { validateResolvedPlan } from '../domain/plan-validation';
@@ -9,7 +12,7 @@ import { tracePlanner } from '../debug/planner-trace';
 /** Per-generation cache: no user requests or travel plans survive into another request. */
 export class PlanAssessor {
   private readonly searches = new Map<string, Promise<PlaceSearchCandidate[]>>();
-  private readonly identities = new Map<string, { place: PlaceSearchCandidate | null; date: string }>();
+  private readonly identities = new Map<string, { place: PlaceSearchCandidate | null; date: string; identityEvidence?: ResolvedVisit['identityEvidence']; compatibilityEvidence?: ResolvedVisit['compatibilityEvidence']; provenance?: ResolvedVisit['provenance'] }>();
   private nextIdentity = 0;
   private readonly routes = new Map<string, Promise<TransitRouteEstimate | null>>();
   private readonly details = new Map<string, Promise<PlaceSearchCandidate | null>>();
@@ -29,7 +32,8 @@ export class PlanAssessor {
         if (identity?.action === 'preserve') {
           const previous = identity.sourceVisitId ? this.identities.get(identity.sourceVisitId) : undefined;
           resolvedVisits.push({ date: day.date, visitIndex, visitId: identity.sourceVisitId ?? undefined,
-            place: previous?.place ?? null, identityAction: 'preserve', previousGooglePlaceId: previous?.place?.googlePlaceId ?? null,
+            place: previous?.place ?? null, identityEvidence: previous?.identityEvidence, compatibilityEvidence: previous?.compatibilityEvidence, provenance: previous?.provenance,
+            identityAction: 'preserve', previousGooglePlaceId: previous?.place?.googlePlaceId ?? null,
             ...(!previous ? { failure: 'unknown_visit_identity' } : {}) });
           continue;
         }
@@ -66,13 +70,16 @@ export class PlanAssessor {
         const options = candidates.get(`${day.date}:${visitIndex}`) ?? [];
         // A saved reference already identifies the physical POI; model spelling is not a new identity lookup.
         const place = visit.savedPlaceId && this.saved.has(visit.savedPlaceId) ? options[0] ?? null
-          : selectPlaceCandidate(visit, options, used, this.input.trip.regions);
-        tracePlanner('validation.place_candidates', { date: day.date, visitIndex, requested: visit, candidates: candidates.get(`${day.date}:${visitIndex}`) ?? [], selected: place });
+          : selectPlaceCandidate(visit, options, used, this.input.trip.regions, requestedCountries(this.input));
+        tracePlanner('validation.place_candidates', { date: day.date, visitIndex, requested: visit, candidates: candidates.get(`${day.date}:${visitIndex}`) ?? [], selected: place, compatibility: options.map((p) => ({ googlePlaceId: p.googlePlaceId, ...placeCompatibility(visit, p, requestedCountries(this.input)), selectionEvidence: candidateEligibility(visit, p, requestedCountries(this.input)), identityEvidence: placeNameEvidence(visit.placeName, p.name, p.address), selected: p === place })) });
         const visitId = identity?.sourceVisitId ?? `visit-${++this.nextIdentity}`;
         const previousGooglePlaceId = this.identities.get(visitId)?.place?.googlePlaceId ?? null;
-        this.identities.set(visitId, { place, date: day.date });
+        const provenance = visit.savedPlaceId ? 'user_saved' as const : 'ai_search' as const;
+        const identityEvidence = place && provenance === 'ai_search' ? placeNameEvidence(visit.placeName, place.name, place.address) : undefined;
+        const compatibilityEvidence = place ? placeCompatibility(visit, place, requestedCountries(this.input)) : undefined;
+        this.identities.set(visitId, { place, date: day.date, identityEvidence, compatibilityEvidence, provenance });
         if (place) used.add(place.googlePlaceId);
-        resolvedVisits.push({ date: day.date, visitIndex, place, visitId, previousGooglePlaceId,
+        resolvedVisits.push({ date: day.date, visitIndex, place, visitId, previousGooglePlaceId, identityEvidence, compatibilityEvidence, provenance,
           identityAction: identity?.action ?? 'initial', ...(!place ? { failure: 'no_suitable_candidate' } : {}) });
       }
     }
@@ -96,7 +103,9 @@ export class PlanAssessor {
         const gapMinutes = timeMinutes(next.visit.startTime) - endMinutes;
         const departureTime = localDeparture(day.date, endMinutes, this.input.trip.timezone);
         const origin = previous.place, destination = next.place;
-        const base = { date: day.date, visitIndex: next.visitIndex, evidence: { origin, destination, gapMinutes, departureTime, requestedMode: mode } };
+        const base = { date: day.date, visitIndex: next.visitIndex, evidence: { origin, destination, gapMinutes, departureTime, requestedMode: mode,
+          originIdentityStatus: resolvedVisits.find((r) => r.date === day.date && r.visitIndex === previous.visitIndex)?.identityEvidence?.status ?? (previous.visitIndex < 0 ? 'user_boundary' : 'not_available'),
+          destinationIdentityStatus: resolvedVisits.find((r) => r.date === day.date && r.visitIndex === next.visitIndex)?.identityEvidence?.status ?? (next.visitIndex === day.visits.length ? 'user_boundary' : 'not_available') } };
         if (!this.routing || !origin?.googlePlaceId || !destination?.googlePlaceId || !departureTime) {
           routeLegs.push({ date: day.date, visitIndex: next.visitIndex, durationMinutes: null, originGooglePlaceId: origin?.googlePlaceId, destinationGooglePlaceId: destination?.googlePlaceId });
           issues.push({ ...base, issue: 'ROUTE_UNKNOWN', severity: 'unknown' }); continue;
@@ -119,7 +128,7 @@ export class PlanAssessor {
         else if (gapMinutes < route.durationMinutes) issues.push({ ...base, issue: 'INSUFFICIENT_TRAVEL_TIME', severity: 'error', evidence: { ...base.evidence, route, insufficientMinutes: route.durationMinutes - gapMinutes } });
       }
     }
-    const result = { issues, resolvedVisits, routeLegs };
+    const result: PlanAssessment = { issues, resolvedVisits, routeLegs, execution: { status: 'completed' } };
     tracePlanner('resolved.validation', result);
     return result;
   }

@@ -22,6 +22,10 @@ export interface PlaceSchedulingDetails {
 
 export interface PlaceSearchCandidate {
   googlePlaceId: string;
+  displayNameLanguageCode?: string | null;
+  types?: string[];
+  countryCode?: string | null;
+  addressComponents?: Array<{ longText: string; shortText?: string; types: string[]; languageCode?: string }>;
   name: string;
   address: string | null;
   primaryType: string | null;

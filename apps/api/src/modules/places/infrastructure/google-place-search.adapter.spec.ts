@@ -83,6 +83,18 @@ describe('GooglePlaceSearchAdapter photos', () => {
 describe('GooglePlaceSearchAdapter map search', () => {
   afterEach(() => vi.unstubAllGlobals());
 
+  it('keeps language, country components and types from the same text search response', async () => {
+    const components = [{ longText: '台灣', shortText: 'TW', types: ['country'], languageCode: 'zh-Hant' }];
+    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ places: [{ id: 'one', displayName: { text: '장소', languageCode: 'ko' }, addressComponents: components, types: ['restaurant', 'food', 'point_of_interest'] }] })));
+    vi.stubGlobal('fetch', request);
+    const adapter = new GooglePlaceSearchAdapter({ getOrThrow: () => 'key' } as unknown as ConfigService);
+    expect((await adapter.search('장소', '대만'))[0]).toMatchObject({ displayNameLanguageCode: 'ko', countryCode: 'TW', addressComponents: components, types: ['restaurant', 'food', 'point_of_interest'] });
+    expect(request).toHaveBeenCalledTimes(1);
+    const options = request.mock.calls[0]?.[1] as RequestInit;
+    expect((options.headers as Record<string, string>)['X-Goog-FieldMask']).toContain('places.addressComponents');
+    expect(JSON.parse(options.body as string) as unknown).toMatchObject({ languageCode: 'ko' });
+  });
+
   it('restricts text search to the viewport and removes out-of-area named matches', async () => {
     const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ places: [
       { id: 'inside', displayName: { text: '영역 안 카페' }, location: { latitude: 37.5, longitude: 127 } },
