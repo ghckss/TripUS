@@ -1,0 +1,54 @@
+{
+  "mode": "prepared_mock_only",
+  "productSourceSha256": "47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf",
+  "productSourceUnchanged": true,
+  "harnessFiles": [
+    {
+      "file": "tools/ai-planner-prompt-ab/live-preload.cjs",
+      "sha256": "ec587038270795779cafd82aa861e86626c044173f5d31c8c164c728cdb86d85"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/mock-run.cjs",
+      "sha256": "195831e1503dc4b85bf6f191ba86d9c40bca644e4de6e06c101ceff864d43996"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/run.cjs",
+      "sha256": "2f075e23760dbd09a6352d40a00b9ce4cbe817336aa5e14642461389964ad6a5"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/transport.cjs",
+      "sha256": "9a4f97d48c327bb1c83570ec0eaef6b08a755146be0fbcf9533ee0dc532f474e"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/transport.test.cjs",
+      "sha256": "a8cf5629942a434ab8b5506d142f1ce8f5953632d8c39e3ba29b257f41c76956"
+    },
+    {
+      "file": "docs/internal/ai-planner/prompt-proposal-2026-12-02/original-generate.txt",
+      "sha256": "ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91"
+    },
+    {
+      "file": "docs/internal/ai-planner/prompt-proposal-2026-12-02/original-repair-supplement.txt",
+      "sha256": "b4e222add4e71c4a70487ae6708d0b6fb8408a1591abd29e486281ecf66018c4"
+    },
+    {
+      "file": "docs/internal/ai-planner/prompt-proposal-2026-12-02/proposed-generate.txt",
+      "sha256": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175"
+    },
+    {
+      "file": "docs/internal/ai-planner/prompt-proposal-2026-12-02/proposed-repair-supplement.txt",
+      "sha256": "3509a8fc9532d24b3e1f3ca3b7e8adadbff576696250a2186a63c914fc53884d"
+    }
+  ],
+  "servicePromptUnchanged": true,
+  "liveCalls": 0,
+  "liveApprovalGranted": false,
+  "actualRequestAuthority": "arm-transport-N.json and experiment.transport_request, not the pre-substitution adapter request trace",
+  "modelInBothExperimentalChildren": "gpt-6.2-sol",
+  "reasoning": "omitted",
+  "maxCallsPerArm": 2,
+  "maxTotalPlannedCalls": 4,
+  "maxOutputTokens": 64000,
+  "timeoutMs": 600000,
+  "maxRetries": 0
+}

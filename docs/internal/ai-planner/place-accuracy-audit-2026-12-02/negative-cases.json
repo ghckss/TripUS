@@ -1,0 +1,2899 @@
+[
+  {
+    "intended": {
+      "savedPlaceId": null,
+      "placeName": "만라이 온천라멘 (滿來溫泉拉麵)",
+      "regionName": "타이베이시 베이터우구",
+      "startTime": "17:45",
+      "durationMinutes": 50,
+      "description": "목재로 꾸민 오래된 식당에서 베이터우식 온천 라멘을 맛봅니다. ([friendlystore.taipei](https://friendlystore.taipei/store/tw/pg1/3/company/8766?utm_source=openai))",
+      "mealType": "dinner"
+    },
+    "recordedCandidates": [
+      {
+        "googlePlaceId": "ChIJAzYuPUWuQjQRTlPsow9JKf0",
+        "name": "满来温泉拉麵 man-lai",
+        "displayNameLanguageCode": "zh-TW",
+        "types": [
+          "ramen_restaurant",
+          "japanese_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "30號",
+            "shortText": "30號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Zhonghe Street",
+            "shortText": "Zhonghe St",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Beitou District",
+            "shortText": "Beitou District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "112",
+            "shortText": "112",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 30號, Zhonghe St, Beitou District, Taipei City, 대만 112",
+        "primaryType": "ramen_restaurant",
+        "latitude": 25.137918,
+        "longitude": 121.503029,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 0,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 16,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 16,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 16,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 16,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 30
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 휴무일",
+            "화요일: 오전 11:30 ~ 오후 3:00, 오후 4:30~8:30",
+            "수요일: 오전 11:30 ~ 오후 3:00, 오후 4:30~8:30",
+            "목요일: 오전 11:30 ~ 오후 3:00, 오후 4:30~8:30",
+            "금요일: 오전 11:30 ~ 오후 3:00, 오후 4:30~8:30",
+            "토요일: 오전 11:30 ~ 오후 3:00, 오후 4:00~8:30",
+            "일요일: 오전 11:30 ~ 오후 3:00, 오후 4:00~8:30"
+          ],
+          "nextCloseTime": "2026-12-02T12:30:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJAcyPG0OuQjQReSznOjkRxx0",
+        "name": "滿客屋台式拉麵 (Mankewu Taiwanese Style Ramen)",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "ramen_restaurant",
+          "japanese_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "110",
+            "shortText": "110",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Wenquan Road",
+            "shortText": "Wenquan Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Linquan Village",
+            "shortText": "Linquan Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Beitou District",
+            "shortText": "Beitou District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "112",
+            "shortText": "112",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 110, Wenquan Rd, Linquan Village, Beitou District, Taipei City, 대만 112",
+        "primaryType": "ramen_restaurant",
+        "latitude": 25.136225399999997,
+        "longitude": 121.51098089999999,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 휴무일",
+            "화요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+            "수요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+            "목요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+            "금요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+            "토요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+            "일요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00"
+          ],
+          "nextCloseTime": "2026-12-02T12:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJMS0V1s-vQjQR5_38BIspw7g",
+        "name": "滿足溫泉拉麵",
+        "displayNameLanguageCode": "zh-TW",
+        "types": [
+          "ramen_restaurant",
+          "noodle_shop",
+          "japanese_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "1之8號",
+            "shortText": "1之8號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Zhongshan Road",
+            "shortText": "Zhongshan Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Zhongxin Village",
+            "shortText": "Zhongxin Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Beitou District",
+            "shortText": "Beitou District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "112",
+            "shortText": "112",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 1之8號, Zhongshan Rd, Zhongxin Village, Beitou District, Taipei City, 대만 112",
+        "primaryType": "ramen_restaurant",
+        "latitude": 25.1370212,
+        "longitude": 121.504872,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 21,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 11:00 ~ 오후 8:30",
+            "화요일: 오전 11:00 ~ 오후 8:30",
+            "수요일: 오전 11:00 ~ 오후 8:30",
+            "목요일: 오전 11:00 ~ 오후 8:30",
+            "금요일: 오전 11:00 ~ 오후 8:30",
+            "토요일: 오전 11:00 ~ 오후 9:00",
+            "일요일: 오전 11:00 ~ 오후 9:00"
+          ],
+          "nextCloseTime": "2026-12-02T12:30:00Z"
+        },
+        "utcOffsetMinutes": 480
+      }
+    ],
+    "recordedSelection": {
+      "googlePlaceId": "ChIJAcyPG0OuQjQReSznOjkRxx0",
+      "name": "滿客屋台式拉麵 (Mankewu Taiwanese Style Ramen)",
+      "displayNameLanguageCode": "en",
+      "types": [
+        "ramen_restaurant",
+        "japanese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "addressComponents": [
+        {
+          "longText": "110",
+          "shortText": "110",
+          "types": [
+            "street_number"
+          ],
+          "languageCode": "ko"
+        },
+        {
+          "longText": "Wenquan Road",
+          "shortText": "Wenquan Rd",
+          "types": [
+            "route"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Linquan Village",
+          "shortText": "Linquan Village",
+          "types": [
+            "administrative_area_level_3",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Beitou District",
+          "shortText": "Beitou District",
+          "types": [
+            "administrative_area_level_2",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Taipei City",
+          "shortText": "Taipei City",
+          "types": [
+            "administrative_area_level_1",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "대만",
+          "shortText": "TW",
+          "types": [
+            "country",
+            "political"
+          ],
+          "languageCode": "ko"
+        },
+        {
+          "longText": "112",
+          "shortText": "112",
+          "types": [
+            "postal_code"
+          ],
+          "languageCode": "ko"
+        }
+      ],
+      "countryCode": "TW",
+      "address": "No. 110, Wenquan Rd, Linquan Village, Beitou District, Taipei City, 대만 112",
+      "primaryType": "ramen_restaurant",
+      "latitude": 25.136225399999997,
+      "longitude": 121.51098089999999,
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 20,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "월요일: 휴무일",
+          "화요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+          "수요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+          "목요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+          "금요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+          "토요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00",
+          "일요일: 오전 11:00 ~ 오후 2:00, 오후 5:00~8:00"
+        ],
+        "nextCloseTime": "2026-12-02T12:00:00Z"
+      },
+      "utcOffsetMinutes": 480
+    },
+    "algorithmEvidence": {
+      "googlePlaceId": "ChIJAcyPG0OuQjQReSznOjkRxx0",
+      "status": "compatible",
+      "reason": "food_experience_facility",
+      "selectionEvidence": {
+        "eligible": true,
+        "reason": "provisional_purpose_supported_translation",
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "만라이 온천라멘 滿來溫泉拉麵",
+          "candidateName": "滿客屋台式拉麵 mankewu taiwanese style ramen",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "滿來溫泉拉麵"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "滿來溫泉拉麵"
+              ],
+              "numerator": 0,
+              "denominator": 1,
+              "coverage": 0,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "compatibility": {
+          "status": "compatible",
+          "reason": "food_experience_facility"
+        },
+        "provisional": true
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "만라이 온천라멘 滿來溫泉拉麵",
+        "candidateName": "滿客屋台式拉麵 mankewu taiwanese style ramen",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "滿來溫泉拉麵"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "滿來溫泉拉麵"
+            ],
+            "numerator": 0,
+            "denominator": 1,
+            "coverage": 0,
+            "exact": false,
+            "addressMatch": false,
+            "matches": false
+          }
+        ]
+      },
+      "selected": true
+    },
+    "independentIdentityLabel": "C",
+    "purpose": "meal_or_nature_category_may_fit_but_requested_identity_or_coastal_experience_not_met",
+    "basis": "Modern Taipei commerce page locates Manlai at 中和街30, selected Mankewu is 溫泉路110 in current city food-safety list. Old association page still gives Manlai110, demonstrating stale alias history. No trademark or operator-dispute allegation adopted as fact.",
+    "sources": [
+      "https://friendlystore.taipei/store/tw/pg1/3/company/8766",
+      "https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=MTE05bm06aSQ6aOy6KGb55Sf566h55CG5YiG57Sa6KmV5qC46YCa6YGO5qWt6ICF5riF5YaKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDcxOTcvNzk1NDg2My80NWY3M2NhZi05YzM5LTQ5ZTktYmViZS03NDVlZjg4NzMyN2EucGRm#page=14"
+    ],
+    "actuallySavedInA": false
+  },
+  {
+    "intended": {
+      "savedPlaceId": null,
+      "placeName": "린산비 해안 산책로 (麟山鼻步道)",
+      "regionName": "신베이시 스먼구",
+      "startTime": "11:20",
+      "durationMinutes": 65,
+      "description": "나무 데크를 따라 걸으며 계절풍에 깎인 안산암과 곶 너머로 펼쳐지는 바다를 감상합니다. ([northguan-nsa.gov.tw](https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=2&SNo=04006066&utm_source=openai))",
+      "mealType": null
+    },
+    "recordedCandidates": [
+      {
+        "googlePlaceId": "ChIJJa7chrKrQjQR2GI4GGWVdjg",
+        "name": "샹산",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "hiking_area",
+          "observation_deck",
+          "tourist_attraction",
+          "sports_activity_location",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "31",
+            "shortText": "31",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Alley 401, Lane 150, Section 5, Xinyi Road",
+            "shortText": "Alley 401, Lane 150, Section 5, Xinyi Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Sanli Village",
+            "shortText": "Sanli Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Xinyi District",
+            "shortText": "Xinyi District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "110",
+            "shortText": "110",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 31, Alley 401, Lane 150, Section 5, Xinyi Rd, Sanli Village, Xinyi District, Taipei City, 대만 110",
+        "primaryType": "hiking_area",
+        "latitude": 25.027149299999998,
+        "longitude": 121.5731954,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJr2h47mFEXTQR1f-hVWh_Z4U",
+        "name": "Nanzilin Trail",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "hiking_area",
+          "tourist_attraction",
+          "sports_activity_location",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "루이팡 구",
+            "shortText": "루이팡 구",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "신베이 시",
+            "shortText": "신베이 시",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "224",
+            "shortText": "224",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "224 대만 신베이 시 루이팡 구",
+        "primaryType": "hiking_area",
+        "latitude": 25.1201398,
+        "longitude": 121.88753899999999,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJ7UGTS9K1QjQRsjAjSS-NpSg",
+        "name": "라오메이 해변",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "nature_preserve",
+          "tourist_attraction",
+          "park",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "Laomei Village",
+            "shortText": "Laomei Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Laomei",
+            "shortText": "Laomei",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Shimen District",
+            "shortText": "Shimen District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "253",
+            "shortText": "253",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "Laomei Village, Shimen District, New Taipei City, 대만 253",
+        "primaryType": "nature_preserve",
+        "latitude": 25.292439899999998,
+        "longitude": 121.5447193,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJvx-m0eNEXTQRgPXcfrauntM",
+        "name": "Teapot Mountain Trail",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "hiking_area",
+          "scenic_spot",
+          "tourist_attraction",
+          "sports_activity_location",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "루이팡 구",
+            "shortText": "루이팡 구",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "신베이 시",
+            "shortText": "신베이 시",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "224",
+            "shortText": "224",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "224 대만 신베이 시 루이팡 구",
+        "primaryType": "hiking_area",
+        "latitude": 25.1115884,
+        "longitude": 121.8615902,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+        "name": "예류지질공원",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "nature_preserve",
+          "tourist_attraction",
+          "park",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "167-1號",
+            "shortText": "167-1號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "港東路",
+            "shortText": "港東路",
+            "types": [
+              "route"
+            ],
+            "languageCode": "zh-TW"
+          },
+          {
+            "longText": "Wanli District",
+            "shortText": "Wanli District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "207",
+            "shortText": "207",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "207 대만 New Taipei City, Wanli District, 港東路167-1號",
+        "primaryType": "nature_preserve",
+        "latitude": 25.210557599999998,
+        "longitude": 121.69537629999999,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 8:00 ~ 오후 5:00",
+            "화요일: 오전 8:00 ~ 오후 5:00",
+            "수요일: 오전 8:00 ~ 오후 5:00",
+            "목요일: 오전 8:00 ~ 오후 5:00",
+            "금요일: 오전 8:00 ~ 오후 5:00",
+            "토요일: 오전 8:00 ~ 오후 5:00",
+            "일요일: 오전 8:00 ~ 오후 5:00"
+          ],
+          "nextOpenTime": "2026-12-03T00:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJhTuRfY62QjQRMPHdjZqHGjM",
+        "name": "North Coast and Guanyinshan National Scenic Area",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "visitor_center",
+          "tourist_information_center",
+          "tour_agency",
+          "travel_agency",
+          "point_of_interest",
+          "service",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "33之6號",
+            "shortText": "33之6號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "下員坑路",
+            "shortText": "下員坑路",
+            "types": [
+              "route"
+            ],
+            "languageCode": "zh-TW"
+          },
+          {
+            "longText": "Baisha",
+            "shortText": "Baisha",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Demao Village",
+            "shortText": "Demao Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Shimen District",
+            "shortText": "Shimen District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "253",
+            "shortText": "253",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "253 대만 New Taipei City, Shimen District, Demao Village, 下員坑路33之6號",
+        "primaryType": "visitor_center",
+        "latitude": 25.2833479,
+        "longitude": 121.51915849999999,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 8:00 ~ 오후 5:00",
+            "화요일: 오전 8:00 ~ 오후 5:00",
+            "수요일: 오전 8:00 ~ 오후 5:00",
+            "목요일: 오전 8:00 ~ 오후 5:00",
+            "금요일: 오전 8:00 ~ 오후 5:00",
+            "토요일: 오전 8:00 ~ 오후 5:00",
+            "일요일: 오전 8:00 ~ 오후 5:00"
+          ],
+          "nextOpenTime": "2026-12-03T00:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJL3IS3vtEXTQRPFcF63w9C6M",
+        "name": "인양하이 (음양해)",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "scenic_spot",
+          "tourist_attraction",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "濓新里",
+            "shortText": "濓新里",
+            "types": [
+              "route"
+            ],
+            "languageCode": "zh-TW"
+          },
+          {
+            "longText": "Ruifang District",
+            "shortText": "Ruifang District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "224",
+            "shortText": "224",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "224 대만 New Taipei City, Ruifang District, 濓新里",
+        "primaryType": "scenic_spot",
+        "latitude": 25.1229379,
+        "longitude": 121.86411989999999,
+        "regularOpeningHours": null,
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJ5fbIMFJLXTQRMafMw1mVyFQ",
+        "name": "Qingshui Wetlands",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "nature_preserve",
+          "tourist_attraction",
+          "park",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "清泉里",
+            "shortText": "清泉里",
+            "types": [
+              "route"
+            ],
+            "languageCode": "zh-TW"
+          },
+          {
+            "longText": "Jinshan District",
+            "shortText": "Jinshan District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "208",
+            "shortText": "208",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "208 대만 New Taipei City, Jinshan District, 清泉里",
+        "primaryType": "nature_preserve",
+        "latitude": 25.230707499999998,
+        "longitude": 121.63298169999999,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJLY_oiYcBaDQRCELSB3LZxZk",
+        "name": "비탄 풍경구",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "tourist_attraction",
+          "park",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "Xindian Road",
+            "shortText": "Xindian Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Bitan",
+            "shortText": "Bitan",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Xindian District",
+            "shortText": "Xindian District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "231",
+            "shortText": "231",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "Xindian Rd, Xindian District, New Taipei City, 대만 231",
+        "primaryType": "tourist_attraction",
+        "latitude": 24.955984899999997,
+        "longitude": 121.53650429999999,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 24시간 영업",
+            "화요일: 24시간 영업",
+            "수요일: 24시간 영업",
+            "목요일: 24시간 영업",
+            "금요일: 24시간 영업",
+            "토요일: 24시간 영업",
+            "일요일: 24시간 영업"
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJ85xGkFSpQjQRzTIFvt5DcmU",
+        "name": "린안타이구춰",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "historical_landmark",
+          "museum",
+          "historical_place",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "5號",
+            "shortText": "5號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Binjiang Street",
+            "shortText": "Binjiang St",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Xinzhuang Village",
+            "shortText": "Xinzhuang Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Zhongshan District",
+            "shortText": "Zhongshan District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "10491",
+            "shortText": "10491",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 5號, Binjiang St, Xinzhuang Village, Zhongshan District, Taipei City, 대만 10491",
+        "primaryType": "museum",
+        "latitude": 25.0723739,
+        "longitude": 121.53035429999998,
+        "regularOpeningHours": {
+          "openNow": false,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 휴무일",
+            "화요일: 오전 9:00 ~ 오후 5:00",
+            "수요일: 오전 9:00 ~ 오후 5:00",
+            "목요일: 오전 9:00 ~ 오후 5:00",
+            "금요일: 오전 9:00 ~ 오후 5:00",
+            "토요일: 오전 9:00 ~ 오후 5:00",
+            "일요일: 오전 9:00 ~ 오후 5:00"
+          ],
+          "nextOpenTime": "2026-12-03T01:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      }
+    ],
+    "recordedSelection": {
+      "googlePlaceId": "ChIJJa7chrKrQjQR2GI4GGWVdjg",
+      "name": "샹산",
+      "displayNameLanguageCode": "ko",
+      "types": [
+        "hiking_area",
+        "observation_deck",
+        "tourist_attraction",
+        "sports_activity_location",
+        "point_of_interest",
+        "establishment"
+      ],
+      "addressComponents": [
+        {
+          "longText": "31",
+          "shortText": "31",
+          "types": [
+            "street_number"
+          ],
+          "languageCode": "ko"
+        },
+        {
+          "longText": "Alley 401, Lane 150, Section 5, Xinyi Road",
+          "shortText": "Alley 401, Lane 150, Section 5, Xinyi Rd",
+          "types": [
+            "route"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Sanli Village",
+          "shortText": "Sanli Village",
+          "types": [
+            "administrative_area_level_3",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Xinyi District",
+          "shortText": "Xinyi District",
+          "types": [
+            "administrative_area_level_2",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Taipei City",
+          "shortText": "Taipei City",
+          "types": [
+            "administrative_area_level_1",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "대만",
+          "shortText": "TW",
+          "types": [
+            "country",
+            "political"
+          ],
+          "languageCode": "ko"
+        },
+        {
+          "longText": "110",
+          "shortText": "110",
+          "types": [
+            "postal_code"
+          ],
+          "languageCode": "ko"
+        }
+      ],
+      "countryCode": "TW",
+      "address": "No. 31, Alley 401, Lane 150, Section 5, Xinyi Rd, Sanli Village, Xinyi District, Taipei City, 대만 110",
+      "primaryType": "hiking_area",
+      "latitude": 25.027149299999998,
+      "longitude": 121.5731954,
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 0,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "월요일: 24시간 영업",
+          "화요일: 24시간 영업",
+          "수요일: 24시간 영업",
+          "목요일: 24시간 영업",
+          "금요일: 24시간 영업",
+          "토요일: 24시간 영업",
+          "일요일: 24시간 영업"
+        ]
+      },
+      "utcOffsetMinutes": 480
+    },
+    "algorithmEvidence": {
+      "googlePlaceId": "ChIJJa7chrKrQjQR2GI4GGWVdjg",
+      "status": "compatible",
+      "reason": "nature_facility",
+      "selectionEvidence": {
+        "eligible": true,
+        "reason": "provisional_purpose_supported_translation",
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "린산비 해안 산책로 麟山鼻步道",
+          "candidateName": "샹산",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "린산비",
+                "해안",
+                "산책로"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "린산비",
+                "해안",
+                "산책로"
+              ],
+              "numerator": 0,
+              "denominator": 3,
+              "coverage": 0,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "compatibility": {
+          "status": "compatible",
+          "reason": "nature_facility"
+        },
+        "provisional": true
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "린산비 해안 산책로 麟山鼻步道",
+        "candidateName": "샹산",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "린산비",
+              "해안",
+              "산책로"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "린산비",
+              "해안",
+              "산책로"
+            ],
+            "numerator": 0,
+            "denominator": 3,
+            "coverage": 0,
+            "exact": false,
+            "addressMatch": false,
+            "matches": false
+          }
+        ]
+      },
+      "selected": true
+    },
+    "independentIdentityLabel": "C",
+    "purpose": "meal_or_nature_category_may_fit_but_requested_identity_or_coastal_experience_not_met",
+    "basis": "National scenic-area authority locates Linshanbi on Shimen coast, Taipei tourism locates Xiangshan in Xinyi inland. Country alone cannot reject same-country geographically wrong place when administrative language differs.",
+    "sources": [
+      "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002490",
+      "https://travel.taipei/en/attraction/details/564/"
+    ],
+    "actuallySavedInA": false
+  },
+  {
+    "intended": {
+      "savedPlaceId": null,
+      "placeName": "라오산둥 우육면 (老山東牛肉家常麵店)",
+      "regionName": "타이베이시 완화구",
+      "startTime": "14:00",
+      "durationMinutes": 50,
+      "description": "소뼈와 향신료를 넣어 오래 끓인 국물에 두툼한 수제 면을 담아 내는 시먼딩의 우육면집입니다. ([guide.michelin.com](https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/lao-shan-dong-homemade-noodles?utm_source=openai))",
+      "mealType": "lunch"
+    },
+    "recordedCandidates": [
+      {
+        "googlePlaceId": "ChIJsSC8HAmpQjQR7uCNzzunDRw",
+        "name": "Lao Shan Dong Homemade Noodles",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "taiwanese_restaurant",
+          "chinese_noodle_restaurant",
+          "noodle_shop",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "B1之15室",
+            "shortText": "B1之15室",
+            "types": [
+              "subpremise"
+            ],
+            "languageCode": "zh-TW"
+          },
+          {
+            "longText": "70號",
+            "shortText": "70號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Xining Road",
+            "shortText": "Xining Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Ximen",
+            "shortText": "Ximen",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Ximen Village",
+            "shortText": "Ximen Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Wanhua District",
+            "shortText": "Wanhua District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "108",
+            "shortText": "108",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "108 대만 Taipei City, Wanhua District, Ximen Village, Xining Rd, 70號B1之15室",
+        "primaryType": "taiwanese_restaurant",
+        "latitude": 25.0435797,
+        "longitude": 121.5060857,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 21,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 1,
+                "hour": 21,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 21,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 21,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 21,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 21,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 21,
+                "minute": 30
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 10:30 ~ 오후 9:30",
+            "화요일: 오전 10:30 ~ 오후 9:30",
+            "수요일: 오전 10:30 ~ 오후 9:30",
+            "목요일: 오전 10:30 ~ 오후 9:30",
+            "금요일: 오전 10:30 ~ 오후 9:30",
+            "토요일: 오전 10:30 ~ 오후 9:30",
+            "일요일: 오전 10:30 ~ 오후 9:30"
+          ],
+          "nextCloseTime": "2026-12-02T13:30:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      {
+        "googlePlaceId": "ChIJubVE0QypQjQR_SbZicsVSxA",
+        "name": "Liu Shan Dong",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "chinese_noodle_restaurant",
+          "noodle_shop",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "2號",
+            "shortText": "2號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Lane 14, Section 1, Kaifeng Street",
+            "shortText": "Lane 14, Section 1, Kaifeng St",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Liming Village",
+            "shortText": "Liming Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Zhongzheng District",
+            "shortText": "Zhongzheng District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "100",
+            "shortText": "100",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 2號, Lane 14, Section 1, Kaifeng St, Liming Village, Zhongzheng District, Taipei City, 대만 100",
+        "primaryType": "chinese_noodle_restaurant",
+        "latitude": 25.0457149,
+        "longitude": 121.51376020000001,
+        "regularOpeningHours": {
+          "openNow": true,
+          "periods": [
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ],
+          "weekdayDescriptions": [
+            "월요일: 오전 8:00 ~ 오후 6:00",
+            "화요일: 오전 8:00 ~ 오후 6:00",
+            "수요일: 오전 8:00 ~ 오후 6:00",
+            "목요일: 오전 8:00 ~ 오후 6:00",
+            "금요일: 오전 8:00 ~ 오후 6:00",
+            "토요일: 오전 8:00 ~ 오후 6:00",
+            "일요일: 휴무일"
+          ],
+          "nextCloseTime": "2026-12-02T10:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      }
+    ],
+    "recordedSelection": {
+      "googlePlaceId": "ChIJubVE0QypQjQR_SbZicsVSxA",
+      "name": "Liu Shan Dong",
+      "displayNameLanguageCode": "en",
+      "types": [
+        "chinese_noodle_restaurant",
+        "noodle_shop",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "addressComponents": [
+        {
+          "longText": "2號",
+          "shortText": "2號",
+          "types": [
+            "street_number"
+          ],
+          "languageCode": "ko"
+        },
+        {
+          "longText": "Lane 14, Section 1, Kaifeng Street",
+          "shortText": "Lane 14, Section 1, Kaifeng St",
+          "types": [
+            "route"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Liming Village",
+          "shortText": "Liming Village",
+          "types": [
+            "administrative_area_level_3",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Zhongzheng District",
+          "shortText": "Zhongzheng District",
+          "types": [
+            "administrative_area_level_2",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Taipei City",
+          "shortText": "Taipei City",
+          "types": [
+            "administrative_area_level_1",
+            "political"
+          ],
+          "languageCode": "en"
+        },
+        {
+          "longText": "대만",
+          "shortText": "TW",
+          "types": [
+            "country",
+            "political"
+          ],
+          "languageCode": "ko"
+        },
+        {
+          "longText": "100",
+          "shortText": "100",
+          "types": [
+            "postal_code"
+          ],
+          "languageCode": "ko"
+        }
+      ],
+      "countryCode": "TW",
+      "address": "No. 2號, Lane 14, Section 1, Kaifeng St, Liming Village, Zhongzheng District, Taipei City, 대만 100",
+      "primaryType": "chinese_noodle_restaurant",
+      "latitude": 25.0457149,
+      "longitude": 121.51376020000001,
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 1,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 18,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "월요일: 오전 8:00 ~ 오후 6:00",
+          "화요일: 오전 8:00 ~ 오후 6:00",
+          "수요일: 오전 8:00 ~ 오후 6:00",
+          "목요일: 오전 8:00 ~ 오후 6:00",
+          "금요일: 오전 8:00 ~ 오후 6:00",
+          "토요일: 오전 8:00 ~ 오후 6:00",
+          "일요일: 휴무일"
+        ],
+        "nextCloseTime": "2026-12-02T10:00:00Z"
+      },
+      "utcOffsetMinutes": 480
+    },
+    "algorithmEvidence": {
+      "googlePlaceId": "ChIJubVE0QypQjQR_SbZicsVSxA",
+      "status": "compatible",
+      "reason": "food_experience_facility",
+      "selectionEvidence": {
+        "eligible": true,
+        "reason": "provisional_purpose_supported_translation",
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "라오산둥 우육면 老山東牛肉家常麵店",
+          "candidateName": "liu shan dong",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "compatibility": {
+          "status": "compatible",
+          "reason": "food_experience_facility"
+        },
+        "provisional": true
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "라오산둥 우육면 老山東牛肉家常麵店",
+        "candidateName": "liu shan dong",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "selected": true
+    },
+    "independentIdentityLabel": "C",
+    "purpose": "meal_or_nature_category_may_fit_but_requested_identity_or_coastal_experience_not_met",
+    "basis": "Lao Shan Dong is 西寧南路70B1-15, selected Liu Shan Dong is 開封街1段14巷2. Distinct named venues and addresses, despite shared noodle-food purpose.",
+    "sources": [
+      "https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/lao-shan-dong-homemade-noodles",
+      "https://www.travel.taipei/zh-tw/pictorial/article/17108"
+    ],
+    "actuallySavedInA": false
+  }
+]

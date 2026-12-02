@@ -1,0 +1,16 @@
+{
+  "synchronizeExecuted": false,
+  "pendingQueries": [
+    "ALTER TABLE \"ai_plan_generations\" DROP CONSTRAINT \"fk_ai_plan_generations_trip\"",
+    "ALTER TABLE \"ai_plan_generations\" DROP CONSTRAINT \"fk_ai_plan_generations_owner\"",
+    "ALTER TABLE \"photos\" DROP CONSTRAINT \"fk_photos_replaces_photo\"",
+    "DROP INDEX \"public\".\"uq_ai_plan_generations_active_trip\"",
+    "DROP INDEX \"public\".\"uq_saved_places_trip_primary_lodging\"",
+    "ALTER TABLE \"itinerary_items\" DROP CONSTRAINT \"chk_itinerary_item_duration\"",
+    "ALTER TABLE \"itinerary_items\" DROP CONSTRAINT \"chk_itinerary_item_travel_duration\"",
+    "ALTER TABLE \"users\" DROP CONSTRAINT \"chk_users_ai_generations\"",
+    "ALTER TABLE \"trips\" ALTER COLUMN \"regions\" SET DEFAULT '[]'::jsonb",
+    "ALTER TABLE \"trips\" ALTER COLUMN \"itinerary_activities\" SET DEFAULT '[]'::jsonb"
+  ],
+  "status": "requires_review"
+}

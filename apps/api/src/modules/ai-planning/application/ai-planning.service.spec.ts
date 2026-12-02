@@ -86,7 +86,7 @@ describe('day visit materialization', () => {
       expect.objectContaining({ savedPlaceId: 'museum', position: 0, activitySummary: '박물관의 고전 회화' }),
       expect.objectContaining({ savedPlaceId: 'place-1', position: 1 }),
       expect.objectContaining({ savedPlaceId: 'garden', position: 2 }),
-    ], 'ai', []);
+    ], 'ai', [], expect.any(Map), expect.any(Object));
     expect(search).toHaveBeenCalledTimes(1);
     expect(save).toHaveBeenCalledWith(expect.objectContaining({ note: `AI 추천 · ${visit.description}` }));
     expect(savedPlaces[0]?.note).toBe('사용자가 남긴 메모');
@@ -213,7 +213,7 @@ describe('day visit materialization', () => {
     expect((await service.generate('trip', request)).status).toBe('generated');
     expect(replace).toHaveBeenCalledWith('trip', [
       expect.objectContaining({ savedPlaceId: 'concurrent-place' }),
-    ], 'ai', []);
+    ], 'ai', [], expect.any(Map), expect.any(Object));
   });
 
   it('cleans up new places when itinerary integrity reports a conflict', async () => {
@@ -265,7 +265,7 @@ describe('AI-owned itinerary quality and diagnostics', () => {
     expect(generate).toHaveBeenCalledTimes(1);
     expect(replace).toHaveBeenCalledWith('trip', [expect.objectContaining({
       scheduledTime: '23:00', durationMinutes: 30, activitySummary: visit.description,
-    })], 'ai', []);
+    })], 'ai', [], expect.any(Map), expect.any(Object));
     const stored = replace.mock.calls[0]![1] as StoredPlacement[];
     expect(stored[0]).not.toHaveProperty('travelDurationMinutes');
   });
@@ -302,7 +302,7 @@ describe('AI-owned itinerary quality and diagnostics', () => {
     const { service, replace, replaceDay, trip } = setup();
     trip.startDate = date; trip.endDate = date;
     expect((await service.generate('trip', request, date)).status).toBe('generated');
-    expect(replaceDay).toHaveBeenCalledWith('trip', date, expect.any(Array), 'ai', []);
+    expect(replaceDay).toHaveBeenCalledWith('trip', date, expect.any(Array), 'ai', [], expect.any(Map), expect.any(Object));
     expect(replace).not.toHaveBeenCalled();
   });
 

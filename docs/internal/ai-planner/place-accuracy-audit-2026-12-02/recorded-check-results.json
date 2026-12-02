@@ -1,0 +1,84 @@
+{
+  "tests": 9,
+  "results": [
+    {
+      "name": "recorded negative candidate is eligible and provisional: 만라이 온천라멘 (滿來溫泉拉麵)",
+      "passed": true
+    },
+    {
+      "name": "recorded negative candidate is eligible and provisional: 린산비 해안 산책로 (麟山鼻步道)",
+      "passed": true
+    },
+    {
+      "name": "recorded negative candidate is eligible and provisional: 라오산둥 우육면 (老山東牛肉家常麵店)",
+      "passed": true
+    },
+    {
+      "name": "bridge real candidate is rejected despite independent official match",
+      "passed": true
+    },
+    {
+      "name": "recorded Hobe Fort remains rejected",
+      "passed": true
+    },
+    {
+      "name": "actual B stores 13 identity-unknown visits without public validation fields",
+      "passed": true
+    },
+    {
+      "name": "actual materialization admits a recorded wrong-place provisional selection after error-only checkpoint",
+      "passed": true
+    },
+    {
+      "name": "public DTO drops injected internal evidence",
+      "passed": true
+    },
+    {
+      "name": "explicit C1 simulation blocks all 13 independently-correct unknown B visits",
+      "passed": true
+    }
+  ],
+  "policies": {
+    "assumptions": "Offline projections only, not changed product behavior. C1 concretizes unspecified evidence-threshold policy by blocking every provisional/unknown identity.",
+    "B": {
+      "current": {
+        "save": true,
+        "warningsInResponse": 0,
+        "identityUnknown": 13
+      },
+      "warn": {
+        "save": true,
+        "warnings": 13,
+        "extraProviderCalls": 0
+      },
+      "C1": {
+        "save": false,
+        "blockedVisits": 13,
+        "independentlySameAmongBlocked": 13
+      }
+    },
+    "negativeCandidates": {
+      "current": {
+        "eligible": 3,
+        "unknown": 3,
+        "actualFullASaved": false
+      },
+      "warn": {
+        "eligible": 3,
+        "warningsIfOtherConstraintsPermit": 3,
+        "wrongMatchNotPrevented": true
+      },
+      "C1": {
+        "blocked": 3
+      }
+    },
+    "normalRejectedCandidates": {
+      "bridge": 1,
+      "HobeFort": 1,
+      "scope": "separate selected case set, not part of 20-visit final denominator"
+    }
+  },
+  "networkCalls": 0,
+  "databaseConnections": 0,
+  "sourceUnchanged": true
+}

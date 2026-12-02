@@ -1,0 +1,73 @@
+{
+  "scope": "mock current correction gate only; no physical validation, network, DB or AI",
+  "checks": [
+    {
+      "name": "unrelated_time",
+      "expected": [
+        "UNRELATED_VISIT_CHANGED"
+      ],
+      "actual": [
+        "UNRELATED_VISIT_CHANGED"
+      ],
+      "passed": true
+    },
+    {
+      "name": "route_origin_time",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "route_only_replace",
+      "expected": [
+        "UNJUSTIFIED_PLACE_REPLACEMENT"
+      ],
+      "actual": [
+        "UNJUSTIFIED_PLACE_REPLACEMENT"
+      ],
+      "passed": true
+    },
+    {
+      "name": "identity_review_replace",
+      "expected": [
+        "UNJUSTIFIED_PLACE_REPLACEMENT"
+      ],
+      "actual": [
+        "UNJUSTIFIED_PLACE_REPLACEMENT"
+      ],
+      "passed": true
+    },
+    {
+      "name": "opening_error_replace",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "quoted_request_replace",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "fixed_duration",
+      "expected": [
+        "FIXED_VISIT_CHANGED"
+      ],
+      "actual": [
+        "FIXED_VISIT_CHANGED"
+      ],
+      "passed": true
+    },
+    {
+      "name": "normal_deletion",
+      "expected": [
+        "UNRELATED_VISIT_REMOVED"
+      ],
+      "actual": [
+        "UNRELATED_VISIT_REMOVED"
+      ],
+      "passed": true
+    }
+  ]
+}

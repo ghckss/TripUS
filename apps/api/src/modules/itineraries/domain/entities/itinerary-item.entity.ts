@@ -1,3 +1,4 @@
+import type { BoundVisitVerification } from '../visit-verification';
 import {
   Check,
   Column,
@@ -94,6 +95,9 @@ export class ItineraryItemEntity {
 
   @Column({ type: 'text', nullable: true })
   review!: string | null;
+
+  @Column({ type: 'jsonb', nullable: true })
+  verification?: BoundVisitVerification | null;
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt!: Date;

@@ -612,6 +612,7 @@ export interface components {
         /** @enum {string} */
         ItineraryBoundaryType: "start_point" | "end_point";
         ItineraryItemResponseDto: {
+            verification?: components["schemas"]["VisitVerificationDto"] | null;
             id: string;
             /** Format: uuid */
             savedPlaceId: string;
@@ -871,6 +872,19 @@ export interface components {
         };
         IngestEventsDto: {
             events: components["schemas"]["ProductEventDto"][];
+        };
+        VisitVerificationDto: {
+            /** @enum {number} */
+            schemaVersion: 1;
+            /** @enum {string} */
+            identityStatus: "confirmed" | "unconfirmed" | "user_selected" | "not_assessed";
+            /** @enum {string} */
+            purposeStatus: "compatible" | "unknown" | "not_assessed";
+            /** @enum {string} */
+            provenance: "ai_search" | "user_saved";
+            reasonCodes: string[];
+            /** Format: date-time */
+            assessedAt: string;
         };
     };
     responses: never;

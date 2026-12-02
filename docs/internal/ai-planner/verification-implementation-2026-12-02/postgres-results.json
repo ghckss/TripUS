@@ -1,0 +1,16 @@
+{
+  "engine": "official local postgres:18-alpine",
+  "network": "none",
+  "publishedPorts": 0,
+  "productionDatabaseUsed": false,
+  "migrationUp": true,
+  "legacyRowRemainedNull": true,
+  "inserted": 20,
+  "reloadedViaFreshConnections": 20,
+  "identityUnknown": 13,
+  "rollbackScopesVerified": 2,
+  "partialInsertRemoved": true,
+  "originalSnapshotsPreserved": true,
+  "migrationDown": true,
+  "temporaryContainerRemoved": true
+}

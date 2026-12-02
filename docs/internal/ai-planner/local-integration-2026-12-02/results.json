@@ -1,0 +1,90 @@
+{
+  "tests": 20,
+  "results": [
+    {
+      "name": "empty DB: full migration chain",
+      "status": "pass"
+    },
+    {
+      "name": "verification down/up preserves legacy rows and review",
+      "status": "pass"
+    },
+    {
+      "name": "real app startup / JWT required / ownership",
+      "status": "pass"
+    },
+    {
+      "name": "public snapshot injection rejected",
+      "status": "pass"
+    },
+    {
+      "name": "HTTP edit and legacy null response",
+      "status": "pass"
+    },
+    {
+      "name": "HTTP asynchronous AI generation persists via ORM",
+      "status": "pass"
+    },
+    {
+      "name": "new API process re-reads actual persisted snapshots",
+      "status": "pass"
+    },
+    {
+      "name": "provider failure preserves existing itinerary",
+      "status": "pass"
+    },
+    {
+      "name": "invalid response preserves existing itinerary",
+      "status": "pass"
+    },
+    {
+      "name": "foreign SavedPlace reference cannot overwrite itinerary",
+      "status": "pass"
+    },
+    {
+      "name": "B selected storage contract actual ORM -> HTTP 20/13/15",
+      "status": "pass"
+    },
+    {
+      "name": "actual TypeORM replace and replaceDay roll back snapshot writes on DB failure",
+      "status": "pass"
+    },
+    {
+      "name": "day replacement permits independent date edit and preserves it",
+      "status": "pass"
+    },
+    {
+      "name": "day replacement rejects same-day edit or moving a visit away",
+      "status": "pass"
+    },
+    {
+      "name": "changed trip boundary or saved input place produces conflict",
+      "status": "pass"
+    },
+    {
+      "name": "parent row lock serializes a writer arriving between check and commit",
+      "status": "pass"
+    },
+    {
+      "name": "duplicate async requests share one generation",
+      "status": "pass"
+    },
+    {
+      "name": "concurrent manual edit is not silently overwritten",
+      "status": "pass"
+    },
+    {
+      "name": "generation can restart normally after conflict",
+      "status": "pass"
+    },
+    {
+      "name": "API restart retains running job and stale-job reclaim resumes it",
+      "status": "pass"
+    }
+  ],
+  "externalPaidApiCalls": 0,
+  "productionDbUsed": false,
+  "temporaryContainerRemoved": true,
+  "realPostgres": true,
+  "synchronize": false
+}

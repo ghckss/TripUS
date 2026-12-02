@@ -1,0 +1,145 @@
+{
+  "before": {
+    "activities": [],
+    "items": [
+      {
+        "id": "boundary:start_point:783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "savedPlaceId": "783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "placeName": "합성 시작",
+        "date": "2027-01-03",
+        "position": 0,
+        "scheduledTime": "09:00",
+        "durationMinutes": null,
+        "activitySummary": "여행 시작 지점",
+        "travelMethod": null,
+        "travelDurationMinutes": null,
+        "locked": true,
+        "source": "manual",
+        "visitStatus": null,
+        "rating": null,
+        "review": null,
+        "boundaryType": "start_point"
+      },
+      {
+        "id": "2096bbe0-50a0-4ef2-a667-4d83e48d0a25",
+        "savedPlaceId": "c9b261c3-cc60-4db7-9182-82951a8da819",
+        "placeName": "合成公園",
+        "address": "synthetic only",
+        "latitude": 25,
+        "longitude": 121,
+        "date": "2027-01-03",
+        "position": 1,
+        "scheduledTime": "10:00",
+        "durationMinutes": 30,
+        "activitySummary": "concurrent user edit",
+        "travelMethod": null,
+        "travelDurationMinutes": null,
+        "locked": false,
+        "source": "manual",
+        "verification": null,
+        "visitStatus": null,
+        "rating": null,
+        "review": null,
+        "boundaryType": null
+      },
+      {
+        "id": "boundary:end_point:783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "savedPlaceId": "783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "placeName": "합성 종료",
+        "date": "2027-01-03",
+        "position": 2,
+        "scheduledTime": "11:00",
+        "durationMinutes": null,
+        "activitySummary": "여행 종료 지점",
+        "travelMethod": null,
+        "travelDurationMinutes": null,
+        "locked": true,
+        "source": "manual",
+        "visitStatus": null,
+        "rating": null,
+        "review": null,
+        "boundaryType": "end_point"
+      }
+    ],
+    "unplaced": []
+  },
+  "after": {
+    "activities": [],
+    "items": [
+      {
+        "id": "boundary:start_point:783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "savedPlaceId": "783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "placeName": "합성 시작",
+        "date": "2027-01-03",
+        "position": 0,
+        "scheduledTime": "09:00",
+        "durationMinutes": null,
+        "activitySummary": "여행 시작 지점",
+        "travelMethod": null,
+        "travelDurationMinutes": null,
+        "locked": true,
+        "source": "manual",
+        "visitStatus": null,
+        "rating": null,
+        "review": null,
+        "boundaryType": "start_point"
+      },
+      {
+        "id": "fb159fd6-cc55-465e-9783-0796ace8f847",
+        "savedPlaceId": "c9b261c3-cc60-4db7-9182-82951a8da819",
+        "placeName": "合成公園",
+        "address": "synthetic only",
+        "latitude": 25,
+        "longitude": 121,
+        "date": "2027-01-03",
+        "position": 1,
+        "scheduledTime": "09:00",
+        "durationMinutes": 90,
+        "activitySummary": "合成公園에서 여행지의 매력을 경험할 수 있어요.",
+        "travelMethod": null,
+        "travelDurationMinutes": null,
+        "locked": false,
+        "source": "ai",
+        "verification": {
+          "schemaVersion": 1,
+          "identityStatus": "user_selected",
+          "purposeStatus": "unknown",
+          "provenance": "user_saved",
+          "reasonCodes": [
+            "PLACE_COMPATIBILITY_UNKNOWN"
+          ],
+          "assessedAt": "2026-12-02T12:52:24.638Z"
+        },
+        "visitStatus": null,
+        "rating": null,
+        "review": null,
+        "boundaryType": null
+      },
+      {
+        "id": "boundary:end_point:783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "savedPlaceId": "783316d1-f6b8-4450-90b6-4a44beacbb56",
+        "placeName": "합성 종료",
+        "date": "2027-01-03",
+        "position": 2,
+        "scheduledTime": "11:00",
+        "durationMinutes": null,
+        "activitySummary": "여행 종료 지점",
+        "travelMethod": null,
+        "travelDurationMinutes": null,
+        "locked": true,
+        "source": "manual",
+        "visitStatus": null,
+        "rating": null,
+        "review": null,
+        "boundaryType": "end_point"
+      }
+    ],
+    "unplaced": []
+  },
+  "jobState": {
+    "generationId": "8aa65c53-86c9-4c1d-9dee-a9d0d2237724",
+    "status": "generated",
+    "failureReason": null
+  },
+  "syntheticOnly": true
+}

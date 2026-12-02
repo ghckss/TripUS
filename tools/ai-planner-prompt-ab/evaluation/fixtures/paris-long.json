@@ -1,0 +1,133 @@
+{
+  "id": "paris-long",
+  "origin": "synthetic extension of existing Paris 7-day adapter test; not a recorded user trip",
+  "input": {
+    "additionalRequests": "첫날 15시 이후, 마지막날 14시 이전. 장기 여행은 여유롭게 다양한 경험을 계획합니다.",
+    "trip": {
+      "title": "합성 테스트",
+      "destination": "프랑스",
+      "regions": [
+        {
+          "name": "Paris",
+          "address": "Paris",
+          "latitude": 48.8566,
+          "longitude": 2.3522
+        }
+      ],
+      "timezone": "Europe/Paris",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-14",
+      "startPoint": {
+        "name": "합성 시작",
+        "time": "15:00"
+      },
+      "endPoint": {
+        "name": "합성 종료",
+        "time": "14:00"
+      },
+      "lodgings": []
+    },
+    "places": [],
+    "days": [
+      {
+        "date": "2027-02-01",
+        "isFirstDay": true,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-02",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-03",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-04",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-05",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-06",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-07",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-08",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-09",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-10",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-11",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-12",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-13",
+        "isFirstDay": false,
+        "isLastDay": false,
+        "startLodging": null,
+        "endLodging": null
+      },
+      {
+        "date": "2027-02-14",
+        "isFirstDay": false,
+        "isLastDay": true,
+        "startLodging": null,
+        "endLodging": null
+      }
+    ]
+  },
+  "requirements": {}
+}

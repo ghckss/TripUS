@@ -1,3 +1,4 @@
+import { readVerification, type VisitVerification } from '../../domain/visit-verification';
 import { ACTIVITY_LOCATION_TYPES, ITINERARY_ACTIVITY_TYPES, type ItineraryActivity } from '../../domain/itinerary-activity';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -10,7 +11,25 @@ export enum ItineraryBoundaryType {
   EndPoint = 'end_point',
 }
 
+export class VisitVerificationDto implements VisitVerification {
+  @ApiProperty({ enum: [1] })
+  schemaVersion!: 1;
+  @ApiProperty({ enum: ['confirmed', 'unconfirmed', 'user_selected', 'not_assessed'] })
+  identityStatus!: VisitVerification['identityStatus'];
+  @ApiProperty({ enum: ['compatible', 'unknown', 'not_assessed'] })
+  purposeStatus!: VisitVerification['purposeStatus'];
+  @ApiProperty({ enum: ['ai_search', 'user_saved'] })
+  provenance!: VisitVerification['provenance'];
+  @ApiProperty({ type: String, isArray: true })
+  reasonCodes!: string[];
+  @ApiProperty({ type: String, format: 'date-time' })
+  assessedAt!: string;
+}
+
 export class ItineraryItemResponseDto {
+  @ApiPropertyOptional({ type: VisitVerificationDto, nullable: true })
+  verification?: VisitVerificationDto | null;
+
   @ApiProperty({ type: String })
   id!: string;
 
@@ -85,6 +104,7 @@ export class ItineraryItemResponseDto {
       travelDurationMinutes: null,
       locked: entity.locked,
       source: entity.source,
+      verification: readVerification(entity.verification, entity.savedPlace, entity.activitySummary),
       visitStatus: entity.visitStatus,
       rating: entity.rating,
       review: entity.review,

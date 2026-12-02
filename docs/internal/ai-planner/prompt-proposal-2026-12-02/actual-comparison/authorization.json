@@ -1,0 +1,8 @@
+{
+  "directHumanMessage": "승인",
+  "status": "A and B completed exactly once",
+  "openAiCalls": 4,
+  "productionDatabase": "not used",
+  "extraAttempts": 0,
+  "historicalAutoReviewBlock": "../ab-preparation/execution-approval-block.json"
+}

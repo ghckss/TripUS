@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-12-02",
+  "condition": "Standard short context; historical Sol cache writes ttl30m; no cache12h supported by this estimator",
+  "sources": ["https://developers.openai.com/api/docs/models/gpt-6.2-sol", "https://developers.openai.com/api/docs/models/gpt-6.1-terra", "docs/internal/ai-planner/model-comparison-2026-12-02/plan.md"],
+  "gpt-6.2-sol": {"input":2,"read":0.1,"write30m":2.5,"output":10,"webPerCall":0.01},
+  "gpt-6.1-terra": {"input":1,"read":0.05,"write30m":1.25,"output":5,"webPerCall":0.01,"writePriceStatus":"scenario assumption only: not independently confirmed"}
+}

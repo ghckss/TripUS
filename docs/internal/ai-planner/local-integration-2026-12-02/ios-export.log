@@ -1,0 +1,57 @@
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Expo Autolinking module resolution enabled
+(node:99727) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Starting Metro Bundler
+
+| (node:99727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:99727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:99727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:99727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:99727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:99727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:99727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+iOS Bundled 10744ms node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/entry.js (2098 modules)
+
+› Assets (36):
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/arrow_down.png (9.5KB)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/error.png (469B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/file.png (138B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/forward.png (188B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/pkg.png (364B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.png (653B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/react-navigation/elements/back-icon.png (4 variations | 566B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/react-navigation/elements/clear-icon.png (4 variations | 425B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/react-navigation/elements/close-icon.png (4 variations | 235B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/react-navigation/elements/search-icon.png (3 variations | 582B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/sitemap.png (465B)
+../../node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/assets/unmatched.png (4.8KB)
+assets/ai-plan/request-local.png (170KB)
+assets/ai-plan/request-nature.png (170KB)
+assets/ai-plan/request-shopping.png (173KB)
+assets/field-notes/bookmark.png (452B)
+assets/field-notes/cafe.png (1.9KB)
+assets/field-notes/home.png (696B)
+assets/field-notes/journal.png (317B)
+assets/field-notes/journey.png (19KB)
+assets/field-notes/park.png (5.8KB)
+assets/field-notes/route.png (631B)
+assets/fonts/NotoSansKR.ttf (10MB)
+assets/fonts/NotoSerifKR.ttf (24MB)
+assets/images/google-g.svg (723B)
+
+› ios bundles (1):
+_expo/static/js/ios/entry-02a08a6261230b394e91012769e9b9c3.hbc (5.5MB)
+
+› Files (1):
+metadata.json (2.4KB)
+
+Exported: /tmp/tripus-full-app-ios

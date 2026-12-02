@@ -1,3 +1,4 @@
+import { VisitVerificationInfo } from './visit-verification';
 import { RouteConnector } from "./route-connector";
 import type { SavedPlace } from "@/domains/places/api/places.api";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -32,8 +33,8 @@ export function timeRange(time: string | null, duration: number | null): string 
   return `${time}–${nextDay ? `다음 날 ${nextDay > 1 ? `+${nextDay}일 ` : ""}` : ""}${String(Math.floor(end / 60) % 24).padStart(2, "0")}:${String(end % 60).padStart(2, "0")} · ${duration}분`;
 }
 
-export function DayActivityTimeline({ items, activities, startId, endId, onPlacePress }: {
-  items: ItineraryItem[]; activities: ItineraryActivity[]; startId?: string; endId?: string; onPlacePress: (id: string) => void;
+export function DayActivityTimeline({ items, activities, startId, endId, onPlacePress, lodgingIds = [] }: {
+  items: ItineraryItem[]; activities: ItineraryActivity[]; startId?: string; endId?: string; lodgingIds?: string[]; onPlacePress: (id: string) => void;
 }) {
   const entries = mergeDayTimeline(items, activities, startId, endId);
   return <View testID="day-activity-timeline" style={styles.list}>
@@ -44,6 +45,7 @@ export function DayActivityTimeline({ items, activities, startId, endId, onPlace
         <Pressable accessibilityRole="button" accessibilityLabel={`${entry.title} 지도에서 보기`} onPress={() => onPlacePress(entry.id)}>
           <AppText variant="label">{entry.title}</AppText>
         </Pressable>
+        {!entry.place.boundaryType && !lodgingIds.includes(entry.place.savedPlaceId) && entry.id !== startId && entry.id !== endId && <VisitVerificationInfo item={entry.place} onOpenPlace={() => onPlacePress(entry.id)} />}
         {Boolean(entry.detail) && <AppText variant="caption">{entry.detail}</AppText>}
       </View>
     </View>)}

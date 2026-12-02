@@ -1,0 +1,18 @@
+'use strict';
+const path=require('node:path'),root=path.resolve(__dirname,'../..'),api=root+'/apps/api';
+process.chdir('/tmp');
+Object.assign(process.env,{AUTH_MODE:'jwt',GOOGLE_OIDC_CLIENT_IDS:'local-only',APPLE_OIDC_CLIENT_IDS:'local-only',AI_PLANNER_PROVIDER:'mock',MAPS_PROVIDER:'mock',PHOTO_STORAGE_PROVIDER:'local',BILLING_PROVIDER:'disabled',DEPLOYMENT_STAGE:'local',ACCESS_TOKEN_SECRET:'tripus-local-integration-secret-not-production',ACCESS_TOKEN_ISSUER:'tripus-api',ACCESS_TOKEN_AUDIENCE:'tripus-mobile'});
+const net=require('node:net'),connect=net.Socket.prototype.connect;
+net.Socket.prototype.connect=function(...args){const opts=typeof args[0]==='object'?args[0]:{},host=opts.host??(typeof args[1]==='string'?args[1]:'127.0.0.1');if(!['127.0.0.1','localhost','::1'].includes(host))throw Error('External network blocked');return connect.apply(this,args);};
+const originalFetch=global.fetch;global.fetch=(url,...args)=>{if(!['127.0.0.1','localhost','[::1]'].includes(new URL(url).hostname))throw Error('External HTTP blocked');return originalFetch(url,...args);};
+require(api+'/node_modules/reflect-metadata');
+let scenario='normal',release=null,released=false;
+const {MockAiPlannerAdapter}=require(api+'/dist/modules/ai-planning/infrastructure/mock-ai-planner.adapter');
+const generate=MockAiPlannerAdapter.prototype.generate;
+MockAiPlannerAdapter.prototype.generate=async function(...args){if(scenario==='delay'&&!released){process.send?.({event:'waiting'});await new Promise(r=>release=r);}if(scenario==='failure')throw Error('synthetic provider failure');if(scenario==='invalid')return{days:[]};return generate.apply(this,args);};
+process.on('message',m=>{if(m.action==='scenario'){scenario=m.value;released=false;process.send?.({event:'scenario',value:scenario});}if(m.action==='release'){released=true;release?.();release=null;}});
+(async()=>{const {NestFactory}=require(api+'/node_modules/@nestjs/core'),{ValidationPipe}=require(api+'/node_modules/@nestjs/common'),{AppModule}=require(api+'/dist/app.module');
+ const app=await NestFactory.create(AppModule,{logger:false});app.setGlobalPrefix('v1');app.useGlobalPipes(new ValidationPipe({forbidNonWhitelisted:true,transform:true,whitelist:true}));app.useGlobalFilters(new(require(api+'/dist/common/http/api-exception.filter').ApiExceptionFilter)());
+ await app.listen(0,'127.0.0.1');process.send?.({event:'ready',port:app.getHttpServer().address().port});
+ process.on('SIGTERM',()=>void app.close().then(()=>process.exit(0)));
+})().catch(e=>{console.error(e.stack);process.exit(1)});

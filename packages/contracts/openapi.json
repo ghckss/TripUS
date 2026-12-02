@@ -1792,6 +1792,15 @@
       "ItineraryItemResponseDto": {
         "type": "object",
         "properties": {
+          "verification": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VisitVerificationDto"
+              }
+            ]
+          },
           "id": {
             "type": "string"
           },
@@ -2816,6 +2825,59 @@
         },
         "required": [
           "events"
+        ]
+      },
+      "VisitVerificationDto": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "number",
+            "enum": [
+              1
+            ]
+          },
+          "identityStatus": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "unconfirmed",
+              "user_selected",
+              "not_assessed"
+            ]
+          },
+          "purposeStatus": {
+            "type": "string",
+            "enum": [
+              "compatible",
+              "unknown",
+              "not_assessed"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "ai_search",
+              "user_saved"
+            ]
+          },
+          "reasonCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assessedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "identityStatus",
+          "purposeStatus",
+          "provenance",
+          "reasonCodes",
+          "assessedAt"
         ]
       }
     }

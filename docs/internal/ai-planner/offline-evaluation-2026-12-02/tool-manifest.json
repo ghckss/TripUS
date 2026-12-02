@@ -1,0 +1,66 @@
+{
+  "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+  "previous538SourceSha256": "864035e8972361142e96b2570c86ceb833b0f8fb3d0134404c69206421940ca7",
+  "productTests": 538,
+  "toolTests": 22,
+  "files": [
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/README.md",
+      "sha256": "a4b3fe25f17281acb6f13cdc085ebce782675da46fe7547e67f0591457733f21"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/baseline.json",
+      "sha256": "6334dcbede07e13c915d08fdab5e8136c74e28d8806cc1978584221aa6cfcbca"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/core.cjs",
+      "sha256": "ff64d2890f72895b7c99328f07b34c3e4aebdfc613980354a3fd953d1ca4c92a"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/evaluation.test.cjs",
+      "sha256": "b950a88b7ceddd292af8fccc1f86b565fe8fafef00a988cb3cda85e3a39ba4bf"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/fixtures/daytrip.json",
+      "sha256": "b5613590b3b890d03a32a086941a04f9b159deb5b4254d7ebbd1dddc7e8e0036"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/fixtures/nature.json",
+      "sha256": "51e66d60541150fefd210ef2a199a30907441af89b239c76fb9727b9f563fbaa"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/fixtures/paris-long.json",
+      "sha256": "3c05ea048f70b3fde037e60b8b58507e82487ccf79eb315912fffcffbb50a864"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/fixtures/reserved.json",
+      "sha256": "0df4eeef942fba8726e6cfa079ea6a3cd54523a32ef0276d552a085806f3a9a4"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/fixtures/taipei.json",
+      "sha256": "af106cb2401275ec96008f8b77c1992096602b57d3cc0c3cb6827ce27ecf9910"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/offline-guard.cjs",
+      "sha256": "768d9d235d39cbe63bdf97b1f34a07a40aefac89592dc88becb9e1621c580dd0"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/prices.json",
+      "sha256": "f26d0514ed3d1f4f2431a7e2427c77f372a94bee7f97c8547325f62312c4ddf7"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/run.cjs",
+      "sha256": "6fefb2998aca6671896729fa1f5e140d3167568da7b9cbf8bd7cd09ba46669de"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/snapshot.cjs",
+      "sha256": "64621793568f8d821c32bc53553162d58243638bf8ca6021c183d9f25fa801c5"
+    },
+    {
+      "file": "tools/ai-planner-prompt-ab/evaluation/worker.cjs",
+      "sha256": "57f005b334a5d2fec67540fab46d7bba35eb2bc08ff5758be78dd02a1fccc76a"
+    }
+  ],
+  "externalApiCalls": 0,
+  "productChange": "enum literal to PlaceTag.Lodging only; no runtime behavior change"
+}

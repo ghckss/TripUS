@@ -1,0 +1,110 @@
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Expo Autolinking module resolution enabled
+(node:98871) ExperimentalWarning: globSync is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Starting Metro Bundler
+
+Server rendering is enabled. Learn more: https://docs.expo.dev/router/web/server-rendering/
+| (node:98871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:98871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:98871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:98871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:98871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:98871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:98871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Web Bundling failed 16370ms node_modules/.pnpm/expo-router@58.0.30_237786a3f49b32ac9696420ae5bee7ab/node_modules/expo-router/entry.js (1759 modules)
+Unable to resolve "./wa-sqlite/wa-sqlite.wasm" from "node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/worker.ts"
+[0m [90m 21 |[39m [36mimport[39m [33mWaSQLiteFactory[39m [36mfrom[39m [32m'./wa-sqlite/wa-sqlite'[39m[33m;[39m
+ [90m 22 |[39m [90m// @ts-expect-error wasm module is not typed[39m
+[31m[1m>[22m[39m[90m 23 |[39m [36mimport[39m wasmModule [36mfrom[39m [32m'./wa-sqlite/wa-sqlite.wasm'[39m[33m;[39m
+ [90m    |[39m                         [31m[1m^[22m[39m
+ [90m 24 |[39m [36mimport[39m {
+ [90m 25 |[39m   type [33mConfigureWorkerMessage[39m[33m,[39m
+ [90m 26 |[39m   type [33mSQLiteWorkerMessage[39m[33m,[39m[0m
+
+Import stack:
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/worker.ts
+ | import "./wa-sqlite/wa-sqlite.wasm"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/SQLiteModule.ts
+ | import "./worker"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/build/ExpoSQLite.web.js
+ | import "../web/SQLiteModule"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/build/WebConfiguration.js
+ | import "./ExpoSQLite"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/build/index.js
+ | import "./WebConfiguration"
+
+ apps/mobile/src/shared/offline/cache.ts
+ | import "expo-sqlite"
+
+ apps/mobile/src/domains/trips/api/trips.api.ts
+ | import "@/shared/offline/cache"
+
+ apps/mobile/src/domains/trips/pages/edit-trip/edit-trip-page.tsx
+ | import "@/domains/trips/api/trips.api"
+
+ apps/mobile/src/app/trips/[tripId]/edit.tsx
+ | import "@/domains/trips/pages/edit-trip/edit-trip-page"
+
+ apps/mobile/src/app (require.context)
+
+Error: Unable to resolve module ./wa-sqlite/wa-sqlite.wasm from /Users/hwanghochan/workspace/private/TripUS/node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/worker.ts: 
+
+None of these files exist:
+  * ../../node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.wasm(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * ../../node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.wasm
+[0m [90m 21 |[39m [36mimport[39m [33mWaSQLiteFactory[39m [36mfrom[39m [32m'./wa-sqlite/wa-sqlite'[39m[33m;[39m
+ [90m 22 |[39m [90m// @ts-expect-error wasm module is not typed[39m
+[31m[1m>[22m[39m[90m 23 |[39m [36mimport[39m wasmModule [36mfrom[39m [32m'./wa-sqlite/wa-sqlite.wasm'[39m[33m;[39m
+ [90m    |[39m                         [31m[1m^[22m[39m
+ [90m 24 |[39m [36mimport[39m {
+ [90m 25 |[39m   type [33mConfigureWorkerMessage[39m[33m,[39m
+ [90m 26 |[39m   type [33mSQLiteWorkerMessage[39m[33m,[39m[0m
+
+Import stack:
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/worker.ts
+ | import "./wa-sqlite/wa-sqlite.wasm"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/web/SQLiteModule.ts
+ | import "./worker"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/build/ExpoSQLite.web.js
+ | import "../web/SQLiteModule"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/build/WebConfiguration.js
+ | import "./ExpoSQLite"
+
+ node_modules/.pnpm/expo-sqlite@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.7_@react-native+m_d8ca3eda7466ae07e12e847c2d858e5d/node_modules/expo-sqlite/build/index.js
+ | import "./WebConfiguration"
+
+ apps/mobile/src/shared/offline/cache.ts
+ | import "expo-sqlite"
+
+ apps/mobile/src/domains/trips/api/trips.api.ts
+ | import "@/shared/offline/cache"
+
+ apps/mobile/src/domains/trips/pages/edit-trip/edit-trip-page.tsx
+ | import "@/domains/trips/api/trips.api"
+
+ apps/mobile/src/app/trips/[tripId]/edit.tsx
+ | import "@/domains/trips/pages/edit-trip/edit-trip-page"
+
+ apps/mobile/src/app (require.context)
+
+undefined
+/Users/hwanghochan/workspace/private/TripUS/apps/mobile:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: expo export --platform web --output-dir /tmp/tripus-full-app-web

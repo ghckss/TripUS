@@ -1,0 +1,14 @@
+{
+  "arm": "A",
+  "mode": "paid_live_separate_process",
+  "inputSha256": "ec8d3e23c84fad4e14551fe96703d1769856816ea40f15e20d74ae02c49db4f8",
+  "model": "gpt-6.2-sol",
+  "reasoning": "omitted",
+  "maxCalls": 2,
+  "timeoutMs": 600000,
+  "maxOutputTokens": 64000,
+  "maxRetries": 0,
+  "persistence": "independent_in_memory",
+  "database": "forbidden",
+  "sourceSha256": "47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf"
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "one final memory-stored B itinerary, not service-wide accuracy",
+  "generationId": "b90f552b-513d-4db9-a16e-1e598d953bab",
+  "count": 20,
+  "identityLabels": {
+    "A": 19,
+    "B": 1
+  },
+  "purposeMismatch": 0,
+  "purposeCaveats": [
+    "visit-17"
+  ],
+  "serverIdentityUnknown": 13,
+  "unknownIndependentlySame": 13,
+  "unknownIndependentlyDifferent": 0,
+  "serverConfirmedClearlyWrong": 0,
+  "denominator": {
+    "reviewed": 20,
+    "identityUnresolved": 0,
+    "independentCoordinateSurvey": 0,
+    "purposeAndSpecialHoursFullyVerified": false
+  },
+  "labelsMeaning": "A identity at venue/area level; exact POI point/entrance, current operating state and travel-date hours not implied. B is a related internal facility, not counted as exact identity."
+}

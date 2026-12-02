@@ -1,0 +1,130 @@
+{
+  "trip": {
+    "title": "타이페이 여행",
+    "destination": "대만",
+    "regions": [
+      {
+        "name": "타이베이",
+        "address": "대만 타이베이",
+        "latitude": 25.0329694,
+        "longitude": 121.5654177
+      }
+    ],
+    "startDate": "2026-11-03",
+    "endDate": "2026-11-07",
+    "nights": 4,
+    "days": 5,
+    "timezone": "Asia/Taipei",
+    "startTimeMeaning": "ready_to_travel",
+    "endTimeMeaning": "arrival_at_end_point"
+  },
+  "additionalRequests": "도심 관광은 줄이고 공원, 산책로, 호수, 해변처럼 자연을 여유롭게 즐길 수 있는 일정으로 구성해 주세요.\n하루는 예.스.지.펀 관광으로 빼주세요",
+  "lodgings": [
+    {
+      "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+      "name": "Sunny hotel",
+      "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+      "latitude": 25.046357,
+      "longitude": 121.509936
+    }
+  ],
+  "startPoint": {
+    "name": "인천국제공항",
+    "time": "09:00",
+    "address": "대한민국 인천광역시 중구 공항로 272",
+    "latitude": 37.458666,
+    "longitude": 126.4419679,
+    "googlePlaceId": "ChIJWfpeOoOaezUR1L5cy5agS40"
+  },
+  "endPoint": {
+    "name": "타이완 타오위안 국제공항",
+    "time": "17:00",
+    "address": "No. 9號, Hangzhan S Rd, Sanshi Village, Dayuan District, Taoyuan City, 대만 33758",
+    "latitude": 25.0804884,
+    "longitude": 121.23115789999999,
+    "googlePlaceId": "ChIJ1RXSYsCfQjQRCbG1qZC2o3A"
+  },
+  "places": [],
+  "itineraryDates": [
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07"
+  ],
+  "dayLodgings": [
+    {
+      "date": "2026-11-03",
+      "startLodging": null,
+      "endLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "startLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      },
+      "endLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "startLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      },
+      "endLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "startLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      },
+      "endLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "startLodging": {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      },
+      "endLodging": null
+    }
+  ]
+}

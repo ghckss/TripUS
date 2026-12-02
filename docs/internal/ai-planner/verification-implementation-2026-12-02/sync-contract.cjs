@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),{createRequire}=require('node:module');
+const root=process.cwd(),req=createRequire(path.join(root,'apps/api/package.json'));
+const {SchemaObjectFactory}=require(path.join(path.dirname(req.resolve('@nestjs/swagger')),'services/schema-object-factory.js'));
+const {ModelPropertiesAccessor}=require(path.join(path.dirname(req.resolve('@nestjs/swagger')),'services/model-properties-accessor.js'));
+const {SwaggerTypesMapper}=require(path.join(path.dirname(req.resolve('@nestjs/swagger')),'services/swagger-types-mapper.js'));
+const dto=require(path.join(root,'apps/api/dist/modules/itineraries/application/dto/itinerary.dto'));
+const schemas={};new SchemaObjectFactory(new ModelPropertiesAccessor(),new SwaggerTypesMapper()).exploreModelSchema(dto.ItineraryItemResponseDto,schemas);
+const file=path.join(root,'packages/contracts/openapi.json'),doc=JSON.parse(fs.readFileSync(file));
+for(const name of ['VisitVerificationDto','ItineraryItemResponseDto'])doc.components.schemas[name]=schemas[name];
+fs.writeFileSync(file,JSON.stringify(doc,null,2)+'\n');console.log('Generated actual Swagger DTO schemas without app bootstrap, network or DB');

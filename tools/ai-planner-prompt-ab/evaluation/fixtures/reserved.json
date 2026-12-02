@@ -1,0 +1,79 @@
+{
+  "id": "reserved",
+  "origin": "synthetic input, not actual user data",
+  "input": {
+    "additionalRequests": "예약공원은 14:00에 반드시 방문하고 제외공원은 제외합니다.",
+    "trip": {
+      "title": "합성 테스트",
+      "destination": "대만",
+      "regions": [
+        {
+          "name": "타이베이",
+          "address": "대만 타이베이",
+          "latitude": 25.0329694,
+          "longitude": 121.5654177
+        }
+      ],
+      "timezone": "Asia/Taipei",
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "startPoint": null,
+      "endPoint": null,
+      "lodgings": [
+        {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        }
+      ]
+    },
+    "places": [
+      {
+        "id": "20000000-0000-4000-8000-000000000001",
+        "name": "예약공원",
+        "tag": "nature",
+        "preference": "must_visit",
+        "latitude": 25,
+        "longitude": 121,
+        "address": "합성 주소",
+        "note": "14:00 예약"
+      },
+      {
+        "id": "20000000-0000-4000-8000-000000000002",
+        "name": "선택공원",
+        "tag": "nature",
+        "preference": "if_time_allows",
+        "latitude": 25,
+        "longitude": 121,
+        "address": "합성 주소",
+        "note": null
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-01-03",
+        "isFirstDay": true,
+        "isLastDay": true,
+        "startLodging": null,
+        "endLodging": null
+      }
+    ]
+  },
+  "requirements": {
+    "required": [
+      "예약공원"
+    ],
+    "excluded": [
+      "제외공원"
+    ],
+    "fixed": [
+      {
+        "name": "예약공원",
+        "date": "2027-01-03",
+        "time": "14:00"
+      }
+    ]
+  }
+}

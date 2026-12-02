@@ -1,0 +1,70 @@
+[
+  {
+    "file": "baseline.json",
+    "sha256": "1b8bcbb85282ff81906d3aca1e13c624966476586151123c3b8db41388cd3668"
+  },
+  {
+    "file": "build.log",
+    "sha256": "24c42b76aecef2c39c8a5639a3536efb936b03bdac9a8f8be50c0e71ffbc7af8"
+  },
+  {
+    "file": "concurrent-edit-after-fix.json",
+    "sha256": "7117ab23aedf1d5fe8eaa7ed87a384346fda534e019cf56680d2da203aacdca0"
+  },
+  {
+    "file": "concurrent-edit-before-fix.json",
+    "sha256": "dcd64d65a5fe2fa60ff1ca052a963b31157722726a9f8f393b29a46dfa057284"
+  },
+  {
+    "file": "concurrent-edit-evidence.json",
+    "sha256": "dcd64d65a5fe2fa60ff1ca052a963b31157722726a9f8f393b29a46dfa057284"
+  },
+  {
+    "file": "integration.log",
+    "sha256": "a12cb1c8a4c2c36c83e3821bb01e95f2df5c9dfcb5ce56caa0d02139c07eb846"
+  },
+  {
+    "file": "ios-export.log",
+    "sha256": "385316aed13230d5538edff5af5cbbd0789073acbf59d36e239b4f7836d9f53e"
+  },
+  {
+    "file": "lint.log",
+    "sha256": "a1c1b60f314216370eadc111a496f453525aebb8c35aa1b5f62387915424e335"
+  },
+  {
+    "file": "product-tests.log",
+    "sha256": "2c202c26320fedc1cfbb1b5e4635cf89daeb8767f1298d5c06ec214b644bef83"
+  },
+  {
+    "file": "report.txt",
+    "sha256": "c7f57cfc910bafe76b0bc90df45afabdc7e2f4d55181b0e4b5ad747f84472f89"
+  },
+  {
+    "file": "results-before-fix.json",
+    "sha256": "61676f66a805f7b8e3a0d1e366a121555233168d346d198e96ea0f518091fc48"
+  },
+  {
+    "file": "results.json",
+    "sha256": "623e50dab2a181b3c7c3db8a4f42ed79b97b6dd166aa11067c23b4503533205e"
+  },
+  {
+    "file": "schema-diff.json",
+    "sha256": "1faf8bc59bcbc59109186f84bea4b82da5474afcb899c0d017b76e4fe0d1f92c"
+  },
+  {
+    "file": "tool-manifest.json",
+    "sha256": "9ec218fcdc04a52e8653096ddcc7971735f32c26992c84c0b8318bc3eb560770"
+  },
+  {
+    "file": "tool-tests.log",
+    "sha256": "33d9107cc55f6b7e34ef9ebe5670acad2d4610db4767e5e20af0c09580f5c8b7"
+  },
+  {
+    "file": "typecheck.log",
+    "sha256": "65b03758133c24a4c241338e47ecb960229b36ec8209cb6cede36f975f1e20a6"
+  },
+  {
+    "file": "web-export-failure.log",
+    "sha256": "b88747e994b0af79e860c3dd3f9a338af5357bf537a6b6a8bfa4aa24da9174cd"
+  }
+]

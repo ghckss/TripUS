@@ -1,0 +1,13 @@
+$ pnpm -r --if-present lint
+Scope: 5 of 6 workspace projects
+apps/api lint$ eslint .
+infra lint$ eslint .
+infra lint: Done
+apps/api lint: /Users/hwanghochan/workspace/private/TripUS/apps/api/src/modules/itineraries/application/itineraries.service.ts
+apps/api lint:   122:63  error  The two values in this comparison do not have a shared enum type  @typescript-eslint/no-unsafe-enum-comparison
+apps/api lint: ✖ 1 problem (1 error, 0 warnings)
+apps/api lint: Failed
+/Users/hwanghochan/workspace/private/TripUS/apps/api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @tripus/api@0.1.0 lint: `eslint .`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.

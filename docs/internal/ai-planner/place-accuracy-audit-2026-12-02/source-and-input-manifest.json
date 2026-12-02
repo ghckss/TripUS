@@ -1,0 +1,19 @@
+{
+  "sourceSha256": "47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf",
+  "files": {
+    "docs/internal/ai-planner/prompt-proposal-2026-12-02/actual-comparison/artifact-manifest.json": "0076d57cd2385614fcfff1333491129b23fee62dec2c16935c755f419a2e1508",
+    "apps/api/src/modules/ai-planning/application/ai-planning.service.ts": "5044e60a6e337a8e3019de21f7296918e27781217e870a62d19435ed59c3cd23",
+    "apps/api/src/modules/itineraries/application/dto/itinerary.dto.ts": "c636a9e0f052642e25cbbe56eb47856e9cde839686f0543af67e49b67fdc30f0",
+    "apps/mobile/src/domains/itineraries/pages/itinerary-edit/day-activity-timeline.tsx": "cea08f867b91fe9f52c92c56f5cdb26d8f0219f5a0d2e29313ef7922aec39441"
+  },
+  "artifacts": {
+    "summary.json": "fbb169fd30b13a0fd74149e9ccb1896d070928996c50bebbaf9c256501c5bd39",
+    "recorded-check-results.json": "18cfc55cd1f04bffccec1c81482e3875c921eb7dd44bcad9bc35b81042eb83a4",
+    "check-recorded.cjs": "194de2a70857784913a1c048cefe3e479a64470ce408533ca6964be495514492",
+    "negative-cases.json": "70f4bc05375f5f48530f05ff70b32c56675443643ca0429fdecf0cb83e97c648",
+    "report.txt": "3c5b82de68e9da68a8d948b7043278fa9ab4c6a4ea0737d6dbe4714af5b8e5b1",
+    "b-20-visits-audit.json": "52b8e4f3b8a510193ecdfedd94d5c485c02f1acfb17ee81f8684336bf8ad36bb"
+  },
+  "abOriginalArtifactsVerified": true,
+  "abArtifactsVerifiedCount": 25
+}

@@ -1,0 +1,23 @@
+{
+  "status": "blocked_pending_direct_user_approval",
+  "actualApiCalls": 0,
+  "actualRunStarted": false,
+  "requestedCommand": "node tools/ai-planner-prompt-ab/run.cjs --arm=A --live --ack-paid",
+  "rejectedBy": "automatic approval review",
+  "reason": "Paid OpenAI/Google Places/Routes calls would transmit private itinerary data; trusted direct user authorization for this exact paid execution and payload destinations was not established",
+  "noBypassAttempted": true,
+  "neededApproval": {
+    "services": [
+      "OpenAI",
+      "Google Places",
+      "Google Routes"
+    ],
+    "payload": "Existing Taipei 4 nights/5 days captured brief: travel dates, boundaries, lodging/place names, addresses/coordinates and additional requests as applicable",
+    "scope": "A and B once each; total OpenAI max four calls; SDK retries zero; no further generation after failures",
+    "openAiEstimatedUsd": 1.138346,
+    "estimateIsSpendingCap": false,
+    "googleCost": "additional, amount not measured",
+    "productionDb": "never connected",
+    "productionConfiguration": "unchanged"
+  }
+}

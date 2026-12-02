@@ -1,0 +1,425 @@
+[
+  {
+    "id": "visit-1",
+    "savedPlaceId": "a474ef9f-f587-4eb9-8fd1-0c8731d9d258",
+    "placeName": "다안 삼림 공원",
+    "date": "2026-11-03",
+    "position": 0,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "16:00",
+    "durationMinutes": 65,
+    "activitySummary": "해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다."
+  },
+  {
+    "id": "visit-2",
+    "savedPlaceId": "141fc59e-d48e-4da8-a593-2b8fbbbaa57d",
+    "placeName": "호공도금계원",
+    "date": "2026-11-03",
+    "position": 1,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "17:45",
+    "durationMinutes": 55,
+    "activitySummary": "융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다."
+  },
+  {
+    "id": "visit-3",
+    "savedPlaceId": "a651ead8-cf7e-4a4f-868a-4df770fd2437",
+    "placeName": "예류지질공원",
+    "date": "2026-11-04",
+    "position": 0,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "confirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "09:05",
+    "durationMinutes": 100,
+    "activitySummary": "바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다."
+  },
+  {
+    "id": "visit-4",
+    "savedPlaceId": "aab5a276-dfce-4f2f-99fc-cf63c06f07b0",
+    "placeName": "野柳美觀園海鮮餐廳 - 當季嚴選/平價活海鮮",
+    "date": "2026-11-04",
+    "position": 1,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "confirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "11:04",
+    "durationMinutes": 45,
+    "activitySummary": "예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다."
+  },
+  {
+    "id": "visit-5",
+    "savedPlaceId": "3ca5e262-3a23-4f53-9764-768353542ba1",
+    "placeName": "스펀라오지에",
+    "date": "2026-11-04",
+    "position": 2,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "14:15",
+    "durationMinutes": 35,
+    "activitySummary": "상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다."
+  },
+  {
+    "id": "visit-6",
+    "savedPlaceId": "98dbda4f-c3be-4a2d-95f5-3e303e7fa148",
+    "placeName": "스펀폭포",
+    "date": "2026-11-04",
+    "position": 3,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "confirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "15:15",
+    "durationMinutes": 55,
+    "activitySummary": "계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다."
+  },
+  {
+    "id": "visit-7",
+    "savedPlaceId": "04622b97-1a38-4ae8-8021-2531e56d3d90",
+    "placeName": "지우펀 라오지에",
+    "date": "2026-11-04",
+    "position": 4,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "18:00",
+    "durationMinutes": 45,
+    "activitySummary": "붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다."
+  },
+  {
+    "id": "visit-8",
+    "savedPlaceId": "90c63f97-2b8e-4246-bf04-c5f816ccc9df",
+    "placeName": "장기전통어환",
+    "date": "2026-11-04",
+    "position": 5,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "18:50",
+    "durationMinutes": 35,
+    "activitySummary": "손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다."
+  },
+  {
+    "id": "visit-9",
+    "savedPlaceId": "551ef624-7e2f-41a9-9963-7e680ba6541d",
+    "placeName": "Guandu Nature Park",
+    "date": "2026-11-05",
+    "position": 0,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "09:45",
+    "durationMinutes": 105,
+    "activitySummary": "습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다."
+  },
+  {
+    "id": "visit-10",
+    "savedPlaceId": "76e9cff4-8d38-4309-87dc-071e06f64779",
+    "placeName": "단수이 홍러우",
+    "date": "2026-11-05",
+    "position": 1,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "12:50",
+    "durationMinutes": 40,
+    "activitySummary": "단수이 옛거리의 붉은 벽돌 건물에서 도미 쌀국수나 소프트셸크랩 요리로 점심을 먹습니다."
+  },
+  {
+    "id": "visit-11",
+    "savedPlaceId": "1562986b-9d17-4d26-93a2-485f5be4930f",
+    "placeName": "Tamsui Golden Anchor",
+    "date": "2026-11-05",
+    "position": 2,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "14:00",
+    "durationMinutes": 75,
+    "activitySummary": "옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다."
+  },
+  {
+    "id": "visit-12",
+    "savedPlaceId": "71b8ee1e-6278-4641-9bc9-fd5b0f8dc45c",
+    "placeName": "淡水漁人碼頭",
+    "date": "2026-11-05",
+    "position": 3,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "confirmed",
+      "purposeStatus": "unknown",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_COMPATIBILITY_UNKNOWN"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "16:05",
+    "durationMinutes": 75,
+    "activitySummary": "어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다."
+  },
+  {
+    "id": "visit-13",
+    "savedPlaceId": "b38d3c3d-f3a0-4440-a323-512e004acde5",
+    "placeName": "Dark Palace Taiwanese Gourmet",
+    "date": "2026-11-05",
+    "position": 4,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "18:10",
+    "durationMinutes": 50,
+    "activitySummary": "단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다."
+  },
+  {
+    "id": "visit-14",
+    "savedPlaceId": "beab4957-b6e3-4aa2-87a1-288e99ff5a7f",
+    "placeName": "Dagouxi Waterfront Park",
+    "date": "2026-11-06",
+    "position": 0,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "10:00",
+    "durationMinutes": 100,
+    "activitySummary": "다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다."
+  },
+  {
+    "id": "visit-15",
+    "savedPlaceId": "ff12d90b-0df8-457d-841f-1da1836ce583",
+    "placeName": "廚房客家小館",
+    "date": "2026-11-06",
+    "position": 1,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "confirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "12:15",
+    "durationMinutes": 55,
+    "activitySummary": "객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다."
+  },
+  {
+    "id": "visit-16",
+    "savedPlaceId": "d2ede30a-825d-4c80-8ffc-790a5830f8fe",
+    "placeName": "다후 공원 (팡자이 공원)",
+    "date": "2026-11-06",
+    "position": 2,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "13:30",
+    "durationMinutes": 80,
+    "activitySummary": "호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다."
+  },
+  {
+    "id": "visit-17",
+    "savedPlaceId": "0fe803e8-3d04-41c8-88f9-6049acb06a33",
+    "placeName": "Bihu Trail",
+    "date": "2026-11-06",
+    "position": 3,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "15:45",
+    "durationMinutes": 55,
+    "activitySummary": "다후제 131항 입구에서 옛 탄광을 재현한 전시를 살펴보고, 양치식물과 대나무가 자라는 숲길을 천천히 걷습니다."
+  },
+  {
+    "id": "visit-18",
+    "savedPlaceId": "fb00a160-433c-42c9-9f18-336f1b788258",
+    "placeName": "Lane 737 Food Street",
+    "date": "2026-11-06",
+    "position": 4,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "unconfirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_IDENTITY_UNKNOWN",
+        "PLACE_IDENTITY_REQUIRES_REVIEW"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "17:45",
+    "durationMinutes": 65,
+    "activitySummary": "저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다."
+  },
+  {
+    "id": "visit-19",
+    "savedPlaceId": "e4fb3565-b459-4392-b3a4-1315be8b9863",
+    "placeName": "타이베이 식물원",
+    "date": "2026-11-07",
+    "position": 0,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "confirmed",
+      "purposeStatus": "unknown",
+      "provenance": "ai_search",
+      "reasonCodes": [
+        "PLACE_COMPATIBILITY_UNKNOWN"
+      ],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "10:15",
+    "durationMinutes": 95,
+    "activitySummary": "연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다."
+  },
+  {
+    "id": "visit-20",
+    "savedPlaceId": "a3dc7ecc-60d2-4c3c-8620-29b53c825a6d",
+    "placeName": "南門市場美食廣場",
+    "date": "2026-11-07",
+    "position": 1,
+    "source": "ai",
+    "verification": {
+      "schemaVersion": 1,
+      "identityStatus": "confirmed",
+      "purposeStatus": "compatible",
+      "provenance": "ai_search",
+      "reasonCodes": [],
+      "assessedAt": "2026-12-02T12:00:00Z"
+    },
+    "scheduledTime": "12:15",
+    "durationMinutes": 60,
+    "activitySummary": "전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다."
+  }
+]

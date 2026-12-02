@@ -1,0 +1,780 @@
+{
+  "previousSourceSha256": "864035e8972361142e96b2570c86ceb833b0f8fb3d0134404c69206421940ca7",
+  "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+  "sourceHashAlgorithm": "SHA256 of JSON.stringify(sorted {file,sha256} array); src TypeScript incl tests + lockfile + API package/tsconfig",
+  "sourceFileCount": 189,
+  "files": [
+    {
+      "file": "apps/api/package.json",
+      "sha256": "d91aadf783df3705a3a9c6c9cb661eeb9e52ee0a5fc27ab3044f176e373f5fe4"
+    },
+    {
+      "file": "apps/api/src/app.module.ts",
+      "sha256": "c41e781e512429471e7651d814882f00296331d9195bc69cb16fe80158749ad0"
+    },
+    {
+      "file": "apps/api/src/common/http/api-exception.filter.spec.ts",
+      "sha256": "66f75501c13088d82ba3d71da26c6cf00bb8a31cf97eebc9818f5a90b770df04"
+    },
+    {
+      "file": "apps/api/src/common/http/api-exception.filter.ts",
+      "sha256": "f4041d49a031af2a0b8136f59aa2d80ba69b90bf4bd9b3726aff85621371ee33"
+    },
+    {
+      "file": "apps/api/src/common/http/json-logger.ts",
+      "sha256": "e8b02d09c40d545821d1ce3261d1805cd00c03311d9079fec2f0da218d568930"
+    },
+    {
+      "file": "apps/api/src/common/http/request-context.spec.ts",
+      "sha256": "25260b2e056137cbb55a4e0de417ea1fb733503ecb0fad3df106209ee51cbf48"
+    },
+    {
+      "file": "apps/api/src/common/http/request-context.ts",
+      "sha256": "4d3b6a25b04b223f54f0b50c6233df6ad04115cca52a7111c7feceeaf31746fb"
+    },
+    {
+      "file": "apps/api/src/common/http/request-logging.interceptor.ts",
+      "sha256": "b9a1ab1d9bdb95fb0e56e2418a44a348c69dfb267ee4237ac761c69439ec049c"
+    },
+    {
+      "file": "apps/api/src/config/environment.spec.ts",
+      "sha256": "45da8b5a5755ee2e226b220347570e9e88a9cb49cbcec7cf338c937eb2b34683"
+    },
+    {
+      "file": "apps/api/src/config/environment.ts",
+      "sha256": "0daea1ae0b6aa3e18a98e389ec09f2bc0c8fd0272a194e3e63eed11f73d19045"
+    },
+    {
+      "file": "apps/api/src/config/http-endpoint.ts",
+      "sha256": "6d441b139df6cb1ecb6b9203e6c49271d18bc199dda8748f9c8994c5dc69c5df"
+    },
+    {
+      "file": "apps/api/src/config/runtime-secrets.spec.ts",
+      "sha256": "68e65903199d827dcf6bb28061fcaf0f72926bb78007581e3cbc457d90df14b2"
+    },
+    {
+      "file": "apps/api/src/config/runtime-secrets.ts",
+      "sha256": "7e0dcacc973e7ea7ea679c6aed3a51ebf3526a8f84d65deb580c97fb54c0c305"
+    },
+    {
+      "file": "apps/api/src/database/application-database-user.spec.ts",
+      "sha256": "751a96db4feaef3bc495e06624b57a15fb097a3c13845009149e67436da3b1cf"
+    },
+    {
+      "file": "apps/api/src/database/application-database-user.ts",
+      "sha256": "dbd33d41d9923e205fd2753af0750ed6824c3a8ff0e2b64745242e2f0b496514"
+    },
+    {
+      "file": "apps/api/src/database/data-source-options.spec.ts",
+      "sha256": "5057e309435d27452c74fd336762ca24902ae702d32631ca90998be86e828073"
+    },
+    {
+      "file": "apps/api/src/database/data-source-options.ts",
+      "sha256": "d23bb48b281c688c5c634dfb64b852b7692de0d8aa7cc06db12c1f4bfaf05a92"
+    },
+    {
+      "file": "apps/api/src/database/data-source.ts",
+      "sha256": "d951cfdafe19ed3029cd3396d6a70c01e21e44a1a13433d3976e6cf996c623d5"
+    },
+    {
+      "file": "apps/api/src/database/migration-handler.ts",
+      "sha256": "3b8994e98e50f03280e6691e11dc947b7d78d25200e41982169b2529a9fe332f"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793232000000-create-core-domain.ts",
+      "sha256": "b781fe79a8ea19ca7e0ac516e46b6f9295e8c23c8363e1be12fef755acd044d8"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793318400000-add-authentication.ts",
+      "sha256": "5ab6a232d6a57ec6951c5ec888b44da59326a09377665395d3bdaa13ed08c55c"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793404800000-add-photos.ts",
+      "sha256": "c37f881a48af3d4343db6a75a98f547d8f6cb9016fb9192fea9711c2f0a81421"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793491200000-cascade-saved-place-deletion.ts",
+      "sha256": "eb658ae3a9acd1d64ff809e1d746ebc814f4b00f01b602034b183cd1974e27ef"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793577600000-add-user-entitlements.ts",
+      "sha256": "7a2d2665cc8ad910dd804e17c7955269c3b9c41ca747dcab38ce5c30596c4001"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793664000000-add-trip-day-settings.ts",
+      "sha256": "812e16cd3a9c42df685359f8d303fc64e5a49deeb9a8a327122db12bb6eaf30a"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793750400000-mark-primary-lodging.ts",
+      "sha256": "e190cb173f274f846a85fc34d39f8049561243c38ed976d2608d981893b049a3"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793836800000-remove-trip-day-lodging-fields.ts",
+      "sha256": "d254685df63dc2c4f5711d2e167da0949c78274eb3b286a70bc92142bd889ee0"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1793923200000-add-saved-place-coordinates.ts",
+      "sha256": "c80427c793809070ceb2e2d5c71312d5356b5afb45db4d6af3d8e5c0dc94f789"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794009600000-add-trip-regions.ts",
+      "sha256": "de59e8daadbd986f03bc0c570ccaf818545c60a9efafa7191b6306d623dc09e6"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794096000000-enrich-ai-itinerary.ts",
+      "sha256": "d10e91de86cc15dbb7c4fe52c8f427daa39e0832f4c9bb8b3f64d6d31944f15d"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794182400000-remove-plan-b.ts",
+      "sha256": "89b5d89be8154e6716b26ce5e19a5f49aadb80b0a6d318a136d588c713f6a63f"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794268800000-remove-trip-day-settings.ts",
+      "sha256": "b7fbc2c25f3b21e71db152ee3ef7b3672fb332345712b6dbf6eb0cbbc4cbc78c"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794355200000-add-trip-boundary-points.ts",
+      "sha256": "57520ae8dcae179ffc0dc4d9cffd172b25b391d84141b58ddf1619765373a33e"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794441600000-add-latest-ai-plan-request.ts",
+      "sha256": "96cc768204fc95ed5beda3752e6a30540aff24617b2908fa798cd69a638c0bcd"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794528000000-add-ai-plan-generation-jobs.ts",
+      "sha256": "cd70af9ad18a32377dde5811265cdcaecff91601888f9314cf54aeab497f700b"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794614400000-add-itinerary-activities.ts",
+      "sha256": "50fbdd3fab2692ff99936484734a1aabd11b44047ac07c3898313e6c77c7f237"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794700800000-add-photo-replacement.ts",
+      "sha256": "fcd881cb84fd98cbc132fec24a10b222e2620c10709b2ab1f9583fb53431a9f4"
+    },
+    {
+      "file": "apps/api/src/database/migrations/1794787200000-add-visit-verification.ts",
+      "sha256": "894a64556e98ec14841ed1d7806d77cf16eaa6b048955420116c2a8fcaf0f0c7"
+    },
+    {
+      "file": "apps/api/src/main.spec.ts",
+      "sha256": "09d53bc26e68de9403e997c254f61d01ab1e9289bb50ad76713309c9714289f6"
+    },
+    {
+      "file": "apps/api/src/main.ts",
+      "sha256": "9bbf7bd9b41da46855be29bdc554839ab8ebe401a072e6f98801050b0af23d32"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/ai-planning.module.ts",
+      "sha256": "35677c5a197c4df24d77842d60b2c71bbe3c9f51f7907f10d9871a0cb176eb4c"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/ai-planning-jobs.service.spec.ts",
+      "sha256": "1b4f599895cba91d4508b799ab17535c41673889a18ae08ac589a9200132c4eb"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/ai-planning-jobs.service.ts",
+      "sha256": "26c2ba737dae3bf1a0bb936b8f72b31bf11351ebd1ed6e2dc85d0a17a18c5b92"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/ai-planning-rate-limiter.spec.ts",
+      "sha256": "7f8a23b34e769bc55631662a802b08176530f2e385cc8ea9a7e14121fb8298bf"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/ai-planning-rate-limiter.ts",
+      "sha256": "83429b4e3e7fa421ee56804d1fa182e34234eed0e67086c22ad8f1cff6f75294"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/ai-planning.service.spec.ts",
+      "sha256": "f7f07cff4dedf879c6de08a79ae8d0ad6d2cbb89fab0efda1bb791f81311956f"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/ai-planning.service.ts",
+      "sha256": "26da1f3a72b83e67891f120e814977671ad0c33084e143304a1e7074b62401e2"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/dto/generate-ai-plan.dto.ts",
+      "sha256": "8dccad2f1d5f4c70970da184ebab7d02fb4026753efd67cbd9734ac407b4b874"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/plan-assessor.spec.ts",
+      "sha256": "fbaca6b14ea7a3e22bae09c42655ce147c36050e88fbdb2f87668a6de6cb694a"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/plan-assessor.ts",
+      "sha256": "aeda2acaeeb10a9daba3c460dbb41b3a8f3b260b873af1d97d3dfac531c7cd18"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/plan-recorded-replay.spec.ts",
+      "sha256": "01905ba01a9707b2a3fbd122ff5ab637dcaa016c443e4fffbb4f0fbfdd870312"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/plan-time-corrector.spec.ts",
+      "sha256": "6ff2b42d016d28559d5d0a1dd19f8b871f74ca7c51b17b94241f4b85c39861c5"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/plan-time-corrector.ts",
+      "sha256": "b6c9be88390f31d2d9264c6ef6c9f2e094ffae3770d0d3fa437ebb6f9cd8f8ce"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/plan-unknown-replay.spec.ts",
+      "sha256": "47de1eaa934be830f3c61eb37b973d9271320798b3a5a15fde615f92f9d4f9d2"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/application/visit-verification.ts",
+      "sha256": "b625c8ec6a5699fd00c25e52118dc91677357a6620df9bf8e57bdae9649030f0"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/debug/planner-comparison.spec.ts",
+      "sha256": "735090e27fde91f99e082d9f70792e3dd92acc7c012deba5acba3992d77c16c4"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/debug/planner-comparison.ts",
+      "sha256": "d902c5d1450a770bb6cb434c302b1e19d52f87f5fe75f46d0310b710cd860cf9"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/debug/planner-report.ts",
+      "sha256": "e3b15e1dbce0597b68b093719aeaa8ff636e4d32bf5b0410eb638b9564459522"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/debug/planner-trace.spec.ts",
+      "sha256": "9e8b0f21fbff7de5c4d829753c56e409850b87fc95a68ec4c41f730d8e4b14cf"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/debug/planner-trace.ts",
+      "sha256": "154c3c454c6e7c7a5a20e723285a180b44b350ea0af93fd2038d10bb1125ca3c"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/ai-plan-schema.ts",
+      "sha256": "8d7036041c526d670aae84d76d95a61cc134c9a4dd447fd91c9aab5290ba0ef9"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/ai-planner-place.ts",
+      "sha256": "c21a789307aec5a5529ac843602d53d7688a7c7765fb2e0b87df7574f94fa24a"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/ai-planner.port.ts",
+      "sha256": "eabb605f0dd63bcbcdd7b22c054f1e8c0668ba1ca521ad31c582919b0dba7670"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/assessment-comparison.spec.ts",
+      "sha256": "5c76b16bb834223c9f211708354676520b74c88f8e370bcf420107e0f849a438"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/assessment-comparison.ts",
+      "sha256": "651d523da18d41dadc76a9daed45e3e322b3afc0b10c44f9180f38b98551e4d7"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/entities/ai-plan-generation.entity.ts",
+      "sha256": "2185c391f87435f765bd9a10b3835a2d5c8f000261525b1bd2934da95161e999"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-candidate-selection.spec.ts",
+      "sha256": "a17b71d0337a8269c8bfc61ed668f43005214a2f51b9b621aa247ff55625a673"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-candidate-selection.ts",
+      "sha256": "cffb77576e3087c237d910e4d94cd756c5f8407d4fbadd9afa8d46f3f1de321b"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-compatibility.spec.ts",
+      "sha256": "0931ac49a4f3f052eed2cbc9ba9241de0977b7ed11998bfdc33c2f71e1684aa8"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-compatibility.ts",
+      "sha256": "d71bf468a412679a1d200b7eea3d3627af4eb9d20e207c0fb5c881fe1594ada4"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-geography.ts",
+      "sha256": "97b0db7b98f7e4feb943e85eaa9d740ad8024649440a76adb9e22bfbb72cf4a5"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-identity-regression.spec.ts",
+      "sha256": "997fc38111b600f2b3d5f25bf75eb288ffc6753022283ab486bc46b94b08247f"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-name-evidence.spec.ts",
+      "sha256": "11fd350a3433b1abd28b30cd6afd205cadecff4ce30dc02a5d0e96fad2dfe29b"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/place-name-evidence.ts",
+      "sha256": "fee48cc0a1e438626801a0679be8d415b65db00189a0bd66a7b70fead3c101b7"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/plan-correction.spec.ts",
+      "sha256": "156df9761472f9ce8f8894a5fea6a84301a8c40ec8b64682c6a5f0a6cc4a7c77"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/plan-correction.ts",
+      "sha256": "1a95adaf1a88f70943bdbc66ac3779fc29ae8e80b5fbbd04ee798a3756a2c4a3"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/plan-validation.spec.ts",
+      "sha256": "7f48ec6d47a246f13ee222523385acdbec384b349a702623b28e076dfb7236f3"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/plan-validation.ts",
+      "sha256": "de6e8d59772ae821cd1ec45045691fe1fcd7c8a4065b1d00a58983cffccfa878"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/requested-daily-time-window.ts",
+      "sha256": "a85395619911d59a841fe03c8930be60bd49b89b495dc883de13c4ad371e4f1c"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/domain/unknown-matching.spec.ts",
+      "sha256": "3cb59fc780e0b2df19757cc89ab18710feee8884ad72e359d56006f492ba0048"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/infrastructure/ai-planner-prompts.spec.ts",
+      "sha256": "c2ecb9f76ea6122dc019e6aa3a603442e6b73c81c1fa3d55ab8973c2efffab7a"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/infrastructure/ai-planner-prompts.ts",
+      "sha256": "2423821bfa4afefdf319f75d86c8fb7da4a22d6f91660c2f98bc8f450d622f7b"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/infrastructure/mock-ai-planner.adapter.spec.ts",
+      "sha256": "286c361e91918fd8298eb817528e37d3f36e8d68af93fa8ad4ddad30fd229b27"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/infrastructure/mock-ai-planner.adapter.ts",
+      "sha256": "80a12e7e4b6998d8a28a3ccbb225de65df6f327168912c5b9e7aa2b0c6594441"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/infrastructure/openai-ai-planner.adapter.spec.ts",
+      "sha256": "56597f4726a4afeaab0ccc47909cca660830110a8253a55075358cb647c551a0"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/infrastructure/openai-ai-planner.adapter.ts",
+      "sha256": "f31a330b81073b55ecad3d89cbc091363901c94d0ecb2c5d9b4bdc6903ad664a"
+    },
+    {
+      "file": "apps/api/src/modules/ai-planning/presentation/ai-planning.controller.ts",
+      "sha256": "a9fec072819b13432e71b334abd6dda407fee986bcbdde6fd61b5bbebbb547da"
+    },
+    {
+      "file": "apps/api/src/modules/auth/application/auth.service.spec.ts",
+      "sha256": "0934ba942fc928bd37fce7352aae26ed40c8e20d7200d70fb651eab9e2ffcd5e"
+    },
+    {
+      "file": "apps/api/src/modules/auth/application/auth.service.ts",
+      "sha256": "5f932876e14865ece7bc8ddd9729489914ba2c8168d66ceb5ad20e667101ae39"
+    },
+    {
+      "file": "apps/api/src/modules/auth/application/dto/auth.dto.ts",
+      "sha256": "6e946bad3e67d150b74227600c30bf3d8863c51285740c23499e6f26da138606"
+    },
+    {
+      "file": "apps/api/src/modules/auth/auth.module.ts",
+      "sha256": "924f4c09db93044fd60886dba404b98c1d0930c01e1312100d3feecdd2f2d730"
+    },
+    {
+      "file": "apps/api/src/modules/auth/domain/entities/auth-identity.entity.ts",
+      "sha256": "999f504421f5da67c9e89238007dc9f5681103abd690b17508809dff658bd0c1"
+    },
+    {
+      "file": "apps/api/src/modules/auth/domain/entities/refresh-token.entity.ts",
+      "sha256": "d2fbd657acf2eeb3686bd3db68d4f60a6c7fad45c2e96cdd1954342a3588db18"
+    },
+    {
+      "file": "apps/api/src/modules/auth/domain/public.decorator.ts",
+      "sha256": "d9e19381c361c246a33adb55f3ae13aa794b42deee9b97fdfbb2b6ee4dc594d0"
+    },
+    {
+      "file": "apps/api/src/modules/auth/domain/social-identity.port.ts",
+      "sha256": "2b18914c7756d7cdeee9fd347e774a11df1e3dc3585950279027d67464544b06"
+    },
+    {
+      "file": "apps/api/src/modules/auth/infrastructure/access-token.guard.ts",
+      "sha256": "5bebbd138eef59a6d06ad017f89a7e6b363e038f41ec79a1e4029edba336be82"
+    },
+    {
+      "file": "apps/api/src/modules/auth/infrastructure/oidc-social-identity.adapter.ts",
+      "sha256": "8e8f02c9cd2a99b622bee09f3e5960584220f5ff4f597b832d92b42a84ad0e92"
+    },
+    {
+      "file": "apps/api/src/modules/auth/presentation/account.controller.ts",
+      "sha256": "ca21e3063bd60eea04fd65dec84690b7a69c66b1dcb8cf0ba1f385ae458a2d71"
+    },
+    {
+      "file": "apps/api/src/modules/auth/presentation/auth.controller.ts",
+      "sha256": "c63d7d429ac602d8d5852f41a404b1538240a41819790239b765f275275fadd2"
+    },
+    {
+      "file": "apps/api/src/modules/entitlements/application/dto/entitlements-response.dto.ts",
+      "sha256": "bedb790ef82da38a7254c1a3e1feaf085ec26905078f52393a11dfc51a398c99"
+    },
+    {
+      "file": "apps/api/src/modules/entitlements/application/entitlements.service.spec.ts",
+      "sha256": "fffd2fb3e4ed0a4052e7dbba4ba69da930efac8d965694cf5e065bea9a2b6bd6"
+    },
+    {
+      "file": "apps/api/src/modules/entitlements/application/entitlements.service.ts",
+      "sha256": "a292165f34061df1e73af1b8112fe5c6cf82055a61147f922361befbbaa71d22"
+    },
+    {
+      "file": "apps/api/src/modules/entitlements/entitlements.module.ts",
+      "sha256": "be3885cb946e16ddad56286e3881da502eb7450857b1b6292e63c126b5710ea1"
+    },
+    {
+      "file": "apps/api/src/modules/entitlements/presentation/entitlements.controller.ts",
+      "sha256": "eaa30de44f78a233786b81a7ab7d78cf63e5008a72182a7e52519495f371ba4a"
+    },
+    {
+      "file": "apps/api/src/modules/health/health.controller.spec.ts",
+      "sha256": "e9af8db708e814bac99f5d8bbca7b59e28ebe5f4e9c536f80f90409ccd726add"
+    },
+    {
+      "file": "apps/api/src/modules/health/health.controller.ts",
+      "sha256": "6cd45464210391abe3be9494842ea4d74592b182f1ab7e56bc6a9ae860ab65d1"
+    },
+    {
+      "file": "apps/api/src/modules/health/health.module.ts",
+      "sha256": "c36b5f0b45fc878061607f4a89ce58ef2143b5b303144efb0194f888445b73fd"
+    },
+    {
+      "file": "apps/api/src/modules/identity/domain/identity.port.ts",
+      "sha256": "cac9d46fcbe12123c2ef892712ca589105eaf92c125f99241cb61c03ed802109"
+    },
+    {
+      "file": "apps/api/src/modules/identity/identity.module.ts",
+      "sha256": "06c13672c223689da5f5f3635eb3981719800f49d9674ee8c02d59c8a5798b25"
+    },
+    {
+      "file": "apps/api/src/modules/identity/infrastructure/development-identity.service.ts",
+      "sha256": "c0d3139325060e67b5955671a27f32bcb97fae9b16e4e63121d29b2432c837c0"
+    },
+    {
+      "file": "apps/api/src/modules/identity/infrastructure/request-identity.service.ts",
+      "sha256": "f0e9657e437e3e558577f6ba206b897867f118ea51f8d3a5f95fb1e4bfd7e0bc"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/application/dto/itinerary.dto.ts",
+      "sha256": "f76e16578991672ee9965b7bb9a887d00c1fded7914266dfe4f50be44e3a0731"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/application/itineraries.service.spec.ts",
+      "sha256": "a29bc76840f77c7b804961e886bf269b4bc09485cda8f089196e3accdd79e05e"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/application/itineraries.service.ts",
+      "sha256": "99e1c73c21e5383d1dc3a70899a29206f4476c78a6f6c97bfd504840c0b37fee"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/application/visit-verification.spec.ts",
+      "sha256": "c65fcc0556a56c0cf06adc38cd32f6e516687d8aeb4662516c21a9364f5ff675"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/domain/entities/itinerary-item.entity.ts",
+      "sha256": "501ff3cae776e1e06f0f9c6fa298a3f1f3e21ae854e437691e9f8cda9d1100b8"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/domain/itinerary-activity.ts",
+      "sha256": "bd45ace17b8b090cf8c17ce1673e3d0ad2636f612576d1d2468c34d54d3799a9"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/domain/visit-verification.ts",
+      "sha256": "561ab3ca3d543365bc0da8dd5c9908b33a98aa50abe7e5d37a2938bd674b8765"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/itineraries.module.ts",
+      "sha256": "30fb8a108ed4fecb83c40c10684e52bcf98524b3334e52e1ab105f00b1d23bf8"
+    },
+    {
+      "file": "apps/api/src/modules/itineraries/presentation/itineraries.controller.ts",
+      "sha256": "daee5bfdbaef10f5a07675467ba3793f79117ada5ae9f864c11de8d82c3dfe02"
+    },
+    {
+      "file": "apps/api/src/modules/photos/application/dto/photo.dto.ts",
+      "sha256": "0472a68cd15f79ad782cfffc237bbcc021ca32e525b70d288923fd4e9baee7c8"
+    },
+    {
+      "file": "apps/api/src/modules/photos/application/photo-processor.spec.ts",
+      "sha256": "f65260eaab40a3e5857475326281e32b448d50d84999c4c8f90832b36977ca29"
+    },
+    {
+      "file": "apps/api/src/modules/photos/application/photo-processor.ts",
+      "sha256": "e4445caff3dc79e622aa9a942b959b34a4efe2734d69726b501e43e4ae11fdef"
+    },
+    {
+      "file": "apps/api/src/modules/photos/application/photos.service.spec.ts",
+      "sha256": "828e44d2a044fdf3993d18e6d0e1aae604981034f0161caae7f1d4c772f6d366"
+    },
+    {
+      "file": "apps/api/src/modules/photos/application/photos.service.ts",
+      "sha256": "370240047ed4103b7b4345bb3ea1267be11f02012c14e2351c04db5fae2ae779"
+    },
+    {
+      "file": "apps/api/src/modules/photos/domain/entities/photo.entity.ts",
+      "sha256": "864d5b211947d3dd5c99bbdf3bda77d00c4b523740da9acad9dd9b36d3149111"
+    },
+    {
+      "file": "apps/api/src/modules/photos/domain/photo-storage.port.ts",
+      "sha256": "6791d90da5a7cdfc6f82d2fffba379a6553750850176f0608840fbcdd9b9950f"
+    },
+    {
+      "file": "apps/api/src/modules/photos/infrastructure/local-photo-storage.adapter.ts",
+      "sha256": "1e76cca62f9fa355528de2f2317c4408e725ecbc7959fa5144154917fcd8b4b8"
+    },
+    {
+      "file": "apps/api/src/modules/photos/infrastructure/s3-photo-storage.adapter.ts",
+      "sha256": "e47edf3418205821e6ab50c6dc53f760fa4254f81a24e01ee75c741575079360"
+    },
+    {
+      "file": "apps/api/src/modules/photos/photos.module.ts",
+      "sha256": "235646814296eb1d6e19db804ba996f064b098bed1775a4bdfb2a65dc2ae77ce"
+    },
+    {
+      "file": "apps/api/src/modules/photos/presentation/photos.controller.ts",
+      "sha256": "052ffafa090507dc3b87d9afcd09f93edcc02d98db96771c82864174de367e7f"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/dto/create-saved-place.dto.ts",
+      "sha256": "6a2086ee7339bf6fe402a780a123ee16ee8d3c7b0bf99f3e80585b2012e81c4b"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/dto/place-photo-response.dto.ts",
+      "sha256": "479c545900316ef09bcd69caa6930cc170e3711246b2192d045bc8490a3d2f46"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/dto/remove-saved-places.dto.ts",
+      "sha256": "8bede1a91113053df912795fe575bb608f51b54420196f309f2eeecab8b82b83"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/dto/saved-place-response.dto.ts",
+      "sha256": "5232bc346b7b39acbef2208c7c61ff8478b80738b65a6b62dccf28c924c26636"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/dto/search-places.dto.spec.ts",
+      "sha256": "f2f6ce6f38aa3521fff91bafcc03f232515dc66532bf168f96bed45bb43c9028"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/dto/search-places.dto.ts",
+      "sha256": "5ad04f76c38316a346a781d1cd46aa73c6a8ca8c1b3e2e3137f7d0351bbae273"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/dto/update-saved-place.dto.ts",
+      "sha256": "99a356bd7869d4b4c5400f1df3b1be06f4aaf9879f451f4a94d304d1a212fabb"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/places.service.spec.ts",
+      "sha256": "522f23388c73cf568a5942784629d88d7027c521b12fdfb7d7d30126eaf86ea8"
+    },
+    {
+      "file": "apps/api/src/modules/places/application/places.service.ts",
+      "sha256": "533570bf03202c0e643ae2ae4cea39e26dd1c12039700d14b243ec2c7c7b9a99"
+    },
+    {
+      "file": "apps/api/src/modules/places/domain/entities/saved-place.entity.ts",
+      "sha256": "1754a9a021b885edbd179af90d6caf91f489c9430db186f48e2fd7f28386d5ff"
+    },
+    {
+      "file": "apps/api/src/modules/places/domain/place-search.port.ts",
+      "sha256": "adf491f4121a0d457f29cc86ab985f46e2f619c258f84eff61593a841d10c0d8"
+    },
+    {
+      "file": "apps/api/src/modules/places/infrastructure/city-catalog.generated.ts",
+      "sha256": "c860136d5296086c5abe6be1659642ee4fd3219d65c9e19c43969be5b5c36447"
+    },
+    {
+      "file": "apps/api/src/modules/places/infrastructure/city-catalog.ts",
+      "sha256": "bc6eba27bd4c85f978ade4d9786a46b53b89b9598ee990c33c3d9cc4607a8069"
+    },
+    {
+      "file": "apps/api/src/modules/places/infrastructure/google-place-search.adapter.spec.ts",
+      "sha256": "f740e0b88fddd903bc256b0d0ab82100e2333af0df2558e078b23bc6b0637085"
+    },
+    {
+      "file": "apps/api/src/modules/places/infrastructure/google-place-search.adapter.ts",
+      "sha256": "d04a63177e0df59de62007546dca2c2eada27be031f129e61afffeec7ebcd2a6"
+    },
+    {
+      "file": "apps/api/src/modules/places/infrastructure/mock-place-search.adapter.ts",
+      "sha256": "a39c3d89eb9777679d200fd127bc53b53d1d2b6722caf615ddba25c5ca2c5195"
+    },
+    {
+      "file": "apps/api/src/modules/places/places.module.ts",
+      "sha256": "b72f3f4014755faa86e0da9e9fd99b1d30766ad313a6fe0afc863b6b6feee7a0"
+    },
+    {
+      "file": "apps/api/src/modules/places/presentation/places.controller.ts",
+      "sha256": "87ea81d3b4fb79e938b598a04c62f4f944742f728f45920ffcc29c31584c1930"
+    },
+    {
+      "file": "apps/api/src/modules/routes/application/dto/transit-route.dto.ts",
+      "sha256": "baf723ad7f0c40027a2dc82f8bf09f5cc9e6b7b1af06ecb53f1e2f50feb7cfb7"
+    },
+    {
+      "file": "apps/api/src/modules/routes/application/routes.service.spec.ts",
+      "sha256": "6d2727819975cc66992dd1dcd4d7ba405e6130b7bc1170937cce1d9e405a97aa"
+    },
+    {
+      "file": "apps/api/src/modules/routes/application/routes.service.ts",
+      "sha256": "6381546966a62e52b4aaa19b6a0535cb4039d5549aa2ef42108ef72c93853058"
+    },
+    {
+      "file": "apps/api/src/modules/routes/domain/routes.port.ts",
+      "sha256": "986a203cc8f66ac26ae2218cc3623a859674dadd27e01e5ce5f949dd0b302f72"
+    },
+    {
+      "file": "apps/api/src/modules/routes/infrastructure/google-routes.adapter.spec.ts",
+      "sha256": "c7891c43006b76365626d02140d1b76b760373d7e8fcef73b9a04f0f6c27164f"
+    },
+    {
+      "file": "apps/api/src/modules/routes/infrastructure/google-routes.adapter.ts",
+      "sha256": "d478db9a9f56a38ac2625cb2427c27cc754aa7ccb134f3919653f721bde97089"
+    },
+    {
+      "file": "apps/api/src/modules/routes/infrastructure/mock-routes.adapter.ts",
+      "sha256": "994bac98184f15626d3c822d103a81fd1dc7d7d30d17fc9bcc6b7a53b75bb7fb"
+    },
+    {
+      "file": "apps/api/src/modules/routes/presentation/routes.controller.ts",
+      "sha256": "6e8c729c413673af0f738138fe9c2ab72dc65c7c83dad4976c438cd00c9f2ddb"
+    },
+    {
+      "file": "apps/api/src/modules/routes/routes.module.ts",
+      "sha256": "149d06a6bd4c56841d320a3ecee5fc9232877737aaf793dbfad86648a256cb29"
+    },
+    {
+      "file": "apps/api/src/modules/telemetry/application/dto/ingest-events.dto.ts",
+      "sha256": "643dd8d6465a1b0a97ceac3995c83807edc9175f185f76bc9e91e5fbe0fb5b41"
+    },
+    {
+      "file": "apps/api/src/modules/telemetry/presentation/telemetry.controller.spec.ts",
+      "sha256": "e32f95cc8b4a027cd61813da2f9b45bcc8f8c6d39812f14549745d37a5e2cd61"
+    },
+    {
+      "file": "apps/api/src/modules/telemetry/presentation/telemetry.controller.ts",
+      "sha256": "bd9d496b9708ce818a199cfad4c7c05829ffb127b68676bcad014d554dd6e089"
+    },
+    {
+      "file": "apps/api/src/modules/telemetry/telemetry.module.ts",
+      "sha256": "867871ed0719a806f2d51666f4712e59e9a6d718d12106481c852719dd514dea"
+    },
+    {
+      "file": "apps/api/src/modules/trip-records/application/dto/complete-trip.dto.ts",
+      "sha256": "bb2cb302ebc6f0de22001b58d9f14cce2f95573bd725c633fca0ab57c9dfce94"
+    },
+    {
+      "file": "apps/api/src/modules/trip-records/application/trip-records.service.ts",
+      "sha256": "2fc579b3e5eee9a6be02cd8885aecb4e3267295e73576b623163559897f8b842"
+    },
+    {
+      "file": "apps/api/src/modules/trip-records/application/visit-result.policy.spec.ts",
+      "sha256": "4f847ddc50329b3af606b4cea65df0934b1fd81ef2bf0ee2b08a8f562af4f51f"
+    },
+    {
+      "file": "apps/api/src/modules/trip-records/application/visit-result.policy.ts",
+      "sha256": "3ac3dd2f6c692ffd444362558ffd8f7b9059cd357fabb70a9c06f98ecf975366"
+    },
+    {
+      "file": "apps/api/src/modules/trip-records/presentation/trip-records.controller.ts",
+      "sha256": "b3cf17c463a0285134cd7fa5f2adb892ccdcde077ff4b40d805d7372d57cb9ed"
+    },
+    {
+      "file": "apps/api/src/modules/trip-records/trip-records.module.ts",
+      "sha256": "f6f35f4e4507675dc6f0b4b3068a54066fd005835789d05d6aad2035cd73f117"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/dto/create-trip.dto.ts",
+      "sha256": "4672fe26cc25b945d282275ff22eb0e739ca7a1ef9f7d5318c36ea0f049f8efe"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/dto/list-trips-query.dto.ts",
+      "sha256": "04e345796ce072ad52da8890cabffd5d373ece60d465563ce8e4d5306687bbe5"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/dto/trip-boundary-point.dto.ts",
+      "sha256": "cdb7d5381079d8f5899e165cffcad03d91c9b3733623cac06aa579719d6adc59"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/dto/trip-region.dto.ts",
+      "sha256": "fd649acb334e676b1c880dac903465a5dc40ba3ef9d8af5b7f43ce8625074371"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/dto/trip-response.dto.ts",
+      "sha256": "762584ae3797bb77a027b12e910b6f1cbc7e40ce0c808f8a04ff848698e47337"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/dto/update-trip.dto.ts",
+      "sha256": "7d1d6e5e2acaf4a3fd270a641522b58f3b04a54c0bbf37791bfbfc8c8ef1781b"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/trip-cover.service.spec.ts",
+      "sha256": "813485c0ef26fc303d2e539af0970b026a8cc809ef141592d8cb0b764a8d2acc"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/trip-cover.service.ts",
+      "sha256": "3cc1f4b92de282c1bada4401bc943c9e8ef1f95234fdbeb306d803aed9726817"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/trips.service.spec.ts",
+      "sha256": "45ac66df7fe7c2e1af848222be6a99bd42e7e46df44e5cc7f69e8df26afc2b28"
+    },
+    {
+      "file": "apps/api/src/modules/trips/application/trips.service.ts",
+      "sha256": "36a132447d16f092452888f51626e516f2736f2a5909bdd49d73a610357e2989"
+    },
+    {
+      "file": "apps/api/src/modules/trips/domain/entities/trip.entity.ts",
+      "sha256": "1b57cf47140cf6d68e4aa531f311cefe15ada9c31291b31324d3492ed3be7985"
+    },
+    {
+      "file": "apps/api/src/modules/trips/presentation/trips.controller.ts",
+      "sha256": "f548994ffac45ef42b93eae957b13da8d53dab0a4e4cdd10ce15321d1425b19f"
+    },
+    {
+      "file": "apps/api/src/modules/trips/trips.module.ts",
+      "sha256": "8b47bcff420a3d9dc782da6089fa7e42cf4c3eeeaeb7015358779605ebe21ee3"
+    },
+    {
+      "file": "apps/api/src/modules/users/domain/entities/user.entity.ts",
+      "sha256": "e0b2538dd1a76d762d96f78b8a0f8ac85d3669fedb57b2be9c4cc8028ed54e8d"
+    },
+    {
+      "file": "apps/api/src/openapi/openapi.ts",
+      "sha256": "addbedd578d7a966bb8b8017c5e1d1d6fcb6a49c626b36c5fd96bb1c6b81d394"
+    },
+    {
+      "file": "apps/api/src/scripts/ai-planner-debug-report.ts",
+      "sha256": "6c4226d308b9d75bf3166e704068fadf74ab38ffb7d22b931552dff90ee99f6f"
+    },
+    {
+      "file": "apps/api/src/scripts/generate-openapi.ts",
+      "sha256": "a69f2b666abdc4fbee0d48ee01227146d072a9946607eb9efb3663560a61e6d7"
+    },
+    {
+      "file": "apps/api/src/scripts/replay-ai-planner.ts",
+      "sha256": "c7fdc392fc500d645c11822261cf8b4354a243cd8953a9086292397443acdcc7"
+    },
+    {
+      "file": "apps/api/tsconfig.build.json",
+      "sha256": "8b595241e7ab0c54b49e5c9582d64bc091a7ba4b5366b1ce5bba37a85737d8fb"
+    },
+    {
+      "file": "apps/api/tsconfig.json",
+      "sha256": "67bdfa4ac0e738277eba9fdacc161f79e872eabdb8fb5266e95318491f01d71c"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "sha256": "6ab861371905bf1dc2be3a9e6fe22c4122570e4985dd47cfe481bf3b4c810384"
+    }
+  ],
+  "protectedPolicyAndExistingFixtureFilesUnchanged": 34,
+  "abOriginalArtifactsUnchanged": 25,
+  "commitPushPerformed": false,
+  "productionMigrationApplied": false,
+  "additionalArtifactHashes": {
+    "apps/mobile/src/domains/itineraries/pages/itinerary-edit/visit-verification.tsx": "426736975bd7364540e1036cdc2ab0c33807972b2dd1ebd6f993b8824f8e8b24",
+    "apps/mobile/src/domains/itineraries/pages/itinerary-edit/visit-verification.test.tsx": "a82d4674cab2257c20d70f663be2bd22096ca3f754cfe0ffe5c9002fc3f918a9",
+    "packages/contracts/openapi.json": "d6800ac153376a44cf37fd4f641eb21bf11ac8d37df8f49d3a1cd89289fe0bc9",
+    "packages/api-client/src/schema.d.ts": "e7280d1d3065831d7a207032f452271c7545f8b205bc516c4d72277dc4943727",
+    "docs/product-plan.md": "376aa866a198162f52538a58cb73a2ec992f5a1373501ef6aa454d43825bfc8b",
+    "docs/product-change-log.md": "ce92e1539bbde3ace18d940227927d924e70baf14b6a57c681fa4c4f9f200b35",
+    "apps/api/src/modules/ai-planning/domain/fixtures/visit-verification-b.json": "5af2811b67d2d7f709b7e8c6bf3795c3ae89d12217a3896bdc1bc07ca7631bc5"
+  },
+  "priorImplementationSourceSha256": "3cd46f502b392bf26c30607e2a6ae348a5189b74ee25d84f14133c9e94878899",
+  "testCount": 538,
+  "change": "PlaceTag.Lodging enum comparison lint-only correction; same string value and runtime behavior"
+}

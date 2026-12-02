@@ -1,0 +1,545 @@
+{
+  "arm": "A",
+  "generationId": "159910d6-6ae7-4157-a3eb-ad84d2f29cbe",
+  "sourceSha256": "47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf",
+  "userInputEqualsOriginal": true,
+  "actualRequestHashes": [
+    "ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91",
+    "ad991e15b3babc5991828d45332fa102a94795aac7b9ef082b7e8e790af64693"
+  ],
+  "outcome": {
+    "event": "replay.completed",
+    "status": "unavailable",
+    "failureReason": "invalid_output"
+  },
+  "durationMs": 501078,
+  "usage": {
+    "input_tokens": 184824,
+    "output_tokens": 12436,
+    "total_tokens": 197260,
+    "cached_tokens": 0,
+    "reasoning_tokens": 5227,
+    "cache_write_tokens": 47847
+  },
+  "apiCounts": {
+    "openAi": 2,
+    "web": 23,
+    "places": 24,
+    "routes": 17,
+    "routeValidations": 28
+  },
+  "costEstimate": {
+    "usd": 0.7479315,
+    "cacheWrites30m": 47847,
+    "cacheWrites12h": 0,
+    "actualBill": null,
+    "pricing": "Standard short-context; uncached/read/write token categories exclusive; reasoning included in output. Google excluded."
+  },
+  "gate": [
+    {
+      "status": "completed",
+      "passed": false,
+      "issues": [
+        {
+          "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+          "severity": "error",
+          "date": "2026-11-04",
+          "visitIndex": 5
+        },
+        {
+          "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+          "severity": "error",
+          "date": "2026-11-06",
+          "visitIndex": 0
+        },
+        {
+          "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+          "severity": "error",
+          "date": "2026-11-06",
+          "visitIndex": 5
+        },
+        {
+          "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+          "severity": "error",
+          "date": "2026-11-07",
+          "visitIndex": 2
+        }
+      ]
+    }
+  ],
+  "repairAssessmentStatus": [
+    {
+      "status": "not_executed",
+      "reason": "correction_gate_failed"
+    }
+  ],
+  "assessmentCounts": [
+    {
+      "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+      "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 2,
+      "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+      "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+      "unknown:OPENING_HOURS_UNKNOWN": 2,
+      "error:PLACE_MATCH_FAILED": 5,
+      "error:MISSING_MEAL": 2,
+      "unknown:ROUTE_UNKNOWN": 8,
+      "error:INSUFFICIENT_TRAVEL_TIME": 5
+    },
+    {
+      "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+      "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 2,
+      "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+      "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+      "unknown:OPENING_HOURS_UNKNOWN": 2,
+      "error:PLACE_MATCH_FAILED": 5,
+      "error:MISSING_MEAL": 2,
+      "unknown:ROUTE_UNKNOWN": 8,
+      "error:INSUFFICIENT_TRAVEL_TIME": 4
+    }
+  ],
+  "selection": {
+    "selected": null,
+    "fallback": false,
+    "reason": "invalid_output"
+  },
+  "finalStored": [],
+  "repairInputKeys": [
+    "request",
+    "draft",
+    "visitIdentities",
+    "validationIssues",
+    "resolvedVisits",
+    "semanticReview",
+    "searchContext"
+  ],
+  "repairChanges": [
+    {
+      "sourceVisitId": "visit-1",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "startTime": {
+          "before": "15:15",
+          "after": "15:45"
+        },
+        "description": {
+          "before": "가쓰오 향이 나는 걸쭉한 국물에 가는 면과 곱창을 담아 내는 시먼딩의 오래된 면선집입니다. ([travel.taipei](https://www.travel.taipei/ja/gourmet/details/833?utm_source=openai))",
+          "after": "걸쭉한 국물에 가는 쌀면과 곱창을 담아 내는 시먼딩의 오래된 면선집입니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-2",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "startTime": {
+          "before": "16:25",
+          "after": "16:35"
+        },
+        "durationMinutes": {
+          "before": 60,
+          "after": 55
+        },
+        "description": {
+          "before": "옛 무역항이 자리했던 단수이강 물가를 걸으며 해 질 무렵의 강과 건너편 풍경을 감상합니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/426?utm_source=openai))",
+          "after": "옛 무역항이 자리했던 단수이강 물가를 걸으며 해 질 무렵의 강과 맞은편 풍경을 감상합니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/426?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-3",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "굴전과 토란볼처럼 대만 야시장을 대표하는 음식을 여러 노점에서 골라 저녁으로 맛봅니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/1689?utm_source=openai))",
+          "after": "굴전과 토란볼 등 대만 야시장을 대표하는 음식을 여러 노점에서 골라 저녁으로 맛봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-4",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "양밍산의 완만한 초원길을 걸으며 굽이치는 풀밭과 산등성이를 바라봅니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/en/sglarticle/trail-classification-system?utm_source=openai))",
+          "after": "양밍산 초원의 완만한 길을 따라 굽이치는 풀밭과 둘러싼 산등성이를 바라봅니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/ch/specialreport/recreation/1121?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-5",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "렁칭 산책로 (冷擎步道)",
+          "after": "렁수이컹-칭톈강 산책로 (冷擎步道)"
+        },
+        "startTime": {
+          "before": "11:00",
+          "after": "11:15"
+        },
+        "description": {
+          "before": "초원에서 숲으로 풍경이 바뀌는 산책로로, 지신룬 전망대와 징산 현수교를 지나 렁수이컹에 닿습니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/en/sglarticle/trail-classification-system?utm_source=openai))",
+          "after": "초원에서 숲으로 풍경이 바뀌는 산책로로, 지신룬 전망대와 징산 현수교를 지나 렁수이컹에 닿습니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/ch/sglarticle/trail-classification?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-6",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "startTime": {
+          "before": "13:00",
+          "after": "13:10"
+        },
+        "description": {
+          "before": "토종닭 요리와 인근에서 기른 산채, 손으로 빚은 작은 찐빵이 차려지는 양밍산의 향토 식당입니다. ([28616261.com.tw](https://www.28616261.com.tw/about-songzhuyuan/?utm_source=openai))",
+          "after": "토종닭 요리와 산채, 손으로 빚은 작은 찐빵을 맛볼 수 있는 양밍산의 향토 식당입니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-7",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "베이터우 지열곡 (地熱谷)",
+          "after": "류황구 지열경관구 (硫磺谷地熱景觀區)"
+        },
+        "startTime": {
+          "before": "15:40",
+          "after": "15:25"
+        },
+        "durationMinutes": {
+          "before": 40,
+          "after": 45
+        },
+        "description": {
+          "before": "유황 온천수 위로 하얀 수증기가 피어오르는 골짜기를 물가의 관람로에서 바라봅니다. ([gvrb.com.tw](https://www.gvrb.com.tw/tourist_attraction/?utm_source=openai))",
+          "after": "개방된 관람 구역에서 화산암 골짜기와 유황 지대에서 올라오는 수증기를 바라봅니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/2167?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-8",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "베이터우 공원 (北投公園)",
+          "after": "베이터우 문물관 (北投文物館)"
+        },
+        "startTime": {
+          "before": "16:30",
+          "after": "16:35"
+        },
+        "durationMinutes": {
+          "before": 50,
+          "after": 55
+        },
+        "description": {
+          "before": "베이터우 개울을 따라 난 길에서 온천 마을의 녹음과 물가의 풍경을 즐깁니다. ([www-ws.gov.taipei](https://www-ws.gov.taipei/001/Upload/public/Attachment/141917112287.pdf?utm_source=openai#page=20))",
+          "after": "온천마을 언덕에 남은 일본식 목조 건물에서 다다미 공간과 정원을 둘러봅니다. ([beitoumuseum.org.tw](https://beitoumuseum.org.tw/?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-9",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "만라이 온천라멘 (滿來溫泉拉麵)",
+          "after": "만라이 원취안 라몐 (滿來溫泉拉麵)"
+        },
+        "startTime": {
+          "before": "17:45",
+          "after": "18:00"
+        },
+        "description": {
+          "before": "목재로 꾸민 오래된 식당에서 베이터우식 온천 라멘을 맛봅니다. ([friendlystore.taipei](https://friendlystore.taipei/store/tw/pg1/3/company/8766?utm_source=openai))",
+          "after": "중허제에 자리한 온천 라멘집으로, 돼지뼈를 우린 국물과 두툼한 차슈가 특징입니다. ([friendlystore.taipei](https://friendlystore.taipei/store/tw/pg1/3/company/8766))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-10",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "startTime": {
+          "before": "09:45",
+          "after": "09:15"
+        },
+        "description": {
+          "before": "바람과 파도가 깎아 만든 여왕머리 바위와 버섯바위가 바다를 배경으로 펼쳐집니다. ([ylgeopark.org.tw](https://www.ylgeopark.org.tw/Content/images/VisitInformationView/DigitalResources/Brochure/%E9%87%8E%E6%9F%B3%E5%9C%B0%E8%B3%AA%E5%85%AC%E5%9C%92%E7%B0%A1%E4%BB%8BDM%28%E8%8B%B1%E6%96%87%29.pdf?utm_source=openai#page=1))",
+          "after": "바람과 파도가 빚은 여왕머리 바위와 버섯바위가 바다를 배경으로 펼쳐집니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-11",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "메이관위안 해산물 식당 (美觀園海鮮餐廳)",
+          "after": "예류 메이관위안 해산물 식당 (野柳美觀園海鮮餐廳)"
+        },
+        "startTime": {
+          "before": "11:30",
+          "after": "11:10"
+        },
+        "description": {
+          "before": "예류의 오래된 해산물 식당으로, 생강을 곁들인 한치와 김을 넣은 잔생선 수프가 이 지역의 맛을 보여줍니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206170?utm_source=openai))",
+          "after": "예류 어항의 오래된 해산물 식당으로, 생강을 곁들인 한치 등 북해안의 해산물 요리를 맛봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-12",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "startTime": {
+          "before": "14:30",
+          "after": "14:40"
+        },
+        "description": {
+          "before": "지룽강 물줄기가 넓은 바위턱에서 물의 장막처럼 떨어지는 모습을 여러 전망대에서 감상합니다. ([newtaipei.travel](https://newtaipei.travel/en/attractions/detail/111592?utm_source=openai))",
+          "after": "지룽강 물줄기가 넓은 바위턱을 넘어 물의 장막처럼 떨어지는 장면을 전망대마다 다른 각도에서 감상합니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111592?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-13",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "startTime": {
+          "before": "16:00",
+          "after": "16:10"
+        },
+        "description": {
+          "before": "가게 사이로 철길이 이어지는 옛 탄광 마을로, 선로 바깥 골목에서 천등 가게와 기찻길 풍경을 둘러봅니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111590?utm_source=openai))",
+          "after": "옛 탄광 마을의 골목에서 천등 가게와 상점 사이로 이어지는 철길 풍경을 둘러봅니다. ([newtaipei.travel](https://newtaipei.travel/file/3906/?utm_source=openai#page=1))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-14",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "startTime": {
+          "before": "17:55",
+          "after": "18:10"
+        },
+        "description": {
+          "before": "산비탈을 따라 이어진 계단 골목과 찻집에 붉은 등불이 켜진 저녁 풍경을 즐깁니다. ([newtaipei.travel](https://newtaipei.travel/en/shop/business-district?utm_source=openai))",
+          "after": "산비탈을 따라 이어진 계단 골목에서 붉은 등불과 오래된 찻집이 어우러진 저녁 풍경을 즐깁니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-15",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "스미뎬 (食謎店)",
+          "after": "지우펀 싱천 (九份星塵景觀餐廳)"
+        },
+        "startTime": {
+          "before": "18:45",
+          "after": "19:10"
+        },
+        "durationMinutes": {
+          "before": 35,
+          "after": 60
+        },
+        "description": {
+          "before": "따끈한 대나무통밥과 취두부로 지우펀 골목의 소박한 저녁을 맛봅니다. ([shop4186.noon360.com](https://shop4186.noon360.com/mainssl/modules/MySpace/index.php?utm_source=openai))",
+          "after": "산비탈 마을의 불빛을 바라보며 대만식 볶음 요리와 제철 채소 요리를 맛볼 수 있는 식당입니다. ([news.ustv.com.tw](https://news.ustv.com.tw/food/shop/11178?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-17",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "린산비 해안 산책로 (麟山鼻步道)",
+          "after": "푸구이자오 공원 (富貴角公園)"
+        },
+        "startTime": {
+          "before": "11:20",
+          "after": "10:10"
+        },
+        "durationMinutes": {
+          "before": 65,
+          "after": 80
+        },
+        "description": {
+          "before": "나무 데크를 따라 걸으며 계절풍에 깎인 안산암과 곶 너머로 펼쳐지는 바다를 감상합니다. ([northguan-nsa.gov.tw](https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=2&SNo=04006066&utm_source=openai))",
+          "after": "대만 북단의 곶을 따라 난 길에서 바람에 깎인 바위와 팔각형 등대, 탁 트인 바다를 바라봅니다. ([northguan-nsa.gov.tw](https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&sno=04002855&utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-16",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "바이사완 해변 (白沙灣)",
+          "after": "첸수이완 해변공원 (淺水灣海濱公園)"
+        },
+        "regionName": {
+          "before": "신베이시 스먼구",
+          "after": "신베이시 싼즈구"
+        },
+        "startTime": {
+          "before": "10:10",
+          "after": "12:05"
+        },
+        "durationMinutes": {
+          "before": 55,
+          "after": 45
+        },
+        "description": {
+          "before": "두 곶 사이에 초승달 모양으로 펼쳐진 백사장을 따라 걸으며 대만 북해안의 탁 트인 바다를 바라봅니다. ([northguan-nsa.gov.tw](https://www.northguan-nsa.gov.tw/common/down.ashx?Lang=2&SNo=10004017&utm_source=openai#page=1))",
+          "after": "해변 위 산책로를 따라 걸으며 완만한 모래사장과 만 바깥으로 이어지는 암초를 감상합니다. ([northguan-nsa.gov.tw](https://www.northguan-nsa.gov.tw/USER/Article.aspx?Lang=1&SNo=04002470&utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-18",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "웨난샤오잔 (越南小棧)",
+          "after": "바사노바 (巴莎諾瓦)"
+        },
+        "startTime": {
+          "before": "13:10",
+          "after": "13:05"
+        },
+        "description": {
+          "before": "첸수이완 인근의 식당에서 베트남식 쌀국수와 바삭한 새우전을 맛봅니다. ([openrice.com](https://www.openrice.com/zh/newtaipei-keelung/r-%E8%B6%8A%E5%8D%97%E5%B0%8F%E6%A3%A7-%E4%B8%89%E8%8A%9D%E5%8D%80-%E8%B6%8A%E5%8D%97%E8%8F%9C-%E5%85%B6%E4%BB%96%E5%B0%8F%E5%90%83-r30371?utm_source=openai))",
+          "after": "첸수이완 해변을 마주한 식당에서 바다를 바라보며 점심을 즐깁니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206421?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-19",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "단수이 홍마오청 (淡水紅毛城)",
+          "after": "후웨이 포대 (滬尾礮臺)"
+        },
+        "description": {
+          "before": "붉은 벽돌 요새가 선 언덕에서 단수이강 하구와 맞은편 관인산을 내려다봅니다. ([newtaipei.travel](https://newtaipei.travel/en/attractions/detail/111530?utm_source=openai))",
+          "after": "단수이 하구를 지키던 청대 포대로, 나무가 우거진 언덕에 남은 성벽과 포좌를 둘러봅니다. ([tshs.ntpc.gov.tw](https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0g245643771715011728&utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-20",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "단수이 위런마터우 (淡水漁人碼頭)",
+          "after": "단수이 위런마터우 전망대 (淡水漁人碼頭觀景台)"
+        },
+        "description": {
+          "before": "어항의 나무 데크를 따라 걸으며 흰 돛을 닮은 다리와 해 질 무렵의 하구를 바라봅니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/Attractions/Detail/109659?utm_source=openai))",
+          "after": "어항의 나무 데크에서 흰 돛을 닮은 다리와 해 질 무렵의 단수이강 하구를 바라봅니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/trip/downloadtourpdf?id=792&utm_source=openai#page=5))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-21",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "헤이뎬판뎬 창스점 (黑殿飯店 創始店)",
+          "after": "헤이뎬판뎬 우안점 (黑殿飯店 右岸店)"
+        },
+        "startTime": {
+          "before": "17:55",
+          "after": "18:10"
+        },
+        "durationMinutes": {
+          "before": 60,
+          "after": 55
+        },
+        "description": {
+          "before": "두툼하게 튀긴 돼지갈비에 절인 채소와 두부를 곁들이는 단수이의 오래된 배골밥집입니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/207155?utm_source=openai))",
+          "after": "두툼한 돼지갈비를 절인 채소와 두부 반찬에 곁들여 먹는 단수이식 배골밥을 맛봅니다. ([104.com.tw](https://www.104.com.tw/company/1a2x6biht2?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-22",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "산자락을 비추는 호수와 아치형 다리를 바라보며 물가 산책로를 천천히 걷습니다. ([travel.taipei](https://www.travel.taipei/file/4050/?utm_source=openai#page=15))",
+          "after": "산자락을 비추는 호수와 아치형 다리를 바라보며 물가 산책로를 천천히 걷습니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-23",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "풀밭과 습지 사이로 흐르는 개울을 따라 걸으며 호숫가와는 다른 물길 풍경을 만납니다. ([travel.taipei](https://travel.taipei/zh-tw/attraction/details/2269?utm_source=openai))",
+          "after": "풀밭과 습지 사이로 흐르는 개울을 따라 걸으며 호숫가와는 다른 물길 풍경을 만납니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/2481?utm_source=openai))"
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-24",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "라오산둥 우육면 (老山東牛肉家常麵店)",
+          "after": "류산둥 우육면 (劉山東小吃店)"
+        },
+        "regionName": {
+          "before": "타이베이시 완화구",
+          "after": "타이베이시 중정구"
+        },
+        "startTime": {
+          "before": "13:10",
+          "after": "13:00"
+        },
+        "durationMinutes": {
+          "before": 50,
+          "after": 55
+        },
+        "description": {
+          "before": "소뼈와 향신료를 넣어 오래 끓인 국물에 두툼한 수제 면을 담아 내는 시먼딩의 우육면집입니다. ([guide.michelin.com](https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/lao-shan-dong-homemade-noodles?utm_source=openai))",
+          "after": "타이베이역 인근 골목의 오래된 우육면집으로, 두툼한 면과 소고기 국물에 절인 채소를 곁들여 먹습니다. ([travel.taipei](https://www.travel.taipei/file/2803/?utm_source=openai#page=19))"
+        }
+      }
+    }
+  ]
+}

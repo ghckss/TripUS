@@ -1,0 +1,10 @@
+$ pnpm -r --if-present typecheck
+Scope: 5 of 6 workspace projects
+apps/api typecheck$ tsc --noEmit
+infra typecheck$ tsc --noEmit
+packages/api-client typecheck$ tsc --noEmit
+packages/api-client typecheck: Done
+apps/api typecheck: Done
+infra typecheck: Done
+apps/mobile typecheck$ tsc --noEmit
+apps/mobile typecheck: Done

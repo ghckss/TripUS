@@ -1,0 +1,225 @@
+AI 여행 플래너 최종 저장 장소 정확도 감사 및 저장 안전성 검토
+2026-12-02 / 코드·정책 변경 없는 고정 데이터 감사
+
+1. 결론
+B 최종 메모리 저장 AI 방문20곳을 모두 조사했다. 시설·관광구역 수준에서 정확한 동일 장소 A19, 관련 내부 시설 B1, 명백한 다른 장소 C0, 동일성 판단 불가 D0으로 분류했다. 서버 동일성 Unknown13곳은 독립 자료 대조에서 모두 같은 장소/구역으로 확인됐다. 서버 confirmed7 중6은 동일 장소,1은 목적에 적합한 시장 내부 푸드코트다. 이를 100% 정확한 좌표·출입구·메뉴·영업 보장으로 해석하지 않는다.
+특히 Tamsui Golden Anchor는 신베이시 관광기관이 金色水岸의 영문명으로 직접 사용한다. 이전 보고서의 “별도 특정 시설일 수 있다”는 가능성은 이번 공식 자료 대조에서 뒷받침되지 않았다. 黑殿飯店 岩岸店도 관광협회 발행물에서 中正路11-10으로 확인돼 선택 지점과 맞는다. Bihu Trail은 동일 산책로지만 설명의 大湖街131巷 입구와 공급자 內湖路3段60巷 측 지점이 달라 정확한 진입점은 미확인이다.
+반면 A의 잘못된 잠정 매칭3건과 정상 후보 거절2건을 고정 데이터로 재현했다. 따라서 “Unknown은 전부 오매칭”이나 “목적이 맞으면 동일 장소” 어느 판단도 근거가 없다. 후속 최소안은 검증 상태를 사용자 응답과 일정에 전달·표시하는 방향 하나를 권고한다. 매칭/저장 차단 기준은 이번에 변경하지 않는다.
+
+2. 범위와 근거의 한계
+B generationId b90f552b-513d-4db9-a16e-1e598d953bab, A159910d6-6ae7-4157-a3eb-ad84d2f29cbe. 고정523 서버 source47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf. 기존 A/B 원본 및 trace는 수정하지 않았다. 신규 OpenAI/Places/Routes 호출0, 운영DB 접근0, commit/push0.
+공개 관광기관·운영자·관광협회·정부 문서와 기존 공급자 응답을 교차 대조했다. 지도 좌표를 독립 측량하거나 새 Places 조회를 하지 않았다. “A 동일 장소”는 시설/구역 식별에 충분한 이름·주소·공식 영문/중문 대응이 있다는 뜻이며, 모든 Google ID의 소유자 확인이나 현장 출입구 검증을 뜻하지 않는다. 넓은 공원/옛거리의 같은 구역과 정확한 식당 지점은 서로 다른 수준으로 근거를 표시했다.
+공개 자료의 시점이 다르다. 과거 문서·검색 인덱스 발췌 근거와 직접 열린 페이지를 구분했다. 好公道와 黑殿의 PDF 직접 열기는 실패했으므로 공개 검색에 제공된 발행물 내용과 다른 독립 자료를 사용했다. 실제 여행일11/03~07의 특별운영, 임시휴무, 음식 주문 가능·분량은 이번 동일성 감사의 확정 대상이 아니다. D0은 이 식별 수준에서 미결정이 없다는 뜻일 뿐, 모든 세부 정보의 미확인이0이라는 뜻은 아니다.
+숙소8항목·출발/종료2항목은 추천 정확도20분모에서 제외했다. 저장 성공은 격리 메모리 repository에서 수행된 이전 테스트 결과이며 운영DB 저장이 아니다. 단일 일정이므로 서비스 평균 정확도/오거부율로 일반화하지 않는다.
+
+3. 정답 라벨과 별도 목적 축
+A: 동일 시설/관광 구역의 충분한 독립 근거. B: 같은 구역의 관련 내부 시설, 목적 허용 여부 별도 판단. C: 다른 장소/지점/지역의 충분한 근거. D: 동일성 판단 자료 부족. E: 목적 불일치는 별도 축이며 A/B/C/D와 중복 가능하다.
+이번 B 목적 불일치 E 확정0. 시설의 식사/산책 가능성은 근거가 있으나 당일 충분한 식사량·특정 메뉴·정확한 입구는 보장하지 않는다. visit17은 접근 지점 caveat를 따로 기록했다. 시장/푸드코트는 단순 관광문구가 아니라 2층 점심 목적과 실제 식음시설 근거로 평가했다.
+
+4. B 전체20 감사표
+ID | 날짜 | AI 의도 → 실제 공급자/저장명 | 서버상태 | 독립 라벨 / 목적
+visit-1 | 2026-11-03 | 大安森林公園 (다안삼림공원) → 다안 삼림 공원 | unknown | A / supported
+  목적/체류: 해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다. / 65분, mealType=None
+  저장 Google Place ID: ChIJnzZlOoCpQjQRH-WG9egh-2E; savedPlaceId: a474ef9f-f587-4eb9-8fd1-0c8731d9d258
+  주소/좌표: No. 1號, Section 2, Xinsheng S Rd, Longmen Village, Da’an District, Taipei City, 대만 106 / 25.0296587, 121.5362867
+  primaryType/types: park / ['park', 'city_park', 'tourist_attraction', 'point_of_interest', 'establishment']
+  판단 근거: Taipei city tourism names Daan Forest Park at 新生南路2段1號; provider same address and park. Exact entrance not independently surveyed.
+  독립 출처: https://www.travel.taipei/ja/attraction/details/824
+visit-2 | 2026-11-03 | 好公道金雞園 → 호공도금계원 | unknown | A / supported
+  목적/체류: 융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다. / 55분, mealType=dinner
+  저장 Google Place ID: ChIJ2c7OvYOpQjQR0gsYO_lmsKw; savedPlaceId: 141fc59e-d48e-4da8-a593-2b8fbbbaa57d
+  주소/좌표: No. 28-1, Yongkang St, Yongkang Village, Da’an District, Taipei City, 대만 106 / 25.0307503, 121.529454
+  primaryType/types: dim_sum_restaurant / ['dim_sum_restaurant', 'chinese_noodle_restaurant', 'cantonese_restaurant', 'chinese_restaurant', 'restaurant', 'food', 'point_of_interest', 'establishment']
+  판단 근거: Official Taipei food publication index gives 好公道金雞園 at 永康街28-1; same provider street number. Michelin publisher corroborates Yongkang restaurant and dumplings. PDF open failed; indexed address plus publisher story used, not a claim of full PDF visual review.
+  독립 출처: https://www.travel.taipei/file/2416/#page=61 ; https://guide.michelin.com/tw/zh_TW/article/dining-out/xiao-long-bao-michelin-restaurants-taipei
+visit-3 | 2026-11-04 | 野柳地質公園 (예류 지질공원) → 예류지질공원 | confirmed | A / supported
+  목적/체류: 바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다. / 100분, mealType=None
+  저장 Google Place ID: ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ; savedPlaceId: a651ead8-cf7e-4a4f-868a-4df770fd2437
+  주소/좌표: 207 대만 New Taipei City, Wanli District, 港東路167-1號 / 25.210557599999998, 121.69537629999999
+  primaryType/types: nature_preserve / ['nature_preserve', 'tourist_attraction', 'park', 'point_of_interest', 'establishment']
+  판단 근거: Operator address 港東路167-1 is the same Yehliu geopark. Search-indexed operator transportation page available; robots/open limitations recorded.
+  독립 출처: https://www.ylgeopark.org.tw/VisitInformationView/Transportation?language=TW
+visit-4 | 2026-11-04 | 美觀園海鮮餐廳 → 野柳美觀園海鮮餐廳 - 當季嚴選/平價活海鮮 | confirmed | A / supported
+  목적/체류: 예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다. / 45분, mealType=lunch
+  저장 Google Place ID: ChIJV_ylvHZMXTQREqRaXJKTJds; savedPlaceId: aab5a276-dfce-4f2f-99fc-cf63c06f07b0
+  주소/좌표: 207 대만 New Taipei City, Wanli District, Yeliu Village, 港東路156號 / 25.2050764, 121.6897369
+  primaryType/types: seafood_restaurant / ['seafood_restaurant', 'restaurant', 'food', 'point_of_interest', 'establishment']
+  판단 근거: City tourism lists 美觀園海鮮餐廳 at 港東路156 and seafood meals; matches exact venue address.
+  독립 출처: https://newtaipei.travel/zh-tw/shop/detail/206170
+visit-5 | 2026-11-04 | 十分老街 (스펀 옛거리) → 스펀라오지에 | unknown | A / supported
+  목적/체류: 상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다. / 35분, mealType=None
+  저장 Google Place ID: ChIJ_____y9RXTQRvnNyOkDE3vY; savedPlaceId: 3ca5e262-3a23-4f53-9764-768353542ba1
+  주소/좌표: No. 81號, Shifen St, Shifen Village, Pingxi District, New Taipei City, 대만 226 / 25.0423966, 121.77636620000001
+  primaryType/types: tourist_attraction / ['tourist_attraction', 'historical_place', 'point_of_interest', 'establishment']
+  판단 근거: City tourism identifies the rail-side Shifen old street in Pingxi. Provider 十分街81 is a point on that same street. This is an area POI, not proof every store is open.
+  독립 출처: https://newtaipei.travel/zh-tw/attractions/detail/110037
+visit-6 | 2026-11-04 | 十分瀑布 (스펀폭포) → 스펀폭포 | confirmed | A / supported
+  목적/체류: 계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다. / 55분, mealType=None
+  저장 Google Place ID: ChIJ8Z5my_JQXTQRSSmYoOP3EbA; savedPlaceId: 98dbda4f-c3be-4a2d-95f5-3e303e7fa148
+  주소/좌표: No. 136號, 南山坪, Nanshan Village, Pingxi District, New Taipei City, 대만 226 / 25.048960899999997, 121.78745079999999
+  primaryType/types: tourist_attraction / ['tourist_attraction', 'scenic_spot', 'point_of_interest', 'establishment']
+  판단 근거: City tourism identifies Shifen Waterfall Park on Keelung river; provider name/area/coordinates correspond. 南山坪136 is also visitor-centre shared address, not evidence that the destination is only the visitor centre. Exact lookout not independently fixed.
+  독립 출처: https://newtaipei.travel/zh-tw/Attractions/Detail/109612 ; https://newtaipei.travel/zh-tw/attractions/detail/111423
+visit-7 | 2026-11-04 | 九份老街 (지우펀 옛거리) → 지우펀 라오지에 | unknown | A / supported
+  목적/체류: 붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다. / 45분, mealType=None
+  저장 Google Place ID: ChIJcZT7-hdFXTQR0qekplqCFV8; savedPlaceId: 04622b97-1a38-4ae8-8021-2531e56d3d90
+  주소/좌표: Jishan St, Ruifang District, New Taipei City, 대만 224 / 25.109806, 121.84522299999999
+  primaryType/types: tourist_attraction / ['tourist_attraction', 'historical_landmark', 'historical_place', 'point_of_interest', 'establishment']
+  판단 근거: City tourism Jiufen Old Street is 基山街, Ruifang; same provider address. Broad street visit matches strolling intent; specific staircase entrance remains unspecified.
+  독립 출처: https://newtaipei.travel/zh-tw/attractions/detail/109990
+visit-8 | 2026-11-04 | 九份張記傳統魚丸 → 장기전통어환 | unknown | A / supported
+  목적/체류: 손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다. / 35분, mealType=dinner
+  저장 Google Place ID: ChIJLbR5IhhFXTQRj2UzXC_E_lM; savedPlaceId: 90c63f97-2b8e-4246-bf04-c5f816ccc9df
+  주소/좌표: No. 25號, Jishan St, Yongqing Village, Ruifang District, New Taipei City, 대만 224 / 25.1091682, 121.8456282
+  primaryType/types: taiwanese_restaurant / ['taiwanese_restaurant', 'restaurant', 'food', 'point_of_interest', 'establishment']
+  판단 근거: Tourism and operator both identify 九份張記傳統魚丸 at 基山街25; rice/noodles/fishballs support dinner purpose.
+  독립 출처: https://newtaipei.travel/zh-tw/shop/detail/206364 ; https://shop92390.noon360.com/main/modules/MySpace/index.php?cn=ZC6161657&sn=shop92390
+visit-9 | 2026-11-05 | 關渡自然公園 (관두자연공원) → Guandu Nature Park | unknown | A / supported
+  목적/체류: 습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다. / 105분, mealType=None
+  저장 Google Place ID: ChIJ5zkxI2yvQjQR-kyqKyvvdns; savedPlaceId: 551ef624-7e2f-41a9-9963-7e680ba6541d
+  주소/좌표: No. 55號, Guandu Rd, 北投區 Beitou District, Taipei City, 대만 112 / 25.119452499999998, 121.46943449999999
+  primaryType/types: park / ['park', 'nature_preserve', 'tourist_attraction', 'non_profit_organization', 'association_or_organization', 'point_of_interest', 'establishment']
+  판단 근거: Park operator gives Guandu Road55 in Beitou, matching provider. Wetland/birdwatching purpose supported.
+  독립 출처: https://gd-park.org.tw/guide/201
+visit-10 | 2026-11-05 | 淡水紅樓中餐廳 → 단수이 홍러우 | unknown | A / supported
+  목적/체류: 단수이 옛거리의 붉은 벽돌 건물에서 도미 쌀국수나 소프트셸크랩 요리로 점심을 먹습니다. / 40분, mealType=lunch
+  저장 Google Place ID: ChIJ0aIdGFqlQjQRKMswTtT-i_8; savedPlaceId: 76e9cff4-8d38-4309-87dc-071e06f64779
+  주소/좌표: No. 6號, Lane 2, Sanmin St, Yongji Village, Tamsui District, New Taipei City, 대만 251 / 25.1712682, 121.43943349999999
+  primaryType/types: chinese_restaurant / ['chinese_restaurant', 'taiwanese_restaurant', 'restaurant', 'food', 'point_of_interest', 'establishment']
+  판단 근거: City tourism identifies red-brick Red Castle at 三民街2巷6; Japanese official page explicitly describes first-floor Chinese restaurant and third-floor cafe. Provider chinese_restaurant and same address support intended restaurant. Floor/menu not independently confirmed for travel date.
+  독립 출처: https://newtaipei.travel/zh-tw/attractions/detail/110431 ; https://newtaipei.travel/ja/attractions/detail/111654
+visit-11 | 2026-11-05 | 淡水金色水岸 → Tamsui Golden Anchor | unknown | A / supported
+  목적/체류: 옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다. / 75분, mealType=None
+  저장 Google Place ID: ChIJdzh9H1GlQjQR_MyByBscV6U; savedPlaceId: 1562986b-9d17-4d26-93a2-485f5be4930f
+  주소/좌표: Huanhe Rd, Tamsui District, New Taipei City, 대만 251 / 25.168909400000004, 121.4414592
+  primaryType/types: tourist_attraction / ['tourist_attraction', 'scenic_spot', 'point_of_interest', 'establishment']
+  판단 근거: Official New Taipei English tourism explicitly uses Tamsui Golden Anchor for 金色水岸 and describes the same shaded riverside promenade outside old street. Not evidence of a separate anchor sculpture. Huanhe Road area agrees; exact route extent unspecified.
+  독립 출처: https://newtaipei.travel/en/column/817
+visit-12 | 2026-11-05 | 淡水漁人碼頭 → 淡水漁人碼頭 | confirmed | A / supported
+  목적/체류: 어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다. / 75분, mealType=None
+  저장 Google Place ID: ChIJE54YSgClQjQRs6U0g-yWyk8; savedPlaceId: 71b8ee1e-6278-4641-9bc9-fd5b0f8dc45c
+  주소/좌표: Guanhai Rd, Shalun Village, Tamsui District, New Taipei City, 대만 251 / 25.1842972, 121.41293610000001
+  primaryType/types: tourist_attraction / ['tourist_attraction', 'point_of_interest', 'establishment']
+  판단 근거: Official tourism identifies Tamsui Fishermans Wharf at Guanhai Road199 with deck, bridge and harbor walks. Provider same harbor/road area; no claim all harbor subfacilities are equivalent.
+  독립 출처: https://newtaipei.travel/zh-tw/Attractions/Detail/109659
+visit-13 | 2026-11-05 | 黑殿飯店 岩岸店 → Dark Palace Taiwanese Gourmet | unknown | A / supported
+  목적/체류: 단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다. / 50분, mealType=dinner
+  저장 Google Place ID: ChIJFSbFVlilQjQRdX_8QpjPxc0; savedPlaceId: b38d3c3d-f3a0-4440-a323-512e004acde5
+  주소/좌표: No. 11-10號, Zhongzheng Rd, Caodong Village, Tamsui District, New Taipei City, 대만 251 / 25.1691959, 121.4432845
+  primaryType/types: taiwanese_restaurant / ['taiwanese_restaurant', 'chinese_restaurant', 'restaurant', 'food', 'point_of_interest', 'establishment']
+  판단 근거: Taiwan Visitors Association Korean publication lists 黑殿飯店 岩岸店 at 中正路11-10; operator job listing calls that address 右岸店. Same provider address supports requested branch despite spelling variant. English Dark Palace name alone would not. Publication opened unsuccessfully; indexed page text and operator listing used.
+  독립 출처: https://www.tva.org.tw/Upload/202509301151264668200.pdf#page=22 ; https://www.104.com.tw/company/1a2x6biht2
+visit-14 | 2026-11-06 | 大溝溪生態治水園區 → Dagouxi Waterfront Park | unknown | A / supported
+  목적/체류: 다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다. / 100분, mealType=None
+  저장 Google Place ID: ChIJO41Xwu6sQjQRX8DLpyPUbNM; savedPlaceId: beab4957-b6e3-4aa2-87a1-288e99ff5a7f
+  주소/좌표: 114 대만 타이베이 네이후 구 / 25.0890977, 121.5984797
+  primaryType/types: park / ['park', 'scenic_spot', 'tourist_attraction', 'point_of_interest', 'establishment']
+  판단 근거: Official tourism locates Dagouxi ecological flood-control park at end of 大湖山莊街 in Neihu and describes waterfront walks; provider same area/park point. Riverside vs Waterfront is a translation variant.
+  독립 출처: https://travel.taipei/zh-tw/attraction/details/2269
+visit-15 | 2026-11-06 | 廚房客家小館 → 廚房客家小館 | confirmed | A / supported
+  목적/체류: 객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다. / 55분, mealType=lunch
+  저장 Google Place ID: ChIJGWd9fuysQjQRrbiebsWZitw; savedPlaceId: ff12d90b-0df8-457d-841f-1da1836ce583
+  주소/좌표: No. 347號, Section 4, Chenggong Rd, Xiuhu Village, Neihu District, Taipei City, 대만 114 / 25.0845323, 121.5995961
+  primaryType/types: chinese_restaurant / ['chinese_restaurant', 'restaurant', 'food', 'point_of_interest', 'establishment']
+  판단 근거: Taipei district official meeting record independently identifies 廚房客家小館 成功路四段347 for lunch, matching provider. Historical document supports identity and meal purpose, not current operating status.
+  독립 출처: https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=6YeM6YSw5bel5L2c5pyD5aCx5pyD6K2w57SA6YyELnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMzE0L3JlbGZpbGUvMTQwNjcvOTAzNTc2NC84ODMwZTE4Yy0zNDljLTRhOWEtYTc1YS1lOWIzZjI3ZDM1ZGMucGRm#page=3
+visit-16 | 2026-11-06 | 大湖公園 (다후공원) → 다후 공원 (팡자이 공원) | unknown | A / supported
+  목적/체류: 호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다. / 80분, mealType=None
+  저장 Google Place ID: ChIJL25qhuqsQjQRjzwIZ7a6UbI; savedPlaceId: d2ede30a-825d-4c80-8ffc-790a5830f8fe
+  주소/좌표: No. 31, Section 5, Chenggong Rd, Xiuhu Village, Neihu District, Taipei City, 대만 114 / 25.082535099999998, 121.60316399999998
+  primaryType/types: city_park / ['city_park', 'tourist_attraction', 'park', 'point_of_interest', 'establishment']
+  판단 근거: Official Dahu Park address 成功路5段31 and lake/bridge walking purpose match provider. Provider parenthetical name is not a separate park based on same address.
+  독립 출처: https://travel.taipei/en/attraction/details/529
+visit-17 | 2026-11-06 | 碧湖步道 → Bihu Trail | unknown | A / supported_with_access_caveat
+  목적/체류: 다후제 131항 입구에서 옛 탄광을 재현한 전시를 살펴보고, 양치식물과 대나무가 자라는 숲길을 천천히 걷습니다. / 55분, mealType=None
+  저장 Google Place ID: ChIJKT-hO_KsQjQRqcJBaStmlxY; savedPlaceId: 0fe803e8-3d04-41c8-88f9-6049acb06a33
+  주소/좌표: Lane 60, Section 3, Neihu Rd, Neihu District, Taipei City, 대만 114 / 25.0894342, 121.59299589999999
+  primaryType/types: hiking_area / ['hiking_area', 'tourist_attraction', 'sports_activity_location', 'point_of_interest', 'establishment']
+  판단 근거: Official Bihu trail joins 大湖街131巷 to 內湖路3段60巷12弄 and contains former mining exhibit. Same trail matches provider; AI description specifies 131 entrance whereas provider point is 60-lane side. Trail identity confirmed, exact intended trailhead unconfirmed; access distance/sequence still needs care.
+  독립 출처: https://travel.taipei/zh-tw/attraction/details/230
+visit-18 | 2026-11-06 | 內湖737商圈 → Lane 737 Food Street | unknown | A / supported
+  목적/체류: 저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다. / 65분, mealType=dinner
+  저장 Google Place ID: ChIJv3OYmGOsQjQRsUnmjm-AllQ; savedPlaceId: fb00a160-433c-42c9-9f18-336f1b788258
+  주소/좌표: Lane 737, Section 1, Neihu Rd, Neihu District, Taipei City, 대만 114 / 25.079861599999997, 121.57821399999997
+  primaryType/types: market / ['market', 'point_of_interest', 'establishment']
+  판단 근거: Official tourism identifies Neihu737 evening food district at 內湖路1段737巷 with snacks and restaurants; same provider street. Actual selected food vendors/portion are not booked or verified.
+  독립 출처: https://www.travel.taipei/zh-tw/attraction/details/2270
+visit-19 | 2026-11-07 | 台北植物園 (타이베이 식물원) → 타이베이 식물원 | confirmed | A / supported
+  목적/체류: 연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다. / 95분, mealType=None
+  저장 Google Place ID: ChIJe1ASN0-pQjQRIeghXqXkkAg; savedPlaceId: e4fb3565-b459-4392-b3a4-1315be8b9863
+  주소/좌표: No. 53號, Nanhai Rd, Nanmen Village, Zhongzheng District, Taipei City, 대만 100 / 25.031851099999997, 121.50945929999999
+  primaryType/types: botanical_garden / ['botanical_garden', 'tourist_attraction', 'point_of_interest', 'establishment']
+  판단 근거: Garden operator gives 南海路53 and botanical walking purpose; provider identical garden address.
+  독립 출처: https://tpbg.tfri.gov.tw/information.html
+visit-20 | 2026-11-07 | 南門市場 → 南門市場美食廣場 | confirmed | B / supported
+  목적/체류: 전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다. / 60분, mealType=lunch
+  저장 Google Place ID: ChIJYc6aBCipQjQRhBT3qZzWX5c; savedPlaceId: a3dc7ecc-60d2-4c3c-8620-29b53c825a6d
+  주소/좌표: No. 8號, Section 1, Roosevelt Rd, Longfu Village, Zhongzheng District, Taipei City, 대만 100 / 25.0324803, 121.51800340000001
+  primaryType/types: food_court / ['food_court', 'food', 'point_of_interest', 'establishment']
+  판단 근거: Market administration explicitly places food court on 2F of 南門市場 at 羅斯福路1段8. Selected food court is related internal facility rather than whole market POI; appropriate to explicit 2F lunch description. No specific food stall confirmed.
+  독립 출처: https://www.tcma.gov.taipei/News_Content.aspx?n=1A4C7120ABFD0F9F&s=2F0088C7F6CA8EE7&sms=26C5BF03E7963F4E
+전체 후보, 구조화된 국가/행정구역, 각 후보의 선택·거절 사유, identityEvidence/compatibilityEvidence 및 해당 검증 오류는 b-20-visits-audit.json에 원문 그대로 포함했다. 최종 Google ID는 최종 PlanAssessment 값뿐 아니라 실제 materialization place.match의 저장 Google ID와20곳 모두 일치하는지 확인했다.
+
+5. 중요한 B 사례
+金色水岸/Tamsui Golden Anchor: 공식 신베이 영문 칼럼은 강변 산책로·그늘·하구 풍경을 설명하며 중문 이미지 표기도 金色水岸이다. “Anchor”라는 단어만으로 별도 닻 조형물이라 판단하지 않는다. 장소 동일성 A, 정확한75분 산책 범위는 여전히 지정되지 않았다.
+黑殿岩岸店/Dark Palace: 공개 관광협회 한글판은 岩岸店 명칭과 중정로11-10을 함께 싣는다. 업장 공개 채용 정보는 같은 주소를 右岸店이라 부른다. 영어 브랜드명이나 가까운 거리만으로 확인한 것이 아니다. 創始店은 중정로1단62항6/8/10으로 별도이므로 서로 혼동하지 않았다.
+紅樓中餐廳: 시 관광기관은 삼민가2항6의 건물과1층 중식당/3층카페를 구분한다. 선택된 chinese_restaurant 타입과 동일 주소가 점심 목적을 뒷받침한다. 원래 阿給보다 맛/경험이 좋다는 뜻은 아니며, 당일 층별 운영/제시 메뉴는 별도 미확인이다.
+碧湖步道/Bihu Trail: 공식 자료가 양끝60항/131항과탄광전시를 함께 설명한다. 같은 산책로이지만 AI는131항 입구를 설명했고 공급자 지점은60항이다. 시설 동일성 A와 접근 지점 미확인을 함께 기록한다. 시간보정/경로 검증이 묘사된 입구까지 맞췄다고 확정하지 않는다.
+南門市場→南門市場美食廣場: 정부 시장관리 자료가 같은주소2층푸드코트를 명시한다. 전체시장과내부푸드코트는 엄밀히 다른범위여서 B, 하지만2층점심이라는명시목적에는 적합. 업체별메뉴·충분한식사량은 보장하지 않는다.
+
+6. A의 오매칭3건과 원인
+만라이 온천라멘 (滿來溫泉拉麵) → 滿客屋台式拉麵 (Mankewu Taiwanese Style Ramen)
+정답 C / Modern Taipei commerce page locates Manlai at 中和街30, selected Mankewu is 溫泉路110 in current city food-safety list. Old association page still gives Manlai110, demonstrating stale alias history. No trademark or operator-dispute allegation adopted as fact.
+출처: https://friendlystore.taipei/store/tw/pg1/3/company/8766 ; https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=MTE05bm06aSQ6aOy6KGb55Sf566h55CG5YiG57Sa6KmV5qC46YCa6YGO5qWt6ICF5riF5YaKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDcxOTcvNzk1NDg2My80NWY3M2NhZi05YzM5LTQ5ZTktYmViZS03NDVlZjg4NzMyN2EucGRm#page=14
+현재 선택 근거: {"eligible": true, "reason": "provisional_purpose_supported_translation", "identity": {"accepted": true, "strength": 1, "status": "unknown", "reason": "translation_unknown", "requestName": "만라이 온천라멘 滿來溫泉拉麵", "candidateName": "滿客屋台式拉麵 mankewu taiwanese style ramen", "sameScript": true, "qualifiers": [], "comparisons": [{"tokens": ["滿來溫泉拉麵"], "facility": null, "candidateFacility": null, "facilityConflict": false, "distinctive": ["滿來溫泉拉麵"], "numerator": 0, "denominator": 1, "coverage": 0, "exact": false, "addressMatch": false, "matches": false}]}, "compatibility": {"status": "compatible", "reason": "food_experience_facility"}, "provisional": true}
+린산비 해안 산책로 (麟山鼻步道) → 샹산
+정답 C / National scenic-area authority locates Linshanbi on Shimen coast, Taipei tourism locates Xiangshan in Xinyi inland. Country alone cannot reject same-country geographically wrong place when administrative language differs.
+출처: https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002490 ; https://travel.taipei/en/attraction/details/564/
+현재 선택 근거: {"eligible": true, "reason": "provisional_purpose_supported_translation", "identity": {"accepted": true, "strength": 1, "status": "unknown", "reason": "translation_unknown", "requestName": "린산비 해안 산책로 麟山鼻步道", "candidateName": "샹산", "sameScript": true, "qualifiers": [], "comparisons": [{"tokens": ["린산비", "해안", "산책로"], "facility": null, "candidateFacility": null, "facilityConflict": false, "distinctive": ["린산비", "해안", "산책로"], "numerator": 0, "denominator": 3, "coverage": 0, "exact": false, "addressMatch": false, "matches": false}]}, "compatibility": {"status": "compatible", "reason": "nature_facility"}, "provisional": true}
+라오산둥 우육면 (老山東牛肉家常麵店) → Liu Shan Dong
+정답 C / Lao Shan Dong is 西寧南路70B1-15, selected Liu Shan Dong is 開封街1段14巷2. Distinct named venues and addresses, despite shared noodle-food purpose.
+출처: https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/lao-shan-dong-homemade-noodles ; https://www.travel.taipei/zh-tw/pictorial/article/17108
+현재 선택 근거: {"eligible": true, "reason": "provisional_purpose_supported_translation", "identity": {"accepted": true, "strength": 1, "status": "unknown", "reason": "translation_unknown", "requestName": "라오산둥 우육면 老山東牛肉家常麵店", "candidateName": "liu shan dong", "sameScript": false, "qualifiers": [], "comparisons": []}, "compatibility": {"status": "compatible", "reason": "food_experience_facility"}, "provisional": true}
+만라이의 과거110주소 자료는 현재 상업처30주소와충돌한다. 예전 주소를 근거로 현재다른 상호를 동일영업으로 자동 간주하지 않는다. 해당 업장의 공개 분쟁 주장은 사실로 재전파하지 않았다.
+세 후보 모두 현 코드 candidateEligibility에서 provisional_purpose_supported_translation으로 잠정 허용됐다. 같은 국가·식당/자연 목적만 맞고 다국어 이름의 동일성을 입증하지 못해도 eligible이다. 같은 문자의 명시적 식당명 충돌 차단은 한/중/영 표기 차이에서 충분히 작동하지 않았다. 순위는 이름 강도 다음 이름/지역 overlap·목적·사용ID·지역 중심점 거리로 결정돼, 원래 장소와 다른 후보가 우위가 될 수 있다.
+A 전체는 다른 필수오류/Repair gate로 저장 실패했다. 따라서 세 곳이 실제 사용자DB에 저장됐다고 쓰지 않는다. 분석용 모의 materializeVisits에서 린산비→샹산 잠정 후보는 저장 추천 엔티티로 변환될 수 있음을 확인했다. 이는 해당 체크포인트의 테스트이고 원래 A 전체실행 성공을 재현한 테스트는 아니다.
+
+7. 정상 후보 거절2건
+Baishihu Suspension Bridge: 공식 타이베이 관광기관은 백석호 현수교 입구가 碧山巖 사원 주차장 옆이라고 명시하며, 실제 후보 주소도 같은 주차장옆이다. bridge/scenic_spot/tourist_attraction 타입을 받았지만 effectivePlaceType이 primaryType bridge를 우선한다. nature 호환 정규식에 bridge가 없고 provider명 번역이 미확인이라 identity_and_purpose_unverified로 거절됐다. bridge를 버스정류장으로 분류해서 거절한 사례는 아니다. secondary scenic_spot이 이번 판단에서 충분한 근거로 활용되지 않았다.
+출처: https://travel.taipei/zh-tw/attraction/details/231
+Hobe Fort: 공식 박물관이 滬尾礮臺/Hobe Fort 대응을 제시하고 관광기관 주소가中正路1段6巷34號-1인 역사시설이다. 기존 후보는 같은구역34주소, primaryType null, 보완타입부족으로 insufficient_facility_evidence; 번역명도확인못해 eligible아님. 실제역사시설을 다른곳으로입증한것이아니다. 주소34와34-1의정확한구내진입점차이는미확인이다. 원본부족데이터를 새API값으로보충하지않았다.
+출처: https://www.tshs.ntpc.gov.tw/xmdoc/cont?sid=0K268553677506787280&xsmsid=0K268371586810113165 ; https://newtaipei.travel/ja/attractions/detail/111775
+정상 후보 거절2건은 별도선정사례5개(A오매칭3+거절2) 중 관찰값이다. B최종20의 분모에 합쳐 오거부율을 산출하지 않았다. 방문 가능/당일 개방까지 확인된 정답은 아니다.
+
+8. 저장 안전성 데이터 흐름(실제 코드)
+PlanAssessor.assess: 후보별 identityEvidence/compatibilityEvidence/provenance를 ResolvedVisit 및 내부 identities Map에 보관한다. Repair preserve는이를복사해Unknown을유지한다. 사용자savedPlaceId는 user_saved 참조로취급하며 독립정답검증완료를뜻하지않는다.
+OpenAiAiPlannerAdapter.generate: 구조오류와severity error를초안/Repair채택판단에사용한다. Review와Unknown은검토/수정사유가될수있으나 최종차단조건은아니다. Repair게이트위반은별도오류. 실패시error없는초안만fallback가능.
+AiPlanningService.executeGenerate: finalAssessment.issues 중 error만필터해차단(229줄). orderedResolved에는 증거가 남아 materializeVisits로전달(234줄).
+AiPlanningService.materializeVisits: 실제 후보를 Google ID/이름/주소/좌표/태그/선호/note의SavedPlace로변환(419~437줄). identityEvidence/compatibilityEvidence/provenance를저장필드로옮기지않음. placements도시간/설명/ID만포함. 이시점부터영구저장용투영에는검증상태없음. 디버그가켜져있으면원문파일에는남지만제품데이터로유지되는것은아님.
+executeGenerate persistedPlacements(270줄) → ItinerariesService.replace/replaceDay → transaction manager.create/save(39줄): 검증필드/mealType없음. source=ai는이번일정배치주체이며장소자체가AI검색/사용자저장인지에대한구조화origin을보존하지않음. 기존사용자선택장소도AI일정배치에사용될수있고ai숙소항목도있어source만으로추천정확도분모를구분하면안됨.
+ItineraryItemResponseDto.fromEntity 및 service 내부 ItineraryResponseDtoItem은 이름·주소·좌표·시간·activitySummary·source·visitStatus/rating/review등만출력. review는사용자방문후리뷰로PlanAssessment review가아님. Generate응답은status/conflicts/itinerary/failureReason이며검증경고없음. 재조회에서도미확인지점구분불가.
+모바일 itineraries.api.ts는생성된응답타입을사용하고 DayActivityTimeline/DraggableItineraryItem에서장소명·시간·설명/지도버튼등을표시한다. 동일성검증필드가없고미확인배지가없다. 서버JSON에없는검증상태를모바일이복구할수없다.
+핵심파일: apps/api/src/modules/ai-planning/application/plan-assessor.ts; domain/plan-validation.ts; infrastructure/openai-ai-planner.adapter.ts; application/ai-planning.service.ts; apps/api/src/modules/places/domain/entities/saved-place.entity.ts; apps/api/src/modules/itineraries/application/itineraries.service.ts; application/dto/itinerary.dto.ts; domain/entities/itinerary-item.entity.ts; apps/mobile/src/domains/itineraries/api/itineraries.api.ts; pages/itinerary-edit/day-activity-timeline.tsx; draggable-itinerary-item.tsx.
+
+9. 고정 데이터 저장 정책 영향 비교
+대안A 현재: B20저장성공,사용자경고0. A전체는필수오류로실패. A오매칭3후보는eligible이며,다른필수오류없으면그대로노출될위험. 정상다국어오거부는추가없지만기존bridge/Hobe거절은남음. DB/API/모바일변경0,추가호출0. Unknown은내부단계에서만유지되며현재영구저장후에는유지되지않는점을구분한다.
+대안B 저장허용+표시: 같은error차단을유지하므로B저장가능,동일성미확인배지13. audit의정답라벨을런타임에자동적용하지않고현재서버Unknown을표시한다. 정상장소13에도경고가생겨알림피로위험이있으나오거부는추가하지않음. A의잘못된3후보도다른필수오류가없다면경고와함께저장될수있어오매칭을예방하는해법은아님. 상태스냅샷저장/API/모바일표시필요. 추가검색·Repair호출을정책자체로늘릴필요없음.
+대안C1 비교용구체화: “모든 provisional/identityUnknown을저장차단”이라는명시적기준으로모의분석. B13곳이막혀저장실패하며이13은이번감사에서모두동일장소로확인돼정상거절13이발생. A잘못된3후보도막는다. 무조건전체실패가아닌특정근거수준별차단C2는기준/정답데이터가미정이므로효과를임의수치화하지않음. 추가확인/수정호출을붙이면호출상한·시간·비용검토가필요하나이번에추가호출하지않음.
+현재정책의기존2개정상후보거절은A/B/C모두변경없이남는다. A/B/C의명백한오류차단은이미서버error로표현된오류에한하며,사람감사만아는C라벨이런타임에자동유입된다고가정하지않았다. 정확도분모는동일여행20곳,별도경계사례5개,정확좌표독립검증0/20을분리한다.
+
+10. 후속 최소 구현안 하나: 검증 상태 전달·표시(이번 미구현)
+해결문제: 서버가인식한불확실성이물질화/저장/API에서유실돼사용자가검증완료장소와구분하지못함. 매칭허용/Repair/저장차단규칙과프롬프트는바꾸지않는범위로후속작업을한정.
+권고구조: 방문별 nullable verification snapshot(예: schemaVersion, identityStatus, purposeStatus, provenance, reasonCodes, assessedAt). currentconfirmed는“서버증거상확인”이지독립감사정답표시가아님을명명/문구로분명히함. user_saved는user_selected이지verified로자동승격하지않음. legacy null도검증완료로보지않음. raw검색응답/사용자원문/전체증거는DB에넣지않고필요한상태만보존.
+계층: PlanAssessment→materialize/PlannedPlacement→nullable itinerary_items snapshot migration→replace DTO/Entity/response mappings 두경로→OpenAPI api-client→모바일일정배지/설명. 기존값없는응답허용/nullable additive로기존클라이언트호환. 모바일수정/재배치/사용자장소교체때stale상태유지하지않는정책필요. 재시작/재조회에도같은상태보이려면영구필드필요;응답만추가하면refresh후사라짐.
+부작용:정상다국어장소도경고13건,경고남발,verified과신,장소교체후오래된상태,기존데이터legacy해석,일정치환시메타데이터유실. 위험을줄이되새로운선택규칙이나추가API는이최소안에포함하지않음.
+완료조건: B데이터13경고보존·표시,정상서버confirmed와unknown구분;재조회/앱재시작유지;manual참조·숙소·경계·legacy구분;사용자review필드와비혼용;에러일정차단기존동작유지;추가API0;기존사용자데이터파괴0. 후속실제UI/정책적용시product-change-log 및기준문서갱신필요.
+회귀계획: 기존B20 roundtrip, A의3잘못된잠정후보warning유지,저장error차단,정상다국어falsewarning문구,legacynull미검증,사용자수정후상태무효화,숙소/경계분리,source와origin분리,DTO두변환경로/API재조회일치,기존클라이언트호환/모바일접근성. 이번에는구현하거나migration을실행하지않았다.
+
+11. 분석 검증 결과
+제품코드와분리한 check-recorded.cjs에서9건통과: A실제오매칭후보3개의잠정선택재현,bridge거절,Hobe거절,실제B13Unknown저장및경고필드없음,실제materializeVisits의잘못된잠정후보변환,공개DTO의증거필드미전달,C1에서정상Unknown13차단. provider/database연결0. source해시전후일치.
+실행: node docs/internal/ai-planner/place-accuracy-audit-2026-12-02/check-recorded.cjs
+이9건은새분석검증이며기존523개회귀테스트에포함된숫자가아니다. 기존523통과기준소스/fixture변경0으로보존했고이번에전체523을재실행했다고주장하지않는다.
+
+12. 미확인 및 보존
+현재영업/여행일특별운영/독립측량좌표·출입구·GoogleID공식소유/음식분량·특정메뉴/도착일국제이동은전부동일성감사와별개로미확인. 정상시설타입확장이나번역예외를구현하지않았다. B체류/이동실제가능성전체를재검증한작업이아니다.
+보존: b-20-visits-audit.json(전체후보/증거), negative-cases.json(A3사례), summary.json, recorded-check-results.json, check-recorded.cjs, source-and-input-manifest.json. 원본A/B artifact-manifest와source해시는별도로검증하며이자료를새실행결과로대체하지않는다.

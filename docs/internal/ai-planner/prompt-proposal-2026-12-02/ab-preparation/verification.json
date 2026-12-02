@@ -1,0 +1,11 @@
+{
+  "productCodeChanged": false,
+  "sourceSha256": "47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf",
+  "mockOpenAiCalls": 8,
+  "liveApiCalls": 0,
+  "databaseConnections": 0,
+  "onlySystemDiffers": true,
+  "defaultBeforeAfterUnchanged": true,
+  "baselineUserInputMatches": true,
+  "sameDynamicCorrectionSchema": true
+}

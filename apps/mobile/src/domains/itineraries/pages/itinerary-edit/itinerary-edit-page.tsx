@@ -1,3 +1,4 @@
+import { VisitVerificationSummary } from './visit-verification';
 import { useUnsavedChanges } from "@/shared/ui/use-unsaved-changes";
 import { RouteConnector } from "./route-connector";
 import { DayActivityTimeline, timelineMapItems } from "./day-activity-timeline";
@@ -139,6 +140,7 @@ export default function ItineraryScreen() {
     {error && <Card><AppText color={colors.danger}>{error}</AppText><Button label="다시 시도" variant="ghost" onPress={() => void reload()} /></Card>}
     {!itinerary && !error && <Card><AppText color={colors.muted}>일정을 불러오는 중이에요…</AppText></Card>}
 
+    {itinerary && <VisitVerificationSummary items={itinerary.items} places={places} />}
     {dates.length > 0 && <ScrollView horizontal contentContainerStyle={styles.tabs} showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
       {dates.map((date, index) => {
         const label = dayLabel(date, index);
@@ -165,7 +167,7 @@ export default function ItineraryScreen() {
       </View>
       {items.length === 0 && <AppText color={colors.muted}>아직 배치된 장소가 없어요.</AppText>}
       {dayActivities.length > 0 && <>
-        <DayActivityTimeline items={items} activities={dayActivities}
+        <DayActivityTimeline items={items} activities={dayActivities} lodgingIds={places.filter(isLodgingPlace).map((p) => p.id)}
           startId={hasFixedStart ? firstItem?.id : undefined} endId={hasFixedEnd ? lastItem?.id : undefined}
           onPlacePress={focusPlaceOnMap} />
         <Button label={showPlaceEditor ? "장소 순서 편집 닫기" : "장소 순서 편집"} variant="ghost" onPress={() => setShowPlaceEditor(!showPlaceEditor)} />
@@ -220,6 +222,7 @@ export default function ItineraryScreen() {
                   onPress={() => focusPlaceOnMap(item.id)}
                   onRemove={() => removeFromItinerary(item.id)}
                   onReorder={(targetIndex) => reorderWithinDay(item.id, targetIndex)}
+                  verificationItem={isLodgingPlace(placesById.get(item.savedPlaceId)) ? undefined : item}
                   description={item.activitySummary}
                   placeName={item.placeName}
                   scheduledTime={item.scheduledTime}

@@ -1,0 +1,67 @@
+{
+  "tests": 14,
+  "results": [
+    {
+      "name": "empty DB: full migration chain",
+      "status": "pass"
+    },
+    {
+      "name": "verification down/up preserves legacy rows and review",
+      "status": "pass"
+    },
+    {
+      "name": "real app startup / JWT required / ownership",
+      "status": "pass"
+    },
+    {
+      "name": "public snapshot injection rejected",
+      "status": "pass"
+    },
+    {
+      "name": "HTTP edit and legacy null response",
+      "status": "pass"
+    },
+    {
+      "name": "HTTP asynchronous AI generation persists via ORM",
+      "status": "pass"
+    },
+    {
+      "name": "new API process re-reads actual persisted snapshots",
+      "status": "pass"
+    },
+    {
+      "name": "provider failure preserves existing itinerary",
+      "status": "pass"
+    },
+    {
+      "name": "invalid response preserves existing itinerary",
+      "status": "pass"
+    },
+    {
+      "name": "foreign SavedPlace reference cannot overwrite itinerary",
+      "status": "pass"
+    },
+    {
+      "name": "B selected storage contract actual ORM -> HTTP 20/13/15",
+      "status": "pass"
+    },
+    {
+      "name": "actual TypeORM replace and replaceDay roll back snapshot writes on DB failure",
+      "status": "pass"
+    },
+    {
+      "name": "duplicate async requests share one generation",
+      "status": "pass"
+    },
+    {
+      "name": "integration failure",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: successful manual edit lost after generation completed\n    at /Users/hwanghochan/workspace/private/TripUS/tools/ai-planner-local-integration/run.cjs:65:3\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async check (/Users/hwanghochan/workspace/private/TripUS/tools/ai-planner-local-integration/run.cjs:9:30)\n    at async /Users/hwanghochan/workspace/private/TripUS/tools/ai-planner-local-integration/run.cjs:59:2"
+    }
+  ],
+  "externalPaidApiCalls": 0,
+  "productionDbUsed": false,
+  "temporaryContainerRemoved": true,
+  "realPostgres": true,
+  "synchronize": false
+}

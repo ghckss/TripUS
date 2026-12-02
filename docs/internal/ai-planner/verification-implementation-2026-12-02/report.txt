@@ -1,0 +1,68 @@
+AI 여행 플래너 방문별 검증 상태 저장·전달·표시 구현 결과
+2026-12-02 / 미커밋 / 운영 미적용
+
+구현 결과
+최종 채택 일정의 PlanAssessment/ResolvedVisit에서 방문별 검증 요약을 추출하고, itinerary_items의 nullable JSONB verification으로 보존하도록 구현했다. SavedPlace 공통 필드가 아니라 각 방문에 연결한다. 실제 장소 매칭, Unknown 선택, 필수 오류 차단, Review/Repair/시간표/식사/모델/reasoning/서비스 프롬프트는 변경하지 않았다.
+
+공개 자료형
+schemaVersion=1
+identityStatus: confirmed | unconfirmed | user_selected | not_assessed
+purposeStatus: compatible | unknown | not_assessed
+provenance: ai_search | user_saved
+reasonCodes: 제한된 동일성/목적 검토 코드4종
+assessedAt: ISO timestamp
+confirmed는 서버의 명칭 일치 근거 상태이며 현장·특별 영업·경로 안전 보장이 아니다. user_saved는 참조 출처이지 실제 검증 완료가 아니다. 사람의 감사 정답 라벨은 런타임에 반영하지 않는다.
+
+저장 및 재조회
+AiPlanningService가 최종 선택 output과 finalAssessment를 사용해 materializeVisits에서 스냅샷을 생성하고 바인딩한다. 최종 저장된 장소 ID에 연결하므로 낙선 후보의 스냅샷을 저장하지 않는다. adapter의 Repair/유효초안 fallback 선택 동작은 그대로이며 서비스가 실제 반환된 초안만 평가한다. 잠긴 방문은 같은 장소·날짜·설명에 대한 기존 공개 스냅샷을 재바인딩한다. 숙소는 제외한다.
+ItinerariesService.replace/replaceDay에는 공개 DTO와 분리된 서버 내부 ReadonlyMap으로 신뢰된 상태를 전달한다. 공개 PUT에는 verification 입력 필드가 없고 실제 ValidationPipe의 whitelist/forbidNonWhitelisted에서 임의 주입을 거부한다. 이를 우회한 내부 테스트 객체도 임의 verification 값을 읽지 않는다.
+Repository entity에 JSONB로 저장하고, DTO.fromEntity와 서비스 내부 mapper 양쪽에서 동일한 readVerification을 사용한다. API-client/OpenAPI는 실제 Swagger DTO 메타데이터에서 DB bootstrap 없이 두 응답 스키마를 생성했고 api-client를 재생성했다. response는 additive optional nullable, 공개 replace 입력은 그대로다.
+
+기존·편집 데이터 처리
+공개 일정 편집에서 기존 일정에 없던 저장 장소를 새로 선택하면 user_selected/user_saved 및 목적 not_assessed로 설정한다. 기존 legacy 참조에는 이 값을 소급 부여하지 않는다.
+기존 레코드는 nullable 필드 추가만 적용하며 UPDATE/backfill은 없다. null/지원하지 않는 버전은 검증 정보 없음이다. 같은 장소·날짜·설명의 유일한 기존 방문에서 시각/순서만 바꾸면 스냅샷을 유지한다. 장소/설명/날짜 교체나 같은 장소의 여러 복제처럼 기존 방문을 구분할 수 없으면 제거한다. 날짜별 AI 재생성은 해당 날짜의 새로운 신뢰 Map만 사용해 기존 상태를 섞지 않는다.
+내부 저장 스냅샷에는 subjectHash와 purposeHash를 추가했다. 저장 장소 ID/Google ID/이름/주소/좌표/분류/숙소 여부와 방문 설명에 바인딩한다. 이후 저장 장소 또는 설명이 달라지면 응답 시 과거 상태를 null 처리한다. 이 해시는 공개 API에 노출하지 않는다. 장소 수정 후 다른 값으로 되돌려도 기존 근거가 언제든 다시 유효해질 수 있는지에 대한 장기 이력 정책은 추후 검토 여지가 있다. 현재는 정확히 같은 subject/purpose에 대한 근거로만 인정한다.
+일정 복제 전용 API는 현재 없다. 전체 교체 요청의 새 날짜/중복 방문은 상태를 임의 상속하지 않는다. 의미가 같은 설명이라도 문구가 달라지면 보수적으로 무효화한다. 날짜만 이동해도 현재 보존 매칭은 무효화하며, 운영시간/이동시간 최신 검증으로 오인하지 않는다.
+
+모바일
+기존 Field Notes 토큰과 AppText/AppDialog를 사용한다. 전체 일정에는 확인 필요 방문 수, 개별 방문에는 정보 버튼을 제공한다. 동일성·목적 미확인은 방문당 한 번 집계한다. 숙소·국제 경계는 분모에서 제외한다. 정보 팝업은 장소명/지점 또는 목적 근거의 부족을 설명하고 기존 지도 확인 동작을 연결한다. 강한 위험 배지나 초록 인증 표시는 없다. confirmed는 ‘장소명 일치 근거 확보’, 사용자 참조는 ‘사용자가 선택한 장소’, legacy는 ‘검증 정보 없음’으로 구분한다.
+B 기록 fixture: 전체20, 동일성 Unknown13 유지. 별도 목적 Unknown2를 합쳐 확인 필요 방문15(동일 방문 중복 없음). 이는 과거 보고의 ‘동일성13’과 다른 집계이며 매칭 결과가 바뀐 것이 아니다.
+React Native 컴포넌트의 Jest 테스트 및 로컬 React Native Web 미리보기에서 실제 기록 시간표·안내 팝업·접근성 버튼을 확인했다. CUA 도구 대화에 화면 캡처2개가 있다. 실제 기기 전체 앱 E2E를 실행한 것은 아니며 별도 PNG 파일은 없다. 미리보기는 API IO를 격리한 테스트 하네스이고 운영 화면/실시간 서버 결과로 표현하지 않는다.
+
+Migration 및 실제 격리 DB 검증
+1794787200000-add-visit-verification.ts는 ALTER TABLE itinerary_items ADD verification jsonb 한 문장으로 nullable 필드만 추가한다. down은 해당 필드 DROP이며 기존 서비스 데이터나 다른 테이블을 건드리지 않는다.
+기존 공식 postgres:18-alpine 이미지로 --network none/포트 미공개의 임시 컨테이너를 만들었다. 기존행이 있는 최소 테이블에 실제 migration up을 적용해 legacy null 확인, B20 스냅샷을 저장하고 각각 새 psql 연결로 재조회해 Unknown13 유지와 공개 읽기 바인딩을 확인했다. 실제 down으로 컬럼 제거 확인 후 컨테이너를 제거했다. 전체 운영 스키마 전체 migration 체인을 새로 구축한 검증은 아니다. 운영 DB와 기존 컨테이너는 사용하지 않았다.
+재현: 저장소 루트에서 node docs/internal/ai-planner/verification-implementation-2026-12-02/check-postgres.cjs (Docker 필요, 설치된 공식 이미지 사용, 테스트 후 자동 제거).
+운영에는 migration을 적용하지 않았으므로 배포 전 별도 DB migration 적용이 필요하다. 현재 작업은 로컬 코드/테스트 결과이며 운영 앱 반영 완료가 아니다.
+
+검증
+전체535건 통과 = API365 + infra4 + mobile166. 기존523에서 API7/mobile5 추가.
+새 API7: 실제 선택 Repair20건의 entity→repository→새 서비스→DTO양쪽 roundtrip/Unknown13, 사용자 임의 확인 주입, 시간·순서 보존, 목적/날짜/장소/복제/재생성 무효화, user_saved 구분, mutable place 변경/미지원 버전/숙소/legacy/비공개 hash·reason whitelist, 계약/공개 validation, migration up/down SQL.
+모바일5: 기록20의 Unknown13·목적 포함15/중복 집계/숙소경계 제외, 요약과 접근성 정보 버튼/지도 액션, legacy·미지원 버전·미평가, 사용자 선택/명칭근거 문구, JSON 새로고침 상태 보존.
+현재 OpenAI adapter의 fallback 테스트 등 기존 매칭/Repair 정책 테스트도 전체 회귀에서 통과했다. 새로 실제 AI fallback 실행을 수행한 것은 아니다. 별도의 실제 기기 앱 종료/재시작 검증은 하지 않았으며 저장 후 새 서비스 및 JSON refresh 테스트로 범위를 구분했다.
+typecheck/lint/API build/git diff --check 통과. 테스트 로그와 postgres-results.json 보존.
+
+기준과 범위
+이전 source47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf와 원본A/B25 artifact를 변경하지 않고 보존했다. 현 API 소스 파일 내용은 의도적으로 달라졌으며 새189파일 기준해시 3cd46f502b392bf26c30607e2a6ae348a5189b74ee25d84f14133c9e94878899를 baseline.json에 작성했다. 기존 알고리즘·프롬프트·adapter·시간표·fixture 보호 파일은 내용 일치를 확인했다. 모바일/계약/새 fixture는 별도 hash 목록에 포함했다.
+이전 실험용 하네스와 감사 체크는 옛523 기준을 요구하므로 새 소스에서 그대로 실행하면 기준 불일치로 차단된다. 이를 새 버전에서 실제 API 실행 가능하게 우회하거나 원본 manifest를 덮어쓰지 않았다. 기존 아카이브의 고정 체크아웃에서 재현해야 한다.
+
+수정 파일
+API: modules/itineraries/domain/visit-verification.ts 및 entities/itinerary-item.entity.ts, application/itineraries.service.ts, application/dto/itinerary.dto.ts; modules/ai-planning/application/visit-verification.ts, ai-planning.service.ts 및 기존 spec; database/migrations/1794787200000-add-visit-verification.ts; application/visit-verification.spec.ts 및 기록 fixture.
+모바일: itinerary-edit/visit-verification.tsx, visit-verification.test.tsx, 기록fixture, itinerary-edit-page.tsx, draggable-itinerary-item.tsx, day-activity-timeline.tsx.
+계약: packages/contracts/openapi.json, packages/api-client/src/schema.d.ts.
+문서: docs/product-plan.md, docs/product-change-log.md와 이 검증 자료.
+
+남은 위험
+미확인을 표시해도 오매칭을 예방하지 않는다. 정상 다국어 장소에도 안내가 많을 수 있다. 검증 snapshot은 정규/특별 운영시간이나 경로 최신 검증이 아니며, 오래된 상태의 만료 정책은 없다. 기존 데이터는 소급 분석하지 않아 정보 없음으로 남는다. 전용 장소 교체나 목적 의미 판별 워크플로를 새로 만들지 않았다. 날짜/설명 변경 시 보수적 초기화가 발생한다. 신규 생성 품질·매칭 정확도·성공률·모델 비용이 향상됐다고 주장하지 않는다.
+신규 실제 OpenAI/Google API0, 운영 DB 접근0, 운영 migration0, commit/push0. 모델 비교/프롬프트B 운영 적용도 하지 않았다.
+
+
+최종 경계 조건 검증 (2026-12-02)
+제품 코드 추가 변경 없음. 테스트 3개 및 격리 PostgreSQL 검증 추가.
+실제 서비스 재조회: 장소 A→B 변경 중 verification=null. 정확히 A로 복원하면 원래 snapshot 재사용, assessedAt 기존 값 유지. 새 평가를 수행한 것으로 표시하지 않음. 현재 binding 일치 정책 유지.
+replace/replaceDay 실제 서비스 transaction 콜백에서 첫 신규 항목 기록 후 실패 주입. transaction 모의 rollback으로 기존 항목 및 snapshot 전체 동일, 실패 신규 snapshot 없음 확인. 모의 테스트 단독으로 DB rollback을 입증하지 않음.
+실제 PostgreSQL: 전체/일부 삭제→신규 snapshot 삽입→division by zero 중단→새 연결 재조회. 두 범위 모두 원본 JSON 전체 일치, 신규 행 0. 최소 스키마 SQL 검증이며 전체 ORM/운영 migration 체인 E2E는 아님.
+기존 AI 생성 conflict cleanup 회귀 테스트 유지·통과. 정책 변경 없음.
+전체 538개 통과(API 368, infra 4, 모바일 166), API typecheck/lint, diff check 통과. 기존 535개 포함.
+실제 OpenAI/Places/Routes 호출 0, 운영 DB/운영 migration/commit/push 0. 기기·전체 앱 E2E 및 전체 운영 migration 체인 검증은 출시·배포 전 남음.
+Source SHA256: 864035e8972361142e96b2570c86ceb833b0f8fb3d0134404c69206421940ca7

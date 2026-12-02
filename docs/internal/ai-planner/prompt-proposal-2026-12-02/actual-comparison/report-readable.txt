@@ -1,0 +1,180 @@
+AI 여행 플래너 동일 모델 프롬프트 A/B 실제 검증 결과
+실행일: 2026-12-02 / 사용자 직접 승인 후 A→B 각 1회
+
+1. 결론
+이번 한 쌍에서는 B가 Repair 게이트와 최종 필수 검증을 통과해 격리 메모리 저장에 성공했고, A는 게이트 실패로 저장하지 못했다. B를 차기 채택 후보로 검토할 근거는 생겼지만 운영 적용은 보류한다. B의 최종 장소 동일성 Unknown 13건·운영시간 Unknown 2건·목적 Unknown 2건·경로 Unknown 1건이 남아 완전히 검증된 여행 일정 성공으로 판단할 수 없다. 반복 실험 없이 평균 품질·성공률·비용 절감을 주장할 수 없다.
+운영 DB 접근·데이터 변경, 제품 코드·기본 프롬프트·모델·reasoning·서버 정책·.env 변경, commit/push는 하지 않았다. 추가 재시도·다른 입력·다른 모델 호출도 하지 않았다.
+
+2. 실험 통제 및 전송 검증
+523개 기존 테스트와 별도 모의 전송 계약 테스트 2개를 통과한 고정 서버를 사용했다. 테스트를 실제 API 호출 횟수에 합산하지 않았다.
+Source SHA-256: 47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf
+A generationId: 159910d6-6ae7-4157-a3eb-ad84d2f29cbe
+B generationId: b90f552b-513d-4db9-a16e-1e598d953bab
+입력 파일 byte SHA-256: ec8d3e23c84fad4e14551fe96703d1769856816ea40f15e20d74ae02c49db4f8
+양쪽 Generate 사용자 JSON은 기존 타이베이 입력 객체와 일치함을 검증했다. 같은 입력·서버·모델에서 시스템 메시지만 각 승인된 전문으로 치환했다. Repair의 동적 스키마·초안·검증 오류는 각 Generate 결과에 따라 달라지므로 실제 요청 전체가 서로 동일하다는 뜻은 아니다.
+모델 요청/실제 응답: gpt-6.2-sol. 요청 reasoning 생략, 실제 응답 effort medium(4회 모두). max_output_tokens=64000, SDK maxRetries=0, 전체 생성 timeout=600000ms. Generate tool_choice required / Repair auto. 독립 프로세스·독립 메모리 repository, TypeORM DB 연결 금지.
+프롬프트 버전 표식은 기존 2026-12-02-stable-identity-v25 그대로다. B는 실험용 transport에서만 치환했으므로 버전 표식만으로 B 전문을 식별하면 안 된다. 실제 SDK stream에 전달된 요청 캡처를 기준으로 해시를 검증했다.
+A Generate/Repair system SHA: ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91, ad991e15b3babc5991828d45332fa102a94795aac7b9ef082b7e8e790af64693
+B Generate/Repair system SHA: 4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175, 20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8
+기존 adapter generate.request/repair.request는 치환 전 프롬프트 로그다. 실제 전송 증거는 A/B-actual-requests.json과 experiment.transport_request이다. API key와 인증 헤더는 캡처하지 않았다.
+
+3. 처리 파이프라인
+Generate → 파싱·기본 검증 → 장소 검색/후보 선정 → 정규 운영시간·식사·중복·경로 등 물리 검증 → 적용 가능한 날짜의 서버 시간표 보정 및 재검증 → 오류/검토 기반 Repair → 변경 범위 게이트 → 통과한 경우 preserve ID 유지/replace만 새 검색 → 경로 캐시/재계산·물리 재검증 → 유효 결과 채택 → 시작·종료·숙소 연결 및 메모리 저장.
+A: Generate 24방문 → 최초 error12/review14/unknown24 → 서버 보정 error11 → Repair24방문 → 게이트 error4 → 물리 재검증 not_executed → 초안도 유효하지 않아 fallback 없이 실패.
+B: Generate20방문 → 최초 error3/review13/unknown19 → 서버 보정 error2 → Repair20방문 → 게이트 통과 → 물리 재검증 error0/review13/unknown18 → Repair 채택, fallback 없음 → AI방문20 + 숙소8 + 시작/종료2 항목을 메모리 저장.
+
+4. 최초 오류와 서버 보정
+A 최초: PLACE_MATCH_FAILED 5(지열곡·베이터우공원·바이사완·웨난샤오잔·홍마오청), MISSING_MEAL2(11/05저녁·11/06점심), INSUFFICIENT_TRAVEL_TIME5. 지열곡과 베이터우공원 검색에 TypeError가 기록돼 빈 후보가 됐다. 원인 메시지/stack이 없어 네트워크 문제인지 구현 문제인지 확정할 수 없다. 나머지 매칭 실패도 추천 장소 자체가 존재하지 않는다는 뜻은 아니다.
+A 서버: 11/07 다후공원10:00→09:00, 다거우시11:40→10:42, 점심14:00→13:10. 체류75/65/50분 유지, 해당 구간 시간 부족1건 해결로 집계됨. 기존 장소 식별 Unknown을 실제 장소 확인 완료로 승격시키지 않는다.
+B 최초: 淡水文化阿給의 점심 충족 불인정1, 白石湖吊橋 매칭 실패1, 예류→美觀園 구간15분 여유에 실제19분으로4분 부족1.
+B 서버: 美觀園 점심11:00→11:04로4분 이동, 체류45분 유지. 재검증에서 이동시간 오류 해결. 신규 필수 오류 없음.
+
+5. Repair 품질과 실패/해결의 구분
+A Repair는4곳에서 UNJUSTIFIED_PLACE_REPLACEMENT(11/04 index5,11/06 index0·5,11/07 index2)에 걸렸다. 게이트4건은 초안 필수 오류11건과 별개다. Repair 물리 검증은 실행하지 않았으므로 해결0건이라고 확정하는 대신 기존 오류11건 unverified, 신규 물리 오류 여부 unknown으로 기록한다. 전체 방문 수24는 유지했지만 정상 방문 설명·시간 등도 광범위하게 바뀌었다.
+B Repair의 실질 장소 변경은2건: visit-10 淡水文化阿給→淡水紅樓中餐廳(점심 목적 오류), visit-17 白石湖吊橋→碧湖步道(매칭 실패). 정상18방문은 preserve로 기존 Google Place ID 유지. 날짜·시작시각·체류·mealType는 실제 전달된 서버 보정 초안과 동일, 추가/삭제0. 전체20방문의 description에서 출처 표기가 제거됐으며2곳은 설명도 교체됐다. 상세 원문과 변경표를 부록에 보존했다.
+B 재검증 비교: MISSING_MEAL 1건 resolved, PLACE_MATCH_FAILED 1건 evidence_changed. 후자는 다른 장소로 교체해 기존 오류의 근거가 사라진 것이며 백석호 현수교 매칭이 해결된 것이 아니다. 교체 장소 Bihu Trail도 식별 Unknown이다. 새로운 필수 오류0이지만 신규 Unknown 1건이 추가됐다. Repair 후 물리 검증은 실제 completed.
+
+6. 장소 매칭/검증 원인 분석
+A의 만라이(滿來溫泉拉麵)→滿客屋(Mankewu), 린산비 산책로→샹산, 라오산둥→Liu Shan Dong처럼 요청과 다른 이름의 시설이 잠정 후보로 선택됐다. 특히 린산비→샹산 경로를 원래 북해안 산책로의 이동시간 오류로 해석하면 안 된다. 식별 Unknown은 그대로 유지되지만 강제 차단하지 않는 정책 때문에 오매칭 위험은 남는다.
+B 白石湖吊橋는 API가 Baishihu Suspension Bridge(bridge/scenic_spot/tourist_attraction, TW) 후보를 반환했지만 번역 동일성 Unknown + purpose_not_confirmed로 거절됐다. 이는 검색 결과 없음이 아니라 서버의 증거 부족 판정이다. 이번 Repair는 다른 산책로로 대체했으므로 해당 후보 판정 문제를 고친 것이 아니다.
+B 淡水金色水岸→Tamsui Golden Anchor 역시 구역 전체와 특정 시설의 범위 차이를 확인해야 한다. 다른 시설이라고 확정하지도, 동일 방문 지점이라고 확정하지도 않았다. 黑殿飯店 岩岸店의 선택점 Dark Palace Taiwanese Gourmet은 지점 동일성이 미확인이다.
+추가한 Places types/addressComponents/displayNameLanguageCode는 이번 실제 API 응답에서 확인됐다. 목적 적합성·국가 확인을 보강했지만 번역명/지점 동일성 확인을 대체하지는 못한다.
+
+7. 사용자 요청과 여행 경험 평가
+두 Generate 모두 예류·스펀·지우펀을 동일 날짜에 포함했다(A11/05, B11/04). B Repair와 최종 저장에도 유지됐다. 예스지펀 요청은 일정 구성상 충족하나 실제 전체 이동/특별운영까지 확인됐다는 뜻은 아니다.
+A는 양밍산 초원·산책로, 해변·해안산책로 등 자연 구성이 다양하지만6방문 날짜3일, 식당 체류35분인 날과 매칭 오류가 있어 여유로움/실행 가능성은 취약하다. B는2/6/5/5/2방문이며 공원·습지·강변·호수·숲길과65~105분 체류를 배치했다. 자연 중심 요청에는 부합하나 해변·산악 경험의 다양성은 A보다 줄었고 예스지펀 하루는09:05~19:25로 길다. 방문 수 감소만으로 품질 향상이라 평가하지 않았다.
+B interior day 점심/저녁과 마지막날 점심은 분류상 충족했다. 관광지를 식사로 둔 명백한 사례는 검출되지 않았다. 현수교 대체는 자연 산책이라는 방향은 유지하나 현수교 경험이 사라졌다. 구체적인 식당명은 제공했지만 메뉴·지점·특별 영업 확인이 남아 모든 식당 추천 품질을 확정할 수 없다.
+B 도착일 첫 활동16:00, 저녁17:45; 점심 없음. 출발지 인천09:00라는 기존 입력 의미와 국제 이동시간이 불확실하므로 도착일 점심 누락을 검증 완료/명백한 오류 어느 쪽으로도 단정하지 않았다. 서버 필수 식사 정책은 온전한 중간 날짜 중심이다.
+동일 Google Place ID의 AI 방문 중복은 이번 최종 B에서 관찰되지 않았다(숙소/경계 제외). 관두→단수이 강변→어인부두는 원래 강변으로 돌아오는 방문을 추가하지 않았다. 다만 저녁 식당으로의 귀환 및 네이후 지역 왕복의 불필요성은 후보 위치·식별 확정 없이 단정할 수 없다.
+공백: B11/04 점심 종료11:49→스펀14:15은146분, 폭포 종료16:10→지우펀18:00은110분이다. 광역 대중교통 이동을 위한 여유가 포함돼 공백 전체를 낭비로 판단하지 않았다. 다른 날은 저녁18~19시대 종료하며 귀가·숙소 이동에 고정 시간이 없다.
+정규 운영시간에서 error0은 당시 특별 영업까지 확인됐다는 뜻이 아니다. B 운영시간 Unknown은 스펀 옛거리·어인부두, 경로 Unknown은 인천→첫 방문 국제구간이다. 여행일2026-11-03~07은 실행일2026-12-02보다 과거이므로 현재 Places 정규 운영시간으로 당시 실제 개장 여부를 증명할 수 없다.
+
+8. 성능 및 사용량(실측)
+항목 | A 기존 | B 개선
+전체 소요시간 | 501.078초 | 248.125초
+입력 | 184,824 | 117,053
+캐시 읽기 입력 | 0 | 0
+캐시 쓰기 입력(30분) | 47,847 | 42,220
+출력 | 12,436 | 7,884
+출력 중 추론(중복 합산 금지) | 5,227 | 2,301
+전체 | 197,260 | 124,937
+OpenAI | 2 | 2
+웹 검색 | 23 | 12
+Places HTTP | 24 | 22
+Routes HTTP | 17 | 20
+Repair 실행 | 1 | 1
+Generate/Repair 방문 | 24/24 | 20/20
+최초→서버후→최종 error | 12→11→미검증(게이트4) | 3→2→0
+OpenAI 추정 비용(검색 포함) | $0.747931 | $0.454056
+두 실행 OpenAI 추정 합계 $1.201987. Google 비용/실제 청구 미확인.
+4개 호출 모두 short-context Standard 가정. 입력2$/1M, cache read0.1$/1M, cache write30분2.5$/1M, 출력10$/1M, 웹검색0.01$/회. 캐시 쓰기 입력은 일반 입력과 중복 계산하지 않았다. reasoning은 출력에 포함된다. 검색 유입 토큰은 별도 제공되지 않아 unknown. 실제 청구와 추정 비용을 구분한다.
+B는 이 표본에서 응답시간50.5%, 전체토큰36.7%, OpenAI 추정비용39.3% 낮았다. 시스템 길이 차이만의 효과로 귀속할 수 없다. 검색 횟수·검색 문맥·생성 방문·출력·추론이 함께 달랐다.
+경로 검증 이벤트47회와 실제 Routes HTTP20회 차이를 전부 캐시 적중으로 계산하지 않았다. 동일한 장소ID, 누락 구간, 캐시 재사용 등 혼재하므로 정확한 cache-hit 수는 별도 로그 부재로 미확인. B preserve18건은 추가 Places 검색0, replace2건만 추가 검색2(20→22).
+
+9. B 최종 메모리 저장 시간표(운영 DB 저장 아님)
+날짜 | 시간 | 체류분 | 저장된 장소명 | 식사(Repair JSON 기준)
+2026-11-03 | 09:00 | - | 인천국제공항 | -
+2026-11-03 | 16:00 | 65 | 다안 삼림 공원 | -
+2026-11-03 | 17:45 | 55 | 호공도금계원 | dinner
+2026-11-03 | 미지정 | - | Sunny hotel | -
+2026-11-04 | 미지정 | - | Sunny hotel | -
+2026-11-04 | 09:05 | 100 | 예류지질공원 | -
+2026-11-04 | 11:04 | 45 | 野柳美觀園海鮮餐廳 - 當季嚴選/平價活海鮮 | lunch
+2026-11-04 | 14:15 | 35 | 스펀라오지에 | -
+2026-11-04 | 15:15 | 55 | 스펀폭포 | -
+2026-11-04 | 18:00 | 45 | 지우펀 라오지에 | -
+2026-11-04 | 18:50 | 35 | 장기전통어환 | dinner
+2026-11-04 | 미지정 | - | Sunny hotel | -
+2026-11-05 | 미지정 | - | Sunny hotel | -
+2026-11-05 | 09:45 | 105 | Guandu Nature Park | -
+2026-11-05 | 12:50 | 40 | 단수이 홍러우 | lunch
+2026-11-05 | 14:00 | 75 | Tamsui Golden Anchor | -
+2026-11-05 | 16:05 | 75 | 淡水漁人碼頭 | -
+2026-11-05 | 18:10 | 50 | Dark Palace Taiwanese Gourmet | dinner
+2026-11-05 | 미지정 | - | Sunny hotel | -
+2026-11-06 | 미지정 | - | Sunny hotel | -
+2026-11-06 | 10:00 | 100 | Dagouxi Waterfront Park | -
+2026-11-06 | 12:15 | 55 | 廚房客家小館 | lunch
+2026-11-06 | 13:30 | 80 | 다후 공원 (팡자이 공원) | -
+2026-11-06 | 15:45 | 55 | Bihu Trail | -
+2026-11-06 | 17:45 | 65 | Lane 737 Food Street | dinner
+2026-11-06 | 미지정 | - | Sunny hotel | -
+2026-11-07 | 미지정 | - | Sunny hotel | -
+2026-11-07 | 10:15 | 95 | 타이베이 식물원 | -
+2026-11-07 | 12:15 | 60 | 南門市場美食廣場 | lunch
+2026-11-07 | 17:00 | - | 타이완 타오위안 국제공항 | -
+mealType는 최종 저장 DTO에 보존되지 않아 표의 식사 구분은 채택된 Repair JSON을 교차 참조했다. 실제 저장된 식사 컬럼이라고 표현하지 않는다. 숙소8건과 경계2건은 자동 연결이며 AI방문20건과 분리했다.
+
+10. 다음 수정 권고(이번에는 적용하지 않음)
+우선순위1: unknown 번역명·지점 동일성의 증거를 보강하고 목적 적합성만으로 원래 추천 장소가 확인됐다고 취급하지 않기. 예: place-name-evidence.ts, place-candidate-selection.ts, place-compatibility.ts 및 PlanAssessor.assess. WhiteStone bridge처럼 명확한 후보가 있는 거절 사례와 실제 오매칭을 함께 회귀 검증해야 한다.
+우선순위2: 검색 TypeError의 비민감 원인/상태를 구분해 공급자/네트워크 실패와 무후보를 분리하기(PlanAssessor 검색 catch, GooglePlacesAdapter). 원인 확인 전 알고리즘 버그로 단정하지 않기.
+우선순위3: 요청 식사 목적과 snack_bar 등 후보 타입의 충돌, 실제 메뉴/식사 규모 판단 기준 검토. 아게이 대체가 필요했는지 의미 검증과 공급자 타입 분류를 구분하기.
+우선순위4: Repair의 최소 변경 계약은 이번 B에서 효과가 관찰됐으나 A의 identity-review 기반 교체 필요와 게이트 허용 범위의 충돌을 검토. Description 출처 제거도 운영 적용 시 별도 검토.
+우선순위5: 국제 경계 이동·숙소 이동과 특별 운영시간 미확인 표시를 제품 정책 범위에서 추후 결정. 이번 실험은 기존 정책을 그대로 유지했다.
+권고는 현상 기반이며 자동으로 후속 수정/유료 테스트/운영 적용을 승인하는 것이 아니다.
+
+11. 자료와 검증 범위
+실제 요청 JSON: A/B-actual-requests.json. Generate 원문/파싱/검색 메타데이터: A/B-generate-original.json. Repair 원문: A/B-repair.response-original.json. 실제 Repair 입력: A/B-repair-input.json. 전체 trace/후처리/저장: result-a.json,result-b.json. 간결 평가표: A/B-evaluation.json. 날짜별 표/전체 검색 쿼리와 출처/경로/검증/변경 상세: A/B-detailed-report.txt.
+실험 중 고정 소스/승인 프롬프트와 하네스를 변경하지 않았다. 실행 종료 후 source SHA 및 source/fixture manifest를 다시 검증했고 일치했다. 523개 회귀·계약2 통과는 실행 전 결과다. 실제 API 결과가 성공했으므로 전체 테스트를 또 통과했다고 표현하지 않는다.
+공식 단가 근거: https://developers.openai.com/api/docs/models/gpt-6.2-sol 및 https://developers.openai.com/api/docs/pricing (실행 준비 시 확인). 실제 청구 비용 증빙이 아니다.
+
+
+12. 단계별 실측 및 변경량 보충
+A 단계별 사용량(각 호출 중복 없이 집계):
+{"pass": "generate", "elapsedMs": 274444, "webSearchCalls": 11, "usage": {"input_tokens": 86686, "input_tokens_details": {"cache_write_tokens": 8847, "cache_write_tokens_details": {"ttl_12h_tokens": 0, "ttl_30m_tokens": 8847}, "cached_tokens": 0}, "output_tokens": 6121, "output_tokens_details": {"reasoning_tokens": 2800}, "total_tokens": 92807}}
+{"pass": "repair", "elapsedMs": 220745, "webSearchCalls": 12, "usage": {"input_tokens": 98138, "input_tokens_details": {"cache_write_tokens": 39000, "cache_write_tokens_details": {"ttl_12h_tokens": 0, "ttl_30m_tokens": 39000}, "cached_tokens": 0}, "output_tokens": 6315, "output_tokens_details": {"reasoning_tokens": 2427}, "total_tokens": 104453}}
+Repair 변경 필드 수: {'startTime': 18, 'description': 24, 'durationMinutes': 8, 'placeName': 13, 'regionName': 2}
+Generate 원본 표(미채택 원본; B 최종표와 구분):
+날짜 | 시작 | 체류 | 추천 장소 | mealType
+2026-11-03 | 15:15 | 25 | 아종면선 (阿宗麵線) | lunch
+2026-11-03 | 16:25 | 60 | 다다오청 부두 (大稻埕碼頭) | None
+2026-11-03 | 18:00 | 65 | 닝샤 야시장 (寧夏觀光夜市) | dinner
+2026-11-04 | 09:50 | 65 | 칭톈강 초원 (擎天崗草原) | None
+2026-11-04 | 11:00 | 65 | 렁칭 산책로 (冷擎步道) | None
+2026-11-04 | 13:00 | 55 | 쑹주위안 (松竹園) | lunch
+2026-11-04 | 15:40 | 40 | 베이터우 지열곡 (地熱谷) | None
+2026-11-04 | 16:30 | 50 | 베이터우 공원 (北投公園) | None
+2026-11-04 | 17:45 | 50 | 만라이 온천라멘 (滿來溫泉拉麵) | dinner
+2026-11-05 | 09:45 | 90 | 예류 지질공원 (野柳地質公園) | None
+2026-11-05 | 11:30 | 50 | 메이관위안 해산물 식당 (美觀園海鮮餐廳) | lunch
+2026-11-05 | 14:30 | 65 | 스펀 폭포 (十分瀑布) | None
+2026-11-05 | 16:00 | 35 | 스펀 옛거리 (十分老街) | None
+2026-11-05 | 17:55 | 45 | 지우펀 옛거리 (九份老街) | None
+2026-11-05 | 18:45 | 35 | 스미뎬 (食謎店) | dinner
+2026-11-06 | 10:10 | 55 | 바이사완 해변 (白沙灣) | None
+2026-11-06 | 11:20 | 65 | 린산비 해안 산책로 (麟山鼻步道) | None
+2026-11-06 | 13:10 | 55 | 웨난샤오잔 (越南小棧) | lunch
+2026-11-06 | 14:55 | 55 | 단수이 홍마오청 (淡水紅毛城) | None
+2026-11-06 | 16:15 | 70 | 단수이 위런마터우 (淡水漁人碼頭) | None
+2026-11-06 | 17:55 | 60 | 헤이뎬판뎬 창스점 (黑殿飯店 創始店) | dinner
+2026-11-07 | 10:00 | 75 | 다후 공원 (大湖公園) | None
+2026-11-07 | 11:40 | 65 | 다거우시 생태치수공원 (大溝溪生態治水園區) | None
+2026-11-07 | 14:00 | 50 | 라오산둥 우육면 (老山東牛肉家常麵店) | lunch
+B 단계별 사용량(각 호출 중복 없이 집계):
+{"pass": "generate", "elapsedMs": 161342, "webSearchCalls": 8, "usage": {"input_tokens": 58785, "input_tokens_details": {"cache_write_tokens": 8520, "cache_write_tokens_details": {"ttl_12h_tokens": 0, "ttl_30m_tokens": 8520}, "cached_tokens": 0}, "output_tokens": 4314, "output_tokens_details": {"reasoning_tokens": 1584}, "total_tokens": 63099}}
+{"pass": "repair", "elapsedMs": 80481, "webSearchCalls": 4, "usage": {"input_tokens": 58268, "input_tokens_details": {"cache_write_tokens": 33700, "cache_write_tokens_details": {"ttl_12h_tokens": 0, "ttl_30m_tokens": 33700}, "cached_tokens": 0}, "output_tokens": 3570, "output_tokens_details": {"reasoning_tokens": 717}, "total_tokens": 61838}}
+Repair 변경 필드 수: {'description': 20, 'placeName': 2}
+Generate 원본 표(미채택 원본; B 최종표와 구분):
+날짜 | 시작 | 체류 | 추천 장소 | mealType
+2026-11-03 | 16:00 | 65 | 大安森林公園 (다안삼림공원) | None
+2026-11-03 | 17:45 | 55 | 好公道金雞園 | dinner
+2026-11-04 | 09:05 | 100 | 野柳地質公園 (예류 지질공원) | None
+2026-11-04 | 11:00 | 45 | 美觀園海鮮餐廳 | lunch
+2026-11-04 | 14:15 | 35 | 十分老街 (스펀 옛거리) | None
+2026-11-04 | 15:15 | 55 | 十分瀑布 (스펀폭포) | None
+2026-11-04 | 18:00 | 45 | 九份老街 (지우펀 옛거리) | None
+2026-11-04 | 18:50 | 35 | 九份張記傳統魚丸 | dinner
+2026-11-05 | 09:45 | 105 | 關渡自然公園 (관두자연공원) | None
+2026-11-05 | 12:50 | 40 | 淡水文化阿給 | lunch
+2026-11-05 | 14:00 | 75 | 淡水金色水岸 | None
+2026-11-05 | 16:05 | 75 | 淡水漁人碼頭 | None
+2026-11-05 | 18:10 | 50 | 黑殿飯店 岩岸店 | dinner
+2026-11-06 | 10:00 | 100 | 大溝溪生態治水園區 | None
+2026-11-06 | 12:15 | 55 | 廚房客家小館 | lunch
+2026-11-06 | 13:30 | 80 | 大湖公園 (다후공원) | None
+2026-11-06 | 15:45 | 55 | 白石湖吊橋 | None
+2026-11-06 | 17:45 | 65 | 內湖737商圈 | dinner
+2026-11-07 | 10:15 | 95 | 台北植物園 (타이베이 식물원) | None
+2026-11-07 | 12:15 | 60 | 南門市場 | lunch
+
+검색 쿼리·출처의 API 제공 원문, 전체 원본 JSON, 실제 전송 요청, 전체 물리검증 로그 및 상세 변경표는 부록 ZIP에 보존했다. 웹 결과에 없는 내부 추론이나 검색 유입 토큰을 추정해 만들지 않았다.

@@ -1,0 +1,12 @@
+{
+  "productSourceAndFixturesUnchanged": true,
+  "sourceSha256": "47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf",
+  "workingHead": "a7f68756bf98889de3998a7afec38d0ce304ff79",
+  "originalPromptHashesVerified": true,
+  "proposalCombinationExact": true,
+  "apiCalls": 0,
+  "dbConnections": 0,
+  "appliedToService": false,
+  "tests": "Existing 523 passed baseline retained; no new AI performance test",
+  "tokenEstimateIsModelTokenizer": false
+}

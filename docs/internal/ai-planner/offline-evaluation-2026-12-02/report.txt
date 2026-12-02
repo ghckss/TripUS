@@ -1,0 +1,5458 @@
+AI 여행 플래너 오프라인 평가
+
+실제 외부 API 호출 0회. 운영 설정 변경 없음. 종합 점수 및 모델 선정 없음.
+
+{
+  "mode": "mock",
+  "fixture": "taipei",
+  "manifest": {
+    "schemaVersion": 1,
+    "evaluatorVersion": "offline-1",
+    "scenario": "default",
+    "mode": "mock",
+    "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+    "productTestCount": 538,
+    "model": "gpt-6.2-sol",
+    "reasoningRequest": {
+      "kind": "omitted"
+    },
+    "promptHashes": {
+      "generate": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175",
+      "repair": "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+    },
+    "inputSha256": "33a9e2eaade6f6ee9938cd0e45d5d3f107b1956dd75858a369edb2a488f184c2",
+    "tools": {
+      "type": "web_search",
+      "generate": "required",
+      "repair": "auto"
+    },
+    "maxOutputTokens": 64000,
+    "timeoutMs": 600000,
+    "maxCalls": 2,
+    "maxRetries": 0,
+    "externalApiCalls": 0,
+    "database": "in_memory_only",
+    "accountAvailability": "not_executed"
+  },
+  "synthetic": true,
+  "offlineElapsedMs": 994,
+  "historical": null,
+  "generateQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "fail",
+      "evidence": [
+        {
+          "group": [
+            "野柳",
+            "十分",
+            "九份"
+          ],
+          "met": false
+        }
+      ]
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 5,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 0,
+      "dinner": 0
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2026-11-03",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2026-11-04",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2026-11-05",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2026-11-06",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2026-11-07",
+            "visits": 1,
+            "dwellMinutes": 60
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "adapterReplay": null,
+  "verification": null,
+  "unexecuted": {
+    "status": "not_executed",
+    "evidence": "assessor uses synthetic review issue; no real hours/routes"
+  },
+  "error": null
+}
+
+{
+  "mode": "mock",
+  "fixture": "daytrip",
+  "manifest": {
+    "schemaVersion": 1,
+    "evaluatorVersion": "offline-1",
+    "scenario": "default",
+    "mode": "mock",
+    "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+    "productTestCount": 538,
+    "model": "gpt-6.2-sol",
+    "reasoningRequest": {
+      "kind": "omitted"
+    },
+    "promptHashes": {
+      "generate": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175",
+      "repair": "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+    },
+    "inputSha256": "8aef7f1815deec61bf5ba95d0a437ef4fcb256b30f2f4a8e4d2acc8858c44e2f",
+    "tools": {
+      "type": "web_search",
+      "generate": "required",
+      "repair": "auto"
+    },
+    "maxOutputTokens": 64000,
+    "timeoutMs": 600000,
+    "maxCalls": 2,
+    "maxRetries": 0,
+    "externalApiCalls": 0,
+    "database": "in_memory_only",
+    "accountAvailability": "not_executed"
+  },
+  "synthetic": true,
+  "offlineElapsedMs": 1647,
+  "historical": null,
+  "generateQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 1,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 0,
+      "dinner": 0
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2027-01-03",
+            "visits": 1,
+            "dwellMinutes": 60
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "adapterReplay": null,
+  "verification": null,
+  "unexecuted": {
+    "status": "not_executed",
+    "evidence": "assessor uses synthetic review issue; no real hours/routes"
+  },
+  "error": null
+}
+
+{
+  "mode": "mock",
+  "fixture": "paris-long",
+  "manifest": {
+    "schemaVersion": 1,
+    "evaluatorVersion": "offline-1",
+    "scenario": "default",
+    "mode": "mock",
+    "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+    "productTestCount": 538,
+    "model": "gpt-6.2-sol",
+    "reasoningRequest": {
+      "kind": "omitted"
+    },
+    "promptHashes": {
+      "generate": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175",
+      "repair": "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+    },
+    "inputSha256": "321c95218eecb4c647334ffa47f1d5b5ae8b80c47bd801ee9efcf78e34ebfc1b",
+    "tools": {
+      "type": "web_search",
+      "generate": "required",
+      "repair": "auto"
+    },
+    "maxOutputTokens": 64000,
+    "timeoutMs": 600000,
+    "maxCalls": 2,
+    "maxRetries": 0,
+    "externalApiCalls": 0,
+    "database": "in_memory_only",
+    "accountAvailability": "not_executed"
+  },
+  "synthetic": true,
+  "offlineElapsedMs": 803,
+  "historical": null,
+  "generateQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 14,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 0,
+      "dinner": 0
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2027-02-01",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-02",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-03",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-04",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-05",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-06",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-07",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-08",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-09",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-10",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-11",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-12",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-13",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-02-14",
+            "visits": 1,
+            "dwellMinutes": 60
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "adapterReplay": null,
+  "verification": null,
+  "unexecuted": {
+    "status": "not_executed",
+    "evidence": "assessor uses synthetic review issue; no real hours/routes"
+  },
+  "error": null
+}
+
+{
+  "mode": "mock",
+  "fixture": "nature",
+  "manifest": {
+    "schemaVersion": 1,
+    "evaluatorVersion": "offline-1",
+    "scenario": "default",
+    "mode": "mock",
+    "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+    "productTestCount": 538,
+    "model": "gpt-6.2-sol",
+    "reasoningRequest": {
+      "kind": "omitted"
+    },
+    "promptHashes": {
+      "generate": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175",
+      "repair": "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+    },
+    "inputSha256": "f20503161d07bcec4791bd8abf802a3ea5b6a156b663896e5da6aa12c8f31912",
+    "tools": {
+      "type": "web_search",
+      "generate": "required",
+      "repair": "auto"
+    },
+    "maxOutputTokens": 64000,
+    "timeoutMs": 600000,
+    "maxCalls": 2,
+    "maxRetries": 0,
+    "externalApiCalls": 0,
+    "database": "in_memory_only",
+    "accountAvailability": "not_executed"
+  },
+  "synthetic": true,
+  "offlineElapsedMs": 592,
+  "historical": null,
+  "generateQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 2,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 0,
+      "dinner": 0
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2027-01-03",
+            "visits": 1,
+            "dwellMinutes": 60
+          },
+          {
+            "date": "2027-01-04",
+            "visits": 1,
+            "dwellMinutes": 60
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "adapterReplay": null,
+  "verification": null,
+  "unexecuted": {
+    "status": "not_executed",
+    "evidence": "assessor uses synthetic review issue; no real hours/routes"
+  },
+  "error": null
+}
+
+{
+  "mode": "mock",
+  "fixture": "reserved",
+  "manifest": {
+    "schemaVersion": 1,
+    "evaluatorVersion": "offline-1",
+    "scenario": "default",
+    "mode": "mock",
+    "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+    "productTestCount": 538,
+    "model": "gpt-6.2-sol",
+    "reasoningRequest": {
+      "kind": "omitted"
+    },
+    "promptHashes": {
+      "generate": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175",
+      "repair": "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+    },
+    "inputSha256": "d620c77f157d4714fa0fd95066e6d7bd059a319b6ec914018f91ccefe719e73a",
+    "tools": {
+      "type": "web_search",
+      "generate": "required",
+      "repair": "auto"
+    },
+    "maxOutputTokens": 64000,
+    "timeoutMs": 600000,
+    "maxCalls": 2,
+    "maxRetries": 0,
+    "externalApiCalls": 0,
+    "database": "in_memory_only",
+    "accountAvailability": "not_executed"
+  },
+  "synthetic": true,
+  "offlineElapsedMs": 439,
+  "historical": null,
+  "generateQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "pass",
+      "evidence": [
+        {
+          "name": "예약공원",
+          "present": true
+        }
+      ]
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "fixed": {
+      "status": "pass",
+      "evidence": [
+        {
+          "name": "예약공원",
+          "date": "2027-01-03",
+          "time": "14:00",
+          "met": true
+        }
+      ]
+    },
+    "visits": 1,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 0,
+      "dinner": 0
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2027-01-03",
+            "visits": 1,
+            "dwellMinutes": 60
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "adapterReplay": null,
+  "verification": null,
+  "unexecuted": {
+    "status": "not_executed",
+    "evidence": "assessor uses synthetic review issue; no real hours/routes"
+  },
+  "error": null
+}
+
+{
+  "mode": "recorded",
+  "fixture": "historical-ff003678",
+  "manifest": {
+    "schemaVersion": 1,
+    "evaluatorVersion": "offline-1",
+    "scenario": "default",
+    "mode": "recorded",
+    "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+    "productTestCount": 538,
+    "model": "gpt-6.2-sol",
+    "reasoningRequest": {
+      "kind": "omitted"
+    },
+    "promptHashes": {
+      "generate": "ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91",
+      "repair": "ad991e15b3babc5991828d45332fa102a94795aac7b9ef082b7e8e790af64693"
+    },
+    "inputSha256": "33a9e2eaade6f6ee9938cd0e45d5d3f107b1956dd75858a369edb2a488f184c2",
+    "tools": {
+      "type": "web_search",
+      "generate": "required",
+      "repair": "auto"
+    },
+    "maxOutputTokens": 64000,
+    "timeoutMs": 600000,
+    "maxCalls": 2,
+    "maxRetries": 0,
+    "externalApiCalls": 0,
+    "database": "in_memory_only",
+    "accountAvailability": "not_executed"
+  },
+  "synthetic": false,
+  "offlineElapsedMs": 482,
+  "historical": {
+    "durationMs": 501078,
+    "calls": [
+      {
+        "pass": "generate",
+        "elapsedMs": 274444,
+        "model": "gpt-6.2-sol",
+        "usage": {
+          "input_tokens": 86686,
+          "input_tokens_details": {
+            "cache_write_tokens": 8847,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 8847
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 6121,
+          "output_tokens_details": {
+            "reasoning_tokens": 2800
+          },
+          "total_tokens": 92807
+        }
+      },
+      {
+        "pass": "repair",
+        "elapsedMs": 220745,
+        "model": "gpt-6.2-sol",
+        "usage": {
+          "input_tokens": 98138,
+          "input_tokens_details": {
+            "cache_write_tokens": 39000,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 39000
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 6315,
+          "output_tokens_details": {
+            "reasoning_tokens": 2427
+          },
+          "total_tokens": 104453
+        }
+      }
+    ],
+    "usage": {
+      "input_tokens": 184824,
+      "output_tokens": 12436,
+      "total_tokens": 197260,
+      "cached_tokens": 0,
+      "reasoning_tokens": 5227,
+      "cache_write_tokens": 47847
+    },
+    "apiCounts": {
+      "openAi": 2,
+      "web": 23,
+      "places": 24,
+      "routes": 17,
+      "routeValidations": 28
+    },
+    "outcome": {
+      "event": "replay.completed",
+      "status": "unavailable",
+      "failureReason": "invalid_output"
+    },
+    "gate": [
+      {
+        "status": "completed",
+        "passed": false,
+        "issues": [
+          {
+            "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+            "severity": "error",
+            "date": "2026-11-04",
+            "visitIndex": 5
+          },
+          {
+            "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+            "severity": "error",
+            "date": "2026-11-06",
+            "visitIndex": 0
+          },
+          {
+            "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+            "severity": "error",
+            "date": "2026-11-06",
+            "visitIndex": 5
+          },
+          {
+            "issue": "UNJUSTIFIED_PLACE_REPLACEMENT",
+            "severity": "error",
+            "date": "2026-11-07",
+            "visitIndex": 2
+          }
+        ]
+      }
+    ],
+    "repairAssessmentStatus": [
+      {
+        "status": "not_executed",
+        "reason": "correction_gate_failed"
+      }
+    ],
+    "assessmentCounts": [
+      {
+        "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+        "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 2,
+        "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+        "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+        "unknown:OPENING_HOURS_UNKNOWN": 2,
+        "error:PLACE_MATCH_FAILED": 5,
+        "error:MISSING_MEAL": 2,
+        "unknown:ROUTE_UNKNOWN": 8,
+        "error:INSUFFICIENT_TRAVEL_TIME": 5
+      },
+      {
+        "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+        "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 2,
+        "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+        "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+        "unknown:OPENING_HOURS_UNKNOWN": 2,
+        "error:PLACE_MATCH_FAILED": 5,
+        "error:MISSING_MEAL": 2,
+        "unknown:ROUTE_UNKNOWN": 8,
+        "error:INSUFFICIENT_TRAVEL_TIME": 4
+      }
+    ],
+    "correctionComparison": [
+      {
+        "comparisonStatus": "not_executed",
+        "newErrorsKnown": false,
+        "original": [
+          {
+            "issue": {
+              "issue": "PLACE_MATCH_FAILED",
+              "severity": "error",
+              "evidence": {
+                "reason": "not_found",
+                "placeName": "베이터우 지열곡 (地熱谷)"
+              },
+              "date": "2026-11-04",
+              "visitIndex": 3
+            },
+            "status": "unverified",
+            "visitId": "visit-7"
+          },
+          {
+            "issue": {
+              "issue": "PLACE_MATCH_FAILED",
+              "severity": "error",
+              "evidence": {
+                "reason": "not_found",
+                "placeName": "베이터우 공원 (北投公園)"
+              },
+              "date": "2026-11-04",
+              "visitIndex": 4
+            },
+            "status": "unverified",
+            "visitId": "visit-8"
+          },
+          {
+            "issue": {
+              "issue": "MISSING_MEAL",
+              "severity": "error",
+              "date": "2026-11-05",
+              "evidence": {
+                "mealType": "dinner",
+                "basis": "full_interior_day"
+              }
+            },
+            "status": "unverified",
+            "visitId": null
+          },
+          {
+            "issue": {
+              "issue": "PLACE_MATCH_FAILED",
+              "severity": "error",
+              "evidence": {
+                "reason": "not_found",
+                "placeName": "바이사완 해변 (白沙灣)"
+              },
+              "date": "2026-11-06",
+              "visitIndex": 0
+            },
+            "status": "unverified",
+            "visitId": "visit-16"
+          },
+          {
+            "issue": {
+              "issue": "PLACE_MATCH_FAILED",
+              "severity": "error",
+              "evidence": {
+                "reason": "not_found",
+                "placeName": "웨난샤오잔 (越南小棧)"
+              },
+              "date": "2026-11-06",
+              "visitIndex": 2
+            },
+            "status": "unverified",
+            "visitId": "visit-18"
+          },
+          {
+            "issue": {
+              "issue": "PLACE_MATCH_FAILED",
+              "severity": "error",
+              "evidence": {
+                "reason": "not_found",
+                "placeName": "단수이 홍마오청 (淡水紅毛城)"
+              },
+              "date": "2026-11-06",
+              "visitIndex": 3
+            },
+            "status": "unverified",
+            "visitId": "visit-19"
+          },
+          {
+            "issue": {
+              "issue": "MISSING_MEAL",
+              "severity": "error",
+              "date": "2026-11-06",
+              "evidence": {
+                "mealType": "lunch",
+                "basis": "full_interior_day"
+              }
+            },
+            "status": "unverified",
+            "visitId": null
+          },
+          {
+            "issue": {
+              "date": "2026-11-04",
+              "visitIndex": 1,
+              "evidence": {
+                "origin": {
+                  "googlePlaceId": "ChIJNehVjGSyQjQRiHAgVTN2Gdk",
+                  "name": "칭티엔강 대초원",
+                  "displayNameLanguageCode": "ko",
+                  "types": [
+                    "hiking_area",
+                    "scenic_spot",
+                    "sports_activity_location",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "246",
+                      "shortText": "246",
+                      "types": [
+                        "street_number"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "Lane 101, Jingshan Road",
+                      "shortText": "Lane 101, Jingshan Rd",
+                      "types": [
+                        "route"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Jingshan Village",
+                      "shortText": "Jingshan Village",
+                      "types": [
+                        "administrative_area_level_3",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Shilin District",
+                      "shortText": "Shilin District",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Taipei City",
+                      "shortText": "Taipei City",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "111",
+                      "shortText": "111",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "No. 246, Lane 101, Jingshan Rd, Jingshan Village, Shilin District, Taipei City, 대만 111",
+                  "primaryType": "hiking_area",
+                  "latitude": 25.165756,
+                  "longitude": 121.57535079999998,
+                  "regularOpeningHours": {
+                    "openNow": true,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 0,
+                          "minute": 0
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 24시간 영업",
+                      "화요일: 24시간 영업",
+                      "수요일: 24시간 영업",
+                      "목요일: 24시간 영업",
+                      "금요일: 24시간 영업",
+                      "토요일: 24시간 영업",
+                      "일요일: 24시간 영업"
+                    ]
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "destination": {
+                  "googlePlaceId": "ChIJt26f7G6yQjQRIck7x9FJ1PY",
+                  "name": "Lengshuikeng-Qingtiangang Trail",
+                  "displayNameLanguageCode": "en",
+                  "types": [
+                    "hiking_area",
+                    "tourist_attraction",
+                    "sports_activity_location",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "스린 구",
+                      "shortText": "스린 구",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "타이베이",
+                      "shortText": "타이베이",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "111",
+                      "shortText": "111",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "111 대만 타이베이 스린 구",
+                  "primaryType": "hiking_area",
+                  "latitude": 25.165947499999998,
+                  "longitude": 121.5668113,
+                  "regularOpeningHours": {
+                    "openNow": true,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 0,
+                          "minute": 0
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 24시간 영업",
+                      "화요일: 24시간 영업",
+                      "수요일: 24시간 영업",
+                      "목요일: 24시간 영업",
+                      "금요일: 24시간 영업",
+                      "토요일: 24시간 영업",
+                      "일요일: 24시간 영업"
+                    ]
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "gapMinutes": 5,
+                "departureTime": "2026-11-04T02:55:00.000Z",
+                "requestedMode": "public_transit",
+                "originIdentityStatus": "unknown",
+                "destinationIdentityStatus": "unknown",
+                "route": {
+                  "durationMinutes": 11,
+                  "distanceMeters": 2530,
+                  "travelMode": "public_transit",
+                  "isFallback": false
+                },
+                "insufficientMinutes": 6
+              },
+              "issue": "INSUFFICIENT_TRAVEL_TIME",
+              "severity": "error"
+            },
+            "status": "unverified",
+            "visitId": "visit-5"
+          },
+          {
+            "issue": {
+              "date": "2026-11-05",
+              "visitIndex": 1,
+              "evidence": {
+                "origin": {
+                  "googlePlaceId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+                  "name": "예류지질공원",
+                  "displayNameLanguageCode": "ko",
+                  "types": [
+                    "nature_preserve",
+                    "tourist_attraction",
+                    "park",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "167-1號",
+                      "shortText": "167-1號",
+                      "types": [
+                        "street_number"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "港東路",
+                      "shortText": "港東路",
+                      "types": [
+                        "route"
+                      ],
+                      "languageCode": "zh-TW"
+                    },
+                    {
+                      "longText": "Wanli District",
+                      "shortText": "Wanli District",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "New Taipei City",
+                      "shortText": "New Taipei City",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "207",
+                      "shortText": "207",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "207 대만 New Taipei City, Wanli District, 港東路167-1號",
+                  "primaryType": "nature_preserve",
+                  "latitude": 25.210557599999998,
+                  "longitude": 121.69537629999999,
+                  "regularOpeningHours": {
+                    "openNow": false,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 8,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 0,
+                          "hour": 17,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 1,
+                          "hour": 8,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 1,
+                          "hour": 17,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 2,
+                          "hour": 8,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 2,
+                          "hour": 17,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 3,
+                          "hour": 8,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 3,
+                          "hour": 17,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 4,
+                          "hour": 8,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 4,
+                          "hour": 17,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 5,
+                          "hour": 8,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 5,
+                          "hour": 17,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 6,
+                          "hour": 8,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 6,
+                          "hour": 17,
+                          "minute": 0
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 오전 8:00 ~ 오후 5:00",
+                      "화요일: 오전 8:00 ~ 오후 5:00",
+                      "수요일: 오전 8:00 ~ 오후 5:00",
+                      "목요일: 오전 8:00 ~ 오후 5:00",
+                      "금요일: 오전 8:00 ~ 오후 5:00",
+                      "토요일: 오전 8:00 ~ 오후 5:00",
+                      "일요일: 오전 8:00 ~ 오후 5:00"
+                    ],
+                    "nextOpenTime": "2026-12-03T00:00:00Z"
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "destination": {
+                  "googlePlaceId": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+                  "name": "野柳美觀園海鮮餐廳 - 當季嚴選/平價活海鮮",
+                  "displayNameLanguageCode": "zh-TW",
+                  "types": [
+                    "seafood_restaurant",
+                    "restaurant",
+                    "food",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "156號",
+                      "shortText": "156號",
+                      "types": [
+                        "street_number"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "港東路",
+                      "shortText": "港東路",
+                      "types": [
+                        "route"
+                      ],
+                      "languageCode": "zh-TW"
+                    },
+                    {
+                      "longText": "Yehliu",
+                      "shortText": "Yehliu",
+                      "types": [
+                        "neighborhood",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Yeliu Village",
+                      "shortText": "Yeliu Village",
+                      "types": [
+                        "administrative_area_level_3",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Wanli District",
+                      "shortText": "Wanli District",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "New Taipei City",
+                      "shortText": "New Taipei City",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "207",
+                      "shortText": "207",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "207 대만 New Taipei City, Wanli District, Yeliu Village, 港東路156號",
+                  "primaryType": "seafood_restaurant",
+                  "latitude": 25.2050764,
+                  "longitude": 121.6897369,
+                  "regularOpeningHours": {
+                    "openNow": true,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 0,
+                          "hour": 19,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 1,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 1,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 2,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 2,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 3,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 3,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 4,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 4,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 5,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 5,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 6,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 6,
+                          "hour": 19,
+                          "minute": 30
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 오전 10:00 ~ 오후 6:00",
+                      "화요일: 오전 10:00 ~ 오후 6:00",
+                      "수요일: 오전 10:00 ~ 오후 6:00",
+                      "목요일: 오전 10:00 ~ 오후 6:00",
+                      "금요일: 오전 10:00 ~ 오후 6:00",
+                      "토요일: 오전 10:00 ~ 오후 7:30",
+                      "일요일: 오전 10:00 ~ 오후 7:30"
+                    ],
+                    "nextCloseTime": "2026-12-02T10:00:00Z"
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "gapMinutes": 15,
+                "departureTime": "2026-11-05T03:15:00.000Z",
+                "requestedMode": "public_transit",
+                "originIdentityStatus": "confirmed",
+                "destinationIdentityStatus": "confirmed",
+                "route": {
+                  "durationMinutes": 19,
+                  "distanceMeters": 1219,
+                  "travelMode": "public_transit",
+                  "isFallback": false
+                },
+                "insufficientMinutes": 4
+              },
+              "issue": "INSUFFICIENT_TRAVEL_TIME",
+              "severity": "error"
+            },
+            "status": "unverified",
+            "visitId": "visit-11"
+          },
+          {
+            "issue": {
+              "date": "2026-11-05",
+              "visitIndex": 2,
+              "evidence": {
+                "origin": {
+                  "googlePlaceId": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+                  "name": "野柳美觀園海鮮餐廳 - 當季嚴選/平價活海鮮",
+                  "displayNameLanguageCode": "zh-TW",
+                  "types": [
+                    "seafood_restaurant",
+                    "restaurant",
+                    "food",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "156號",
+                      "shortText": "156號",
+                      "types": [
+                        "street_number"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "港東路",
+                      "shortText": "港東路",
+                      "types": [
+                        "route"
+                      ],
+                      "languageCode": "zh-TW"
+                    },
+                    {
+                      "longText": "Yehliu",
+                      "shortText": "Yehliu",
+                      "types": [
+                        "neighborhood",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Yeliu Village",
+                      "shortText": "Yeliu Village",
+                      "types": [
+                        "administrative_area_level_3",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Wanli District",
+                      "shortText": "Wanli District",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "New Taipei City",
+                      "shortText": "New Taipei City",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "207",
+                      "shortText": "207",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "207 대만 New Taipei City, Wanli District, Yeliu Village, 港東路156號",
+                  "primaryType": "seafood_restaurant",
+                  "latitude": 25.2050764,
+                  "longitude": 121.6897369,
+                  "regularOpeningHours": {
+                    "openNow": true,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 0,
+                          "hour": 19,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 1,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 1,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 2,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 2,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 3,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 3,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 4,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 4,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 5,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 5,
+                          "hour": 18,
+                          "minute": 0
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 6,
+                          "hour": 10,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 6,
+                          "hour": 19,
+                          "minute": 30
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 오전 10:00 ~ 오후 6:00",
+                      "화요일: 오전 10:00 ~ 오후 6:00",
+                      "수요일: 오전 10:00 ~ 오후 6:00",
+                      "목요일: 오전 10:00 ~ 오후 6:00",
+                      "금요일: 오전 10:00 ~ 오후 6:00",
+                      "토요일: 오전 10:00 ~ 오후 7:30",
+                      "일요일: 오전 10:00 ~ 오후 7:30"
+                    ],
+                    "nextCloseTime": "2026-12-02T10:00:00Z"
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "destination": {
+                  "googlePlaceId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+                  "name": "스펀폭포",
+                  "displayNameLanguageCode": "ko",
+                  "types": [
+                    "tourist_attraction",
+                    "scenic_spot",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "136號",
+                      "shortText": "136號",
+                      "types": [
+                        "street_number"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "南山坪",
+                      "shortText": "南山坪",
+                      "types": [
+                        "route"
+                      ],
+                      "languageCode": "und"
+                    },
+                    {
+                      "longText": "Nanshan Village",
+                      "shortText": "Nanshan Village",
+                      "types": [
+                        "administrative_area_level_3",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Pingxi District",
+                      "shortText": "Pingxi District",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "New Taipei City",
+                      "shortText": "New Taipei City",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "226",
+                      "shortText": "226",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "No. 136號, 南山坪, Nanshan Village, Pingxi District, New Taipei City, 대만 226",
+                  "primaryType": "tourist_attraction",
+                  "latitude": 25.048960899999997,
+                  "longitude": 121.78745079999999,
+                  "regularOpeningHours": {
+                    "openNow": false,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 9,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 0,
+                          "hour": 16,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 1,
+                          "hour": 9,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 1,
+                          "hour": 16,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 2,
+                          "hour": 9,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 2,
+                          "hour": 16,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 3,
+                          "hour": 9,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 3,
+                          "hour": 16,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 4,
+                          "hour": 9,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 4,
+                          "hour": 16,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 5,
+                          "hour": 9,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 5,
+                          "hour": 16,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 6,
+                          "hour": 9,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 6,
+                          "hour": 16,
+                          "minute": 30
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 오전 9:00 ~ 오후 4:30",
+                      "화요일: 오전 9:00 ~ 오후 4:30",
+                      "수요일: 오전 9:00 ~ 오후 4:30",
+                      "목요일: 오전 9:00 ~ 오후 4:30",
+                      "금요일: 오전 9:00 ~ 오후 4:30",
+                      "토요일: 오전 9:00 ~ 오후 4:30",
+                      "일요일: 오전 9:00 ~ 오후 4:30"
+                    ],
+                    "nextOpenTime": "2026-12-03T01:00:00Z"
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "gapMinutes": 130,
+                "departureTime": "2026-11-05T04:20:00.000Z",
+                "requestedMode": "public_transit",
+                "originIdentityStatus": "confirmed",
+                "destinationIdentityStatus": "confirmed",
+                "route": {
+                  "durationMinutes": 145,
+                  "distanceMeters": 37842,
+                  "travelMode": "public_transit",
+                  "isFallback": false
+                },
+                "insufficientMinutes": 15
+              },
+              "issue": "INSUFFICIENT_TRAVEL_TIME",
+              "severity": "error"
+            },
+            "status": "unverified",
+            "visitId": "visit-12"
+          },
+          {
+            "issue": {
+              "date": "2026-11-06",
+              "visitIndex": 5,
+              "evidence": {
+                "origin": {
+                  "googlePlaceId": "ChIJqUTyg626QjQRlk_ed2u4Ens",
+                  "name": "위런마터우 전망대",
+                  "displayNameLanguageCode": "ko",
+                  "types": [
+                    "observation_deck",
+                    "tourist_attraction",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "199號",
+                      "shortText": "199號",
+                      "types": [
+                        "street_number"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "Guanhai Road",
+                      "shortText": "Guanhai Rd",
+                      "types": [
+                        "route"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Shalun Village",
+                      "shortText": "Shalun Village",
+                      "types": [
+                        "administrative_area_level_3",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Tamsui District",
+                      "shortText": "Tamsui District",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "New Taipei City",
+                      "shortText": "New Taipei City",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "251",
+                      "shortText": "251",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "No. 199號, Guanhai Rd, Shalun Village, Tamsui District, New Taipei City, 대만 251",
+                  "primaryType": "observation_deck",
+                  "latitude": 25.182054599999997,
+                  "longitude": 121.41174029999998,
+                  "regularOpeningHours": {
+                    "openNow": true,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 0,
+                          "minute": 0
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 24시간 영업",
+                      "화요일: 24시간 영업",
+                      "수요일: 24시간 영업",
+                      "목요일: 24시간 영업",
+                      "금요일: 24시간 영업",
+                      "토요일: 24시간 영업",
+                      "일요일: 24시간 영업"
+                    ]
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "destination": {
+                  "googlePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+                  "name": "Dark Palace Taiwanese Gourmet",
+                  "displayNameLanguageCode": "en",
+                  "types": [
+                    "taiwanese_restaurant",
+                    "chinese_restaurant",
+                    "restaurant",
+                    "food",
+                    "point_of_interest",
+                    "establishment"
+                  ],
+                  "addressComponents": [
+                    {
+                      "longText": "11-10號",
+                      "shortText": "11-10號",
+                      "types": [
+                        "street_number"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "Zhongzheng Road",
+                      "shortText": "Zhongzheng Rd",
+                      "types": [
+                        "route"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Caodong Village",
+                      "shortText": "Caodong Village",
+                      "types": [
+                        "administrative_area_level_3",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "Tamsui District",
+                      "shortText": "Tamsui District",
+                      "types": [
+                        "administrative_area_level_2",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "New Taipei City",
+                      "shortText": "New Taipei City",
+                      "types": [
+                        "administrative_area_level_1",
+                        "political"
+                      ],
+                      "languageCode": "en"
+                    },
+                    {
+                      "longText": "대만",
+                      "shortText": "TW",
+                      "types": [
+                        "country",
+                        "political"
+                      ],
+                      "languageCode": "ko"
+                    },
+                    {
+                      "longText": "251",
+                      "shortText": "251",
+                      "types": [
+                        "postal_code"
+                      ],
+                      "languageCode": "ko"
+                    }
+                  ],
+                  "countryCode": "TW",
+                  "address": "No. 11-10號, Zhongzheng Rd, Caodong Village, Tamsui District, New Taipei City, 대만 251",
+                  "primaryType": "taiwanese_restaurant",
+                  "latitude": 25.1691959,
+                  "longitude": 121.4432845,
+                  "regularOpeningHours": {
+                    "openNow": true,
+                    "periods": [
+                      {
+                        "open": {
+                          "day": 0,
+                          "hour": 11,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 0,
+                          "hour": 20,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 1,
+                          "hour": 11,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 1,
+                          "hour": 20,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 2,
+                          "hour": 11,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 2,
+                          "hour": 20,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 3,
+                          "hour": 11,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 3,
+                          "hour": 20,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 4,
+                          "hour": 11,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 4,
+                          "hour": 20,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 5,
+                          "hour": 11,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 5,
+                          "hour": 20,
+                          "minute": 30
+                        }
+                      },
+                      {
+                        "open": {
+                          "day": 6,
+                          "hour": 11,
+                          "minute": 0
+                        },
+                        "close": {
+                          "day": 6,
+                          "hour": 20,
+                          "minute": 30
+                        }
+                      }
+                    ],
+                    "weekdayDescriptions": [
+                      "월요일: 오전 11:00 ~ 오후 8:30",
+                      "화요일: 오전 11:00 ~ 오후 8:30",
+                      "수요일: 오전 11:00 ~ 오후 8:30",
+                      "목요일: 오전 11:00 ~ 오후 8:30",
+                      "금요일: 오전 11:00 ~ 오후 8:30",
+                      "토요일: 오전 11:00 ~ 오후 8:30",
+                      "일요일: 오전 11:00 ~ 오후 8:30"
+                    ],
+                    "nextCloseTime": "2026-12-02T12:30:00Z"
+                  },
+                  "utcOffsetMinutes": 480
+                },
+                "gapMinutes": 30,
+                "departureTime": "2026-11-06T09:25:00.000Z",
+                "requestedMode": "public_transit",
+                "originIdentityStatus": "unknown",
+                "destinationIdentityStatus": "unknown",
+                "route": {
+                  "durationMinutes": 32,
+                  "distanceMeters": 5477,
+                  "travelMode": "public_transit",
+                  "isFallback": false
+                },
+                "insufficientMinutes": 2
+              },
+              "issue": "INSUFFICIENT_TRAVEL_TIME",
+              "severity": "error"
+            },
+            "status": "unverified",
+            "visitId": "visit-21"
+          }
+        ],
+        "newErrors": []
+      }
+    ]
+  },
+  "generateQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "pass",
+      "evidence": [
+        {
+          "group": [
+            "野柳",
+            "十分",
+            "九份"
+          ],
+          "met": true
+        }
+      ]
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 24,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 5,
+      "dinner": 4
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2026-11-03",
+            "visits": 3,
+            "dwellMinutes": 150
+          },
+          {
+            "date": "2026-11-04",
+            "visits": 6,
+            "dwellMinutes": 325
+          },
+          {
+            "date": "2026-11-05",
+            "visits": 6,
+            "dwellMinutes": 320
+          },
+          {
+            "date": "2026-11-06",
+            "visits": 6,
+            "dwellMinutes": 360
+          },
+          {
+            "date": "2026-11-07",
+            "visits": 3,
+            "dwellMinutes": 190
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "repairQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 24,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 5,
+      "dinner": 4
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2026-11-03",
+            "visits": 3,
+            "dwellMinutes": 145
+          },
+          {
+            "date": "2026-11-04",
+            "visits": 6,
+            "dwellMinutes": 335
+          },
+          {
+            "date": "2026-11-05",
+            "visits": 6,
+            "dwellMinutes": 345
+          },
+          {
+            "date": "2026-11-06",
+            "visits": 6,
+            "dwellMinutes": 360
+          },
+          {
+            "date": "2026-11-07",
+            "visits": 3,
+            "dwellMinutes": 195
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "adapterReplay": {
+    "status": "not_executed",
+    "scope": "current adapter with exact SDK request lookup and recorded assessment ports; NOT fresh physical/full pipeline validation",
+    "requestsAttempted": 2,
+    "exactResponsesUsed": 1,
+    "fixtureMiss": {
+      "kind": "openai",
+      "pass": "repair",
+      "reason": "fixture_miss: openai"
+    },
+    "error": "AiPlannerError: AI planner failed: invalid_output"
+  },
+  "currentResolvedEvaluation": {
+    "status": "not_executed",
+    "evidence": "Repair gate failed; not reported as zero errors"
+  },
+  "candidateReplay": [
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "아종면선 (阿宗麵線)",
+        "regionName": "타이베이시 완화구",
+        "startTime": "15:15",
+        "durationMinutes": 25,
+        "description": "가쓰오 향이 나는 걸쭉한 국물에 가는 면과 곱창을 담아 내는 시먼딩의 오래된 면선집입니다. ([travel.taipei](https://www.travel.taipei/ja/gourmet/details/833?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJQXy1aAmpQjQR7UZhdHZCnLE",
+      "currentId": "ChIJQXy1aAmpQjQR7UZhdHZCnLE",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "다다오청 부두 (大稻埕碼頭)",
+        "regionName": "타이베이시 다퉁구",
+        "startTime": "16:25",
+        "durationMinutes": 60,
+        "description": "옛 무역항이 자리했던 단수이강 물가를 걸으며 해 질 무렵의 강과 건너편 풍경을 감상합니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/426?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJjwmcuxapQjQRaGbAGVvpprs",
+      "currentId": "ChIJjwmcuxapQjQRaGbAGVvpprs",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "닝샤 야시장 (寧夏觀光夜市)",
+        "regionName": "타이베이시 다퉁구",
+        "startTime": "18:00",
+        "durationMinutes": 65,
+        "description": "굴전과 토란볼처럼 대만 야시장을 대표하는 음식을 여러 노점에서 골라 저녁으로 맛봅니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/1689?utm_source=openai))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJxUXPVmupQjQRtBB6oj-S5qI",
+      "currentId": "ChIJxUXPVmupQjQRtBB6oj-S5qI",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "칭톈강 초원 (擎天崗草原)",
+        "regionName": "타이베이시 스린구",
+        "startTime": "09:50",
+        "durationMinutes": 65,
+        "description": "양밍산의 완만한 초원길을 걸으며 굽이치는 풀밭과 산등성이를 바라봅니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/en/sglarticle/trail-classification-system?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJNehVjGSyQjQRiHAgVTN2Gdk",
+      "currentId": "ChIJNehVjGSyQjQRiHAgVTN2Gdk",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "렁칭 산책로 (冷擎步道)",
+        "regionName": "타이베이시 스린구",
+        "startTime": "11:00",
+        "durationMinutes": 65,
+        "description": "초원에서 숲으로 풍경이 바뀌는 산책로로, 지신룬 전망대와 징산 현수교를 지나 렁수이컹에 닿습니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/en/sglarticle/trail-classification-system?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJt26f7G6yQjQRIck7x9FJ1PY",
+      "currentId": "ChIJt26f7G6yQjQRIck7x9FJ1PY",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "쑹주위안 (松竹園)",
+        "regionName": "타이베이시 스린구",
+        "startTime": "13:00",
+        "durationMinutes": 55,
+        "description": "토종닭 요리와 인근에서 기른 산채, 손으로 빚은 작은 찐빵이 차려지는 양밍산의 향토 식당입니다. ([28616261.com.tw](https://www.28616261.com.tw/about-songzhuyuan/?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJx9woppGtQjQRicnTas_LX-w",
+      "currentId": "ChIJx9woppGtQjQRicnTas_LX-w",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "베이터우 지열곡 (地熱谷)",
+        "regionName": "타이베이시 베이터우구",
+        "startTime": "15:40",
+        "durationMinutes": 40,
+        "description": "유황 온천수 위로 하얀 수증기가 피어오르는 골짜기를 물가의 관람로에서 바라봅니다. ([gvrb.com.tw](https://www.gvrb.com.tw/tourist_attraction/?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": null,
+      "currentId": null,
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "베이터우 공원 (北投公園)",
+        "regionName": "타이베이시 베이터우구",
+        "startTime": "16:30",
+        "durationMinutes": 50,
+        "description": "베이터우 개울을 따라 난 길에서 온천 마을의 녹음과 물가의 풍경을 즐깁니다. ([www-ws.gov.taipei](https://www-ws.gov.taipei/001/Upload/public/Attachment/141917112287.pdf?utm_source=openai#page=20))",
+        "mealType": null
+      },
+      "recordedId": null,
+      "currentId": null,
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "만라이 온천라멘 (滿來溫泉拉麵)",
+        "regionName": "타이베이시 베이터우구",
+        "startTime": "17:45",
+        "durationMinutes": 50,
+        "description": "목재로 꾸민 오래된 식당에서 베이터우식 온천 라멘을 맛봅니다. ([friendlystore.taipei](https://friendlystore.taipei/store/tw/pg1/3/company/8766?utm_source=openai))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJAcyPG0OuQjQReSznOjkRxx0",
+      "currentId": "ChIJAzYuPUWuQjQRTlPsow9JKf0",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "예류 지질공원 (野柳地質公園)",
+        "regionName": "신베이시 완리구",
+        "startTime": "09:45",
+        "durationMinutes": 90,
+        "description": "바람과 파도가 깎아 만든 여왕머리 바위와 버섯바위가 바다를 배경으로 펼쳐집니다. ([ylgeopark.org.tw](https://www.ylgeopark.org.tw/Content/images/VisitInformationView/DigitalResources/Brochure/%E9%87%8E%E6%9F%B3%E5%9C%B0%E8%B3%AA%E5%85%AC%E5%9C%92%E7%B0%A1%E4%BB%8BDM%28%E8%8B%B1%E6%96%87%29.pdf?utm_source=openai#page=1))",
+        "mealType": null
+      },
+      "recordedId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "currentId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "메이관위안 해산물 식당 (美觀園海鮮餐廳)",
+        "regionName": "신베이시 완리구",
+        "startTime": "11:30",
+        "durationMinutes": 50,
+        "description": "예류의 오래된 해산물 식당으로, 생강을 곁들인 한치와 김을 넣은 잔생선 수프가 이 지역의 맛을 보여줍니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206170?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "currentId": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "스펀 폭포 (十分瀑布)",
+        "regionName": "신베이시 핑시구",
+        "startTime": "14:30",
+        "durationMinutes": 65,
+        "description": "지룽강 물줄기가 넓은 바위턱에서 물의 장막처럼 떨어지는 모습을 여러 전망대에서 감상합니다. ([newtaipei.travel](https://newtaipei.travel/en/attractions/detail/111592?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "currentId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "스펀 옛거리 (十分老街)",
+        "regionName": "신베이시 핑시구",
+        "startTime": "16:00",
+        "durationMinutes": 35,
+        "description": "가게 사이로 철길이 이어지는 옛 탄광 마을로, 선로 바깥 골목에서 천등 가게와 기찻길 풍경을 둘러봅니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111590?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "currentId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "지우펀 옛거리 (九份老街)",
+        "regionName": "신베이시 루이팡구",
+        "startTime": "17:55",
+        "durationMinutes": 45,
+        "description": "산비탈을 따라 이어진 계단 골목과 찻집에 붉은 등불이 켜진 저녁 풍경을 즐깁니다. ([newtaipei.travel](https://newtaipei.travel/en/shop/business-district?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "currentId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "스미뎬 (食謎店)",
+        "regionName": "신베이시 루이팡구",
+        "startTime": "18:45",
+        "durationMinutes": 35,
+        "description": "따끈한 대나무통밥과 취두부로 지우펀 골목의 소박한 저녁을 맛봅니다. ([shop4186.noon360.com](https://shop4186.noon360.com/mainssl/modules/MySpace/index.php?utm_source=openai))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJ6cX04hdFXTQR6gomVPXsy5g",
+      "currentId": "ChIJ6cX04hdFXTQR6gomVPXsy5g",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "바이사완 해변 (白沙灣)",
+        "regionName": "신베이시 스먼구",
+        "startTime": "10:10",
+        "durationMinutes": 55,
+        "description": "두 곶 사이에 초승달 모양으로 펼쳐진 백사장을 따라 걸으며 대만 북해안의 탁 트인 바다를 바라봅니다. ([northguan-nsa.gov.tw](https://www.northguan-nsa.gov.tw/common/down.ashx?Lang=2&SNo=10004017&utm_source=openai#page=1))",
+        "mealType": null
+      },
+      "recordedId": null,
+      "currentId": null,
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "린산비 해안 산책로 (麟山鼻步道)",
+        "regionName": "신베이시 스먼구",
+        "startTime": "11:20",
+        "durationMinutes": 65,
+        "description": "나무 데크를 따라 걸으며 계절풍에 깎인 안산암과 곶 너머로 펼쳐지는 바다를 감상합니다. ([northguan-nsa.gov.tw](https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=2&SNo=04006066&utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJJa7chrKrQjQR2GI4GGWVdjg",
+      "currentId": "ChIJJa7chrKrQjQR2GI4GGWVdjg",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "웨난샤오잔 (越南小棧)",
+        "regionName": "신베이시 싼즈구",
+        "startTime": "13:10",
+        "durationMinutes": 55,
+        "description": "첸수이완 인근의 식당에서 베트남식 쌀국수와 바삭한 새우전을 맛봅니다. ([openrice.com](https://www.openrice.com/zh/newtaipei-keelung/r-%E8%B6%8A%E5%8D%97%E5%B0%8F%E6%A3%A7-%E4%B8%89%E8%8A%9D%E5%8D%80-%E8%B6%8A%E5%8D%97%E8%8F%9C-%E5%85%B6%E4%BB%96%E5%B0%8F%E5%90%83-r30371?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": null,
+      "currentId": null,
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "단수이 홍마오청 (淡水紅毛城)",
+        "regionName": "신베이시 단수이구",
+        "startTime": "14:55",
+        "durationMinutes": 55,
+        "description": "붉은 벽돌 요새가 선 언덕에서 단수이강 하구와 맞은편 관인산을 내려다봅니다. ([newtaipei.travel](https://newtaipei.travel/en/attractions/detail/111530?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": null,
+      "currentId": null,
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "단수이 위런마터우 (淡水漁人碼頭)",
+        "regionName": "신베이시 단수이구",
+        "startTime": "16:15",
+        "durationMinutes": 70,
+        "description": "어항의 나무 데크를 따라 걸으며 흰 돛을 닮은 다리와 해 질 무렵의 하구를 바라봅니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/Attractions/Detail/109659?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJqUTyg626QjQRlk_ed2u4Ens",
+      "currentId": "ChIJqUTyg626QjQRlk_ed2u4Ens",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "헤이뎬판뎬 창스점 (黑殿飯店 創始店)",
+        "regionName": "신베이시 단수이구",
+        "startTime": "17:55",
+        "durationMinutes": 60,
+        "description": "두툼하게 튀긴 돼지갈비에 절인 채소와 두부를 곁들이는 단수이의 오래된 배골밥집입니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/207155?utm_source=openai))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "currentId": "ChIJp8_h80ilQjQRPPqVtqEu46w",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "다후 공원 (大湖公園)",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "10:00",
+        "durationMinutes": 75,
+        "description": "산자락을 비추는 호수와 아치형 다리를 바라보며 물가 산책로를 천천히 걷습니다. ([travel.taipei](https://www.travel.taipei/file/4050/?utm_source=openai#page=15))",
+        "mealType": null
+      },
+      "recordedId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "currentId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "다거우시 생태치수공원 (大溝溪生態治水園區)",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "11:40",
+        "durationMinutes": 65,
+        "description": "풀밭과 습지 사이로 흐르는 개울을 따라 걸으며 호숫가와는 다른 물길 풍경을 만납니다. ([travel.taipei](https://travel.taipei/zh-tw/attraction/details/2269?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "currentId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "라오산둥 우육면 (老山東牛肉家常麵店)",
+        "regionName": "타이베이시 완화구",
+        "startTime": "14:00",
+        "durationMinutes": 50,
+        "description": "소뼈와 향신료를 넣어 오래 끓인 국물에 두툼한 수제 면을 담아 내는 시먼딩의 우육면집입니다. ([guide.michelin.com](https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/lao-shan-dong-homemade-noodles?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJubVE0QypQjQR_SbZicsVSxA",
+      "currentId": "ChIJsSC8HAmpQjQR7uCNzzunDRw",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    }
+  ],
+  "routeEvidence": [
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "origin": "ChIJWfpeOoOaezUR1L5cy5agS40",
+      "destination": "ChIJQXy1aAmpQjQR7UZhdHZCnLE",
+      "departureTime": "2026-11-03T01:00:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 375,
+      "route": null,
+      "insufficientMinutes": null,
+      "verification": "unknown"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 1,
+      "origin": "ChIJQXy1aAmpQjQR7UZhdHZCnLE",
+      "destination": "ChIJjwmcuxapQjQRaGbAGVvpprs",
+      "departureTime": "2026-11-03T07:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 45,
+      "route": {
+        "durationMinutes": 24,
+        "distanceMeters": 2213,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 2,
+      "origin": "ChIJjwmcuxapQjQRaGbAGVvpprs",
+      "destination": "ChIJxUXPVmupQjQRtBB6oj-S5qI",
+      "departureTime": "2026-11-03T09:25:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 35,
+      "route": {
+        "durationMinutes": 15,
+        "distanceMeters": 985,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 1,
+      "origin": "ChIJNehVjGSyQjQRiHAgVTN2Gdk",
+      "destination": "ChIJt26f7G6yQjQRIck7x9FJ1PY",
+      "departureTime": "2026-11-04T02:55:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 5,
+      "route": {
+        "durationMinutes": 11,
+        "distanceMeters": 2530,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 6,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 2,
+      "origin": "ChIJt26f7G6yQjQRIck7x9FJ1PY",
+      "destination": "ChIJx9woppGtQjQRicnTas_LX-w",
+      "departureTime": "2026-11-04T04:05:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 55,
+      "route": {
+        "durationMinutes": 34,
+        "distanceMeters": 6664,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 1,
+      "origin": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "destination": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "departureTime": "2026-11-05T03:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 15,
+      "route": {
+        "durationMinutes": 19,
+        "distanceMeters": 1219,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 4,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 2,
+      "origin": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "destination": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "departureTime": "2026-11-05T04:20:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 130,
+      "route": {
+        "durationMinutes": 145,
+        "distanceMeters": 37842,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 15,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 3,
+      "origin": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "destination": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "departureTime": "2026-11-05T07:35:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 8,
+        "distanceMeters": 566,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 4,
+      "origin": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "destination": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "departureTime": "2026-11-05T08:35:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 80,
+      "route": {
+        "durationMinutes": 70,
+        "distanceMeters": 19627,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 5,
+      "origin": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "destination": "ChIJ6cX04hdFXTQR6gomVPXsy5g",
+      "departureTime": "2026-11-05T10:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 5,
+      "route": {
+        "durationMinutes": 5,
+        "distanceMeters": 295,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 5,
+      "origin": "ChIJqUTyg626QjQRlk_ed2u4Ens",
+      "destination": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "departureTime": "2026-11-06T09:25:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 30,
+      "route": {
+        "durationMinutes": 32,
+        "distanceMeters": 5477,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 2,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 1,
+      "origin": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "destination": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "departureTime": "2026-11-07T03:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 27,
+        "distanceMeters": 1863,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 2,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 2,
+      "origin": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "destination": "ChIJubVE0QypQjQR_SbZicsVSxA",
+      "departureTime": "2026-11-07T04:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 75,
+      "route": {
+        "durationMinutes": 74,
+        "distanceMeters": 15043,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 3,
+      "origin": "ChIJubVE0QypQjQR_SbZicsVSxA",
+      "destination": "ChIJ1RXSYsCfQjQRCbG1qZC2o3A",
+      "departureTime": "2026-11-07T06:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 130,
+      "route": {
+        "durationMinutes": 47,
+        "distanceMeters": 35269,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "origin": "ChIJWfpeOoOaezUR1L5cy5agS40",
+      "destination": "ChIJQXy1aAmpQjQR7UZhdHZCnLE",
+      "departureTime": "2026-11-03T01:00:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 375,
+      "route": null,
+      "insufficientMinutes": null,
+      "verification": "unknown"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 1,
+      "origin": "ChIJQXy1aAmpQjQR7UZhdHZCnLE",
+      "destination": "ChIJjwmcuxapQjQRaGbAGVvpprs",
+      "departureTime": "2026-11-03T07:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 45,
+      "route": {
+        "durationMinutes": 24,
+        "distanceMeters": 2213,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 2,
+      "origin": "ChIJjwmcuxapQjQRaGbAGVvpprs",
+      "destination": "ChIJxUXPVmupQjQRtBB6oj-S5qI",
+      "departureTime": "2026-11-03T09:25:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 35,
+      "route": {
+        "durationMinutes": 15,
+        "distanceMeters": 985,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 1,
+      "origin": "ChIJNehVjGSyQjQRiHAgVTN2Gdk",
+      "destination": "ChIJt26f7G6yQjQRIck7x9FJ1PY",
+      "departureTime": "2026-11-04T02:55:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 5,
+      "route": {
+        "durationMinutes": 11,
+        "distanceMeters": 2530,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 6,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 2,
+      "origin": "ChIJt26f7G6yQjQRIck7x9FJ1PY",
+      "destination": "ChIJx9woppGtQjQRicnTas_LX-w",
+      "departureTime": "2026-11-04T04:05:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 55,
+      "route": {
+        "durationMinutes": 34,
+        "distanceMeters": 6664,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 1,
+      "origin": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "destination": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "departureTime": "2026-11-05T03:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 15,
+      "route": {
+        "durationMinutes": 19,
+        "distanceMeters": 1219,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 4,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 2,
+      "origin": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "destination": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "departureTime": "2026-11-05T04:20:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 130,
+      "route": {
+        "durationMinutes": 145,
+        "distanceMeters": 37842,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 15,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 3,
+      "origin": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "destination": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "departureTime": "2026-11-05T07:35:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 8,
+        "distanceMeters": 566,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 4,
+      "origin": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "destination": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "departureTime": "2026-11-05T08:35:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 80,
+      "route": {
+        "durationMinutes": 70,
+        "distanceMeters": 19627,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 5,
+      "origin": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "destination": "ChIJ6cX04hdFXTQR6gomVPXsy5g",
+      "departureTime": "2026-11-05T10:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 5,
+      "route": {
+        "durationMinutes": 5,
+        "distanceMeters": 295,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 5,
+      "origin": "ChIJqUTyg626QjQRlk_ed2u4Ens",
+      "destination": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "departureTime": "2026-11-06T09:25:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 30,
+      "route": {
+        "durationMinutes": 32,
+        "distanceMeters": 5477,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 2,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 1,
+      "origin": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "destination": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "departureTime": "2026-11-07T02:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 27,
+      "route": {
+        "durationMinutes": 27,
+        "distanceMeters": 1863,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 2,
+      "origin": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "destination": "ChIJubVE0QypQjQR_SbZicsVSxA",
+      "departureTime": "2026-11-07T03:47:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 83,
+      "route": {
+        "durationMinutes": 74,
+        "distanceMeters": 15043,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 3,
+      "origin": "ChIJubVE0QypQjQR_SbZicsVSxA",
+      "destination": "ChIJ1RXSYsCfQjQRCbG1qZC2o3A",
+      "departureTime": "2026-11-07T06:00:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 180,
+      "route": {
+        "durationMinutes": 47,
+        "distanceMeters": 35269,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    }
+  ],
+  "duplicatePlaceIds": [],
+  "independentLabels": null,
+  "verification": {
+    "status": "not_applicable",
+    "evidence": "historical A was rejected before storage"
+  },
+  "cost": {
+    "usd": 0.7479315,
+    "kind": "usage_estimate",
+    "reasoningIncludedInOutput": true,
+    "actualBill": null,
+    "googleCost": null,
+    "searchContentTokens": "unknown"
+  },
+  "unexecuted": {
+    "status": "not_executed",
+    "evidence": "raw provider responses missing; historical Repair request must not be treated as current request"
+  },
+  "error": null
+}
+
+{
+  "mode": "recorded",
+  "fixture": "historical-4821b880",
+  "manifest": {
+    "schemaVersion": 1,
+    "evaluatorVersion": "offline-1",
+    "scenario": "default",
+    "mode": "recorded",
+    "sourceSha256": "a919b55d4a29e8fedb07d8911cc1ca2e4c7b2cd29ce72558a9c42ffaf699c62e",
+    "productTestCount": 538,
+    "model": "gpt-6.2-sol",
+    "reasoningRequest": {
+      "kind": "omitted"
+    },
+    "promptHashes": {
+      "generate": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175",
+      "repair": "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+    },
+    "inputSha256": "33a9e2eaade6f6ee9938cd0e45d5d3f107b1956dd75858a369edb2a488f184c2",
+    "tools": {
+      "type": "web_search",
+      "generate": "required",
+      "repair": "auto"
+    },
+    "maxOutputTokens": 64000,
+    "timeoutMs": 600000,
+    "maxCalls": 2,
+    "maxRetries": 0,
+    "externalApiCalls": 0,
+    "database": "in_memory_only",
+    "accountAvailability": "not_executed"
+  },
+  "synthetic": false,
+  "offlineElapsedMs": 640,
+  "historical": {
+    "durationMs": 248125,
+    "calls": [
+      {
+        "pass": "generate",
+        "elapsedMs": 161342,
+        "model": "gpt-6.2-sol",
+        "usage": {
+          "input_tokens": 58785,
+          "input_tokens_details": {
+            "cache_write_tokens": 8520,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 8520
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 4314,
+          "output_tokens_details": {
+            "reasoning_tokens": 1584
+          },
+          "total_tokens": 63099
+        }
+      },
+      {
+        "pass": "repair",
+        "elapsedMs": 80481,
+        "model": "gpt-6.2-sol",
+        "usage": {
+          "input_tokens": 58268,
+          "input_tokens_details": {
+            "cache_write_tokens": 33700,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 33700
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 3570,
+          "output_tokens_details": {
+            "reasoning_tokens": 717
+          },
+          "total_tokens": 61838
+        }
+      }
+    ],
+    "usage": {
+      "input_tokens": 117053,
+      "output_tokens": 7884,
+      "total_tokens": 124937,
+      "cached_tokens": 0,
+      "reasoning_tokens": 2301,
+      "cache_write_tokens": 42220
+    },
+    "apiCounts": {
+      "openAi": 2,
+      "web": 12,
+      "places": 22,
+      "routes": 20,
+      "routeValidations": 47
+    },
+    "outcome": {
+      "event": "replay.completed",
+      "status": "generated",
+      "failureReason": null
+    },
+    "gate": [
+      {
+        "status": "completed",
+        "passed": true,
+        "issues": []
+      }
+    ],
+    "repairAssessmentStatus": [
+      {
+        "status": "completed"
+      }
+    ],
+    "assessmentCounts": [
+      {
+        "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+        "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+        "unknown:OPENING_HOURS_UNKNOWN": 2,
+        "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 1,
+        "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+        "error:MISSING_MEAL": 1,
+        "error:PLACE_MATCH_FAILED": 1,
+        "unknown:ROUTE_UNKNOWN": 3,
+        "error:INSUFFICIENT_TRAVEL_TIME": 1
+      },
+      {
+        "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+        "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+        "unknown:OPENING_HOURS_UNKNOWN": 2,
+        "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 1,
+        "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+        "error:MISSING_MEAL": 1,
+        "error:PLACE_MATCH_FAILED": 1,
+        "unknown:ROUTE_UNKNOWN": 3
+      },
+      {
+        "unknown:PLACE_IDENTITY_UNKNOWN": 13,
+        "review:PLACE_IDENTITY_REQUIRES_REVIEW": 13,
+        "unknown:OPENING_HOURS_UNKNOWN": 2,
+        "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+        "unknown:ROUTE_UNKNOWN": 1
+      }
+    ],
+    "correctionComparison": [
+      {
+        "comparisonStatus": "completed",
+        "newErrorsKnown": true,
+        "original": [
+          {
+            "issue": {
+              "issue": "MISSING_MEAL",
+              "severity": "error",
+              "date": "2026-11-05",
+              "evidence": {
+                "mealType": "lunch",
+                "basis": "full_interior_day"
+              }
+            },
+            "status": "resolved",
+            "visitId": null
+          },
+          {
+            "issue": {
+              "issue": "PLACE_MATCH_FAILED",
+              "severity": "error",
+              "evidence": {
+                "reason": "not_found",
+                "placeName": "白石湖吊橋"
+              },
+              "date": "2026-11-06",
+              "visitIndex": 3
+            },
+            "status": "evidence_changed",
+            "visitId": "visit-17"
+          }
+        ],
+        "newErrors": []
+      }
+    ]
+  },
+  "generateQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "pass",
+      "evidence": [
+        {
+          "group": [
+            "野柳",
+            "十分",
+            "九份"
+          ],
+          "met": true
+        }
+      ]
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 20,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 4,
+      "dinner": 4
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2026-11-03",
+            "visits": 2,
+            "dwellMinutes": 120
+          },
+          {
+            "date": "2026-11-04",
+            "visits": 6,
+            "dwellMinutes": 315
+          },
+          {
+            "date": "2026-11-05",
+            "visits": 5,
+            "dwellMinutes": 345
+          },
+          {
+            "date": "2026-11-06",
+            "visits": 5,
+            "dwellMinutes": 355
+          },
+          {
+            "date": "2026-11-07",
+            "visits": 2,
+            "dwellMinutes": 155
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "repairQuality": {
+    "structure": {
+      "status": "pass",
+      "evidence": []
+    },
+    "required": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "excluded": {
+      "status": "pass",
+      "evidence": []
+    },
+    "sameDay": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "fixed": {
+      "status": "not_applicable",
+      "evidence": []
+    },
+    "visits": 20,
+    "meals": {
+      "breakfast": 0,
+      "lunch": 4,
+      "dinner": 4
+    },
+    "mealSuitability": {
+      "status": "unknown",
+      "evidence": "mealType alone does not establish meal suitability"
+    },
+    "natureAndRelaxation": {
+      "status": "unknown",
+      "evidence": {
+        "manualReviewRequired": true,
+        "visitsPerDay": [
+          {
+            "date": "2026-11-03",
+            "visits": 2,
+            "dwellMinutes": 120
+          },
+          {
+            "date": "2026-11-04",
+            "visits": 6,
+            "dwellMinutes": 315
+          },
+          {
+            "date": "2026-11-05",
+            "visits": 5,
+            "dwellMinutes": 345
+          },
+          {
+            "date": "2026-11-06",
+            "visits": 5,
+            "dwellMinutes": 355
+          },
+          {
+            "date": "2026-11-07",
+            "visits": 2,
+            "dwellMinutes": 155
+          }
+        ]
+      }
+    },
+    "specialDateHours": {
+      "status": "unknown",
+      "evidence": "regular hours are not special-date evidence"
+    },
+    "exactEntrances": {
+      "status": "unknown",
+      "evidence": "not established by place names"
+    }
+  },
+  "adapterReplay": {
+    "status": "not_executed",
+    "scope": "current adapter with exact SDK request lookup and recorded assessment ports; NOT fresh physical/full pipeline validation",
+    "requestsAttempted": 2,
+    "exactResponsesUsed": 1,
+    "fixtureMiss": {
+      "kind": "openai",
+      "pass": "repair",
+      "reason": "fixture_miss: openai"
+    },
+    "error": "AiPlannerError: AI planner failed: invalid_output"
+  },
+  "currentResolvedEvaluation": {
+    "status": "completed",
+    "scope": "pure current validateResolvedPlan only; route HTTP not replayed",
+    "issues": [
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "大安森林公園 다안삼림공원",
+            "candidateName": "다안 삼림 공원",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "다안삼림공원"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "다안삼림공원"
+                ],
+                "numerator": 0,
+                "denominator": 1,
+                "coverage": 0,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-03",
+        "visitIndex": 0
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "大安森林公園 다안삼림공원",
+            "candidateName": "다안 삼림 공원",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "다안삼림공원"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "다안삼림공원"
+                ],
+                "numerator": 0,
+                "denominator": 1,
+                "coverage": 0,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-03",
+        "visitIndex": 0
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "好公道金雞園",
+            "candidateName": "호공도금계원",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-03",
+        "visitIndex": 1
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "好公道金雞園",
+            "candidateName": "호공도금계원",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-03",
+        "visitIndex": 1
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "十分老街 스펀 옛거리",
+            "candidateName": "스펀라오지에",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "스펀",
+                  "옛거리"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "스펀",
+                  "옛거리"
+                ],
+                "numerator": 1,
+                "denominator": 2,
+                "coverage": 0.5,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-04",
+        "visitIndex": 2
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "十分老街 스펀 옛거리",
+            "candidateName": "스펀라오지에",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "스펀",
+                  "옛거리"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "스펀",
+                  "옛거리"
+                ],
+                "numerator": 1,
+                "denominator": 2,
+                "coverage": 0.5,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-04",
+        "visitIndex": 2
+      },
+      {
+        "issue": "OPENING_HOURS_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "basis": "regular",
+          "specialHours": "not_available",
+          "actualGooglePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+          "requestedPlaceName": "十分老街 (스펀 옛거리)",
+          "actualPlaceName": "스펀라오지에",
+          "identityStatus": "unknown"
+        },
+        "date": "2026-11-04",
+        "visitIndex": 2
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "九份老街 지우펀 옛거리",
+            "candidateName": "지우펀 라오지에",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "지우펀",
+                  "옛거리"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "지우펀",
+                  "옛거리"
+                ],
+                "numerator": 1,
+                "denominator": 2,
+                "coverage": 0.5,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-04",
+        "visitIndex": 4
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "九份老街 지우펀 옛거리",
+            "candidateName": "지우펀 라오지에",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "지우펀",
+                  "옛거리"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "지우펀",
+                  "옛거리"
+                ],
+                "numerator": 1,
+                "denominator": 2,
+                "coverage": 0.5,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-04",
+        "visitIndex": 4
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "九份張記傳統魚丸",
+            "candidateName": "장기전통어환",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-04",
+        "visitIndex": 5
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "九份張記傳統魚丸",
+            "candidateName": "장기전통어환",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-04",
+        "visitIndex": 5
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "關渡自然公園 관두자연공원",
+            "candidateName": "guandu nature park",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 0
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "關渡自然公園 관두자연공원",
+            "candidateName": "guandu nature park",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 0
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "淡水紅樓中餐廳",
+            "candidateName": "단수이 홍러우",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJ0aIdGFqlQjQRKMswTtT-i_8",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 1
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "淡水紅樓中餐廳",
+            "candidateName": "단수이 홍러우",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJ0aIdGFqlQjQRKMswTtT-i_8",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 1
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "淡水金色水岸",
+            "candidateName": "tamsui golden anchor",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 2
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "淡水金色水岸",
+            "candidateName": "tamsui golden anchor",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 2
+      },
+      {
+        "issue": "PLACE_COMPATIBILITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "reason": "purpose_not_confirmed",
+          "requestedRegion": "신베이시 단수이구",
+          "address": "Guanhai Rd, Shalun Village, Tamsui District, New Taipei City, 대만 251",
+          "primaryType": "tourist_attraction"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 3
+      },
+      {
+        "issue": "OPENING_HOURS_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "basis": "regular",
+          "specialHours": "not_available",
+          "actualGooglePlaceId": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+          "requestedPlaceName": "淡水漁人碼頭",
+          "actualPlaceName": "淡水漁人碼頭",
+          "identityStatus": "confirmed"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 3
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "黑殿飯店 岩岸店",
+            "candidateName": "dark palace taiwanese gourmet",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 4
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "黑殿飯店 岩岸店",
+            "candidateName": "dark palace taiwanese gourmet",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-05",
+        "visitIndex": 4
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "大溝溪生態治水園區",
+            "candidateName": "dagouxi waterfront park",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 0
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "大溝溪生態治水園區",
+            "candidateName": "dagouxi waterfront park",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 0
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "大湖公園 다후공원",
+            "candidateName": "다후 공원 팡자이 공원",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "다후공원"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "다후공원"
+                ],
+                "numerator": 0,
+                "denominator": 1,
+                "coverage": 0,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 2
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "大湖公園 다후공원",
+            "candidateName": "다후 공원 팡자이 공원",
+            "sameScript": true,
+            "qualifiers": [],
+            "comparisons": [
+              {
+                "tokens": [
+                  "다후공원"
+                ],
+                "facility": null,
+                "candidateFacility": null,
+                "facilityConflict": false,
+                "distinctive": [
+                  "다후공원"
+                ],
+                "numerator": 0,
+                "denominator": 1,
+                "coverage": 0,
+                "exact": false,
+                "addressMatch": false,
+                "matches": false
+              }
+            ]
+          },
+          "googlePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 2
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "碧湖步道",
+            "candidateName": "bihu trail",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJKT-hO_KsQjQRqcJBaStmlxY",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 3
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "碧湖步道",
+            "candidateName": "bihu trail",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJKT-hO_KsQjQRqcJBaStmlxY",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 3
+      },
+      {
+        "issue": "PLACE_IDENTITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "內湖737商圈",
+            "candidateName": "lane 737 food street",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+          "provenance": "ai_search"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 4
+      },
+      {
+        "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+        "severity": "review",
+        "evidence": {
+          "identity": {
+            "accepted": true,
+            "strength": 1,
+            "status": "unknown",
+            "reason": "translation_unknown",
+            "requestName": "內湖737商圈",
+            "candidateName": "lane 737 food street",
+            "sameScript": false,
+            "qualifiers": [],
+            "comparisons": []
+          },
+          "googlePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+          "reason": "provisional_search_match"
+        },
+        "date": "2026-11-06",
+        "visitIndex": 4
+      },
+      {
+        "issue": "PLACE_COMPATIBILITY_UNKNOWN",
+        "severity": "unknown",
+        "evidence": {
+          "reason": "purpose_not_confirmed",
+          "requestedRegion": "타이베이시 중정구",
+          "address": "No. 53號, Nanhai Rd, Nanmen Village, Zhongzheng District, Taipei City, 대만 100",
+          "primaryType": "botanical_garden"
+        },
+        "date": "2026-11-07",
+        "visitIndex": 0
+      }
+    ]
+  },
+  "candidateReplay": [
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "大安森林公園 (다안삼림공원)",
+        "regionName": "타이베이시 다안구",
+        "startTime": "16:00",
+        "durationMinutes": 65,
+        "description": "해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다. ([travel.taipei](https://travel.taipei/en/attraction/details/524?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "currentId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "好公道金雞園",
+        "regionName": "타이베이시 다안구",
+        "startTime": "17:45",
+        "durationMinutes": 55,
+        "description": "융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다. ([travel.taipei](https://www.travel.taipei/file/2416/?utm_source=openai#page=61))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+      "currentId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "野柳地質公園 (예류 지질공원)",
+        "regionName": "신베이시 완리구",
+        "startTime": "09:05",
+        "durationMinutes": 100,
+        "description": "바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다. ([ylgeopark.org.tw](https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice?fr=75991C0401C0401M03&language=TW&utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "currentId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "美觀園海鮮餐廳",
+        "regionName": "신베이시 완리구",
+        "startTime": "11:00",
+        "durationMinutes": 45,
+        "description": "예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다. ([media.taiwan.net.tw](https://media.taiwan.net.tw/en-us/portal/travel/details/restaurant_a15011000h_000072?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "currentId": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "十分老街 (스펀 옛거리)",
+        "regionName": "신베이시 핑시구",
+        "startTime": "14:15",
+        "durationMinutes": 35,
+        "description": "상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/business-district?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "currentId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "十分瀑布 (스펀폭포)",
+        "regionName": "신베이시 핑시구",
+        "startTime": "15:15",
+        "durationMinutes": 55,
+        "description": "계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111592?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "currentId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "九份老街 (지우펀 옛거리)",
+        "regionName": "신베이시 루이팡구",
+        "startTime": "18:00",
+        "durationMinutes": 45,
+        "description": "붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다. ([newtaipei.travel](https://newtaipei.travel/en/shop/business-district?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "currentId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "九份張記傳統魚丸",
+        "regionName": "신베이시 루이팡구",
+        "startTime": "18:50",
+        "durationMinutes": 35,
+        "description": "손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206364?utm_source=openai))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+      "currentId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "關渡自然公園 (관두자연공원)",
+        "regionName": "타이베이시 베이터우구",
+        "startTime": "09:45",
+        "durationMinutes": 105,
+        "description": "습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다. ([gd-park.org.tw](https://gd-park.org.tw/en/hours?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+      "currentId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "淡水文化阿給",
+        "regionName": "신베이시 단수이구",
+        "startTime": "12:50",
+        "durationMinutes": 40,
+        "description": "유부에 당면을 채우고 어묵 반죽으로 봉해 쪄낸 단수이식 아게이를 어묵탕과 함께 먹습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206815?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+      "currentId": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "淡水金色水岸",
+        "regionName": "신베이시 단수이구",
+        "startTime": "14:00",
+        "durationMinutes": 75,
+        "description": "옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/attractions/detail/209657?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "currentId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "淡水漁人碼頭",
+        "regionName": "신베이시 단수이구",
+        "startTime": "16:05",
+        "durationMinutes": 75,
+        "description": "어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/tour/196?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "currentId": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "黑殿飯店 岩岸店",
+        "regionName": "신베이시 단수이구",
+        "startTime": "18:10",
+        "durationMinutes": 50,
+        "description": "단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다. ([taishan.ris.ca.ntpc.gov.tw](https://www.taishan.ris.ca.ntpc.gov.tw/Content/Upload/file/20241225/6387072168067316754732445.pdf?utm_source=openai#page=44))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "currentId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "大溝溪生態治水園區",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "10:00",
+        "durationMinutes": 100,
+        "description": "다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다. ([travel.taipei](https://travel.taipei/zh-tw/attraction/details/2269?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "currentId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "廚房客家小館",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "12:15",
+        "durationMinutes": 55,
+        "description": "객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다. ([metrobites.app](https://metrobites.app/taipei/dahu-park/food/%E5%BB%9A%E6%88%BF%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%A4%A8?lang=zh-TW&utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "currentId": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "大湖公園 (다후공원)",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "13:30",
+        "durationMinutes": 80,
+        "description": "호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/198?ccms_cs=1&utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "currentId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "白石湖吊橋",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "15:45",
+        "durationMinutes": 55,
+        "description": "연보라색 현수교를 건너 숲이 둘러싼 골짜기를 바라보고, 다리 건너편의 짧은 산책길을 걸어봅니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/231?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": null,
+      "currentId": null,
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "內湖737商圈",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "17:45",
+        "durationMinutes": 65,
+        "description": "저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/2270?utm_source=openai))",
+        "mealType": "dinner"
+      },
+      "recordedId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+      "currentId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "台北植物園 (타이베이 식물원)",
+        "regionName": "타이베이시 중정구",
+        "startTime": "10:15",
+        "durationMinutes": 95,
+        "description": "연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다. ([tpbg.tfri.gov.tw](https://tpbg.tfri.gov.tw/?utm_source=openai))",
+        "mealType": null
+      },
+      "recordedId": "ChIJe1ASN0-pQjQRIeghXqXkkAg",
+      "currentId": "ChIJe1ASN0-pQjQRIeghXqXkkAg",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "南門市場",
+        "regionName": "타이베이시 중정구",
+        "startTime": "12:15",
+        "durationMinutes": 60,
+        "description": "전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다. ([tcma.gov.taipei](https://www.tcma.gov.taipei/News_Content.aspx?n=2C62B1A893F3E530&s=A2AD1B693C0694A8&sms=F2408AF2AB129F44&utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "currentId": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "淡水紅樓中餐廳",
+        "regionName": "신베이시 단수이구",
+        "startTime": "12:50",
+        "durationMinutes": 40,
+        "description": "단수이 옛거리의 붉은 벽돌 건물에서 도미 쌀국수나 소프트셸크랩 요리로 점심을 먹습니다.",
+        "mealType": "lunch"
+      },
+      "recordedId": "ChIJ0aIdGFqlQjQRKMswTtT-i_8",
+      "currentId": "ChIJ0aIdGFqlQjQRKMswTtT-i_8",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    },
+    {
+      "requested": {
+        "savedPlaceId": null,
+        "placeName": "碧湖步道",
+        "regionName": "타이베이시 네이후구",
+        "startTime": "15:45",
+        "durationMinutes": 55,
+        "description": "다후제 131항 입구에서 옛 탄광을 재현한 전시를 살펴보고, 양치식물과 대나무가 자라는 숲길을 천천히 걷습니다.",
+        "mealType": null
+      },
+      "recordedId": "ChIJKT-hO_KsQjQRqcJBaStmlxY",
+      "currentId": "ChIJKT-hO_KsQjQRqcJBaStmlxY",
+      "scope": "independent candidate selection; not original pipeline selected-ID state"
+    }
+  ],
+  "routeEvidence": [
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "origin": "ChIJWfpeOoOaezUR1L5cy5agS40",
+      "destination": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "departureTime": "2026-11-03T01:00:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 420,
+      "route": null,
+      "insufficientMinutes": null,
+      "verification": "unknown"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 1,
+      "origin": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "destination": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+      "departureTime": "2026-11-03T09:05:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 40,
+      "route": {
+        "durationMinutes": 12,
+        "distanceMeters": 773,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 1,
+      "origin": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "destination": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "departureTime": "2026-11-04T02:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 15,
+      "route": {
+        "durationMinutes": 19,
+        "distanceMeters": 1219,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 4,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 2,
+      "origin": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "destination": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "departureTime": "2026-11-04T03:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 150,
+      "route": {
+        "durationMinutes": 145,
+        "distanceMeters": 38072,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 3,
+      "origin": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "destination": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "departureTime": "2026-11-04T06:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 8,
+        "distanceMeters": 566,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 4,
+      "origin": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "destination": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "departureTime": "2026-11-04T08:10:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 110,
+      "route": {
+        "durationMinutes": 68,
+        "distanceMeters": 19736,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 5,
+      "origin": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "destination": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+      "departureTime": "2026-11-04T10:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 5,
+      "route": {
+        "durationMinutes": 2,
+        "distanceMeters": 85,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 1,
+      "origin": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+      "destination": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+      "departureTime": "2026-11-05T03:30:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 80,
+      "route": {
+        "durationMinutes": 34,
+        "distanceMeters": 7767,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 2,
+      "origin": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+      "destination": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "departureTime": "2026-11-05T05:30:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 30,
+      "route": {
+        "durationMinutes": 2,
+        "distanceMeters": 87,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 3,
+      "origin": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "destination": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "departureTime": "2026-11-05T07:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 50,
+      "route": {
+        "durationMinutes": 41,
+        "distanceMeters": 5414,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 4,
+      "origin": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "destination": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "departureTime": "2026-11-05T09:20:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 50,
+      "route": {
+        "durationMinutes": 31,
+        "distanceMeters": 5758,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 1,
+      "origin": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "destination": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "departureTime": "2026-11-06T03:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 35,
+      "route": {
+        "durationMinutes": 26,
+        "distanceMeters": 1745,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 2,
+      "origin": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "destination": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "departureTime": "2026-11-06T05:10:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 20,
+      "route": {
+        "durationMinutes": 4,
+        "distanceMeters": 243,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 1,
+      "origin": "ChIJe1ASN0-pQjQRIeghXqXkkAg",
+      "destination": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "departureTime": "2026-11-07T03:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 12,
+        "distanceMeters": 1097,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 2,
+      "origin": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "destination": "ChIJ1RXSYsCfQjQRCbG1qZC2o3A",
+      "departureTime": "2026-11-07T05:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 225,
+      "route": {
+        "durationMinutes": 63,
+        "distanceMeters": 37033,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "origin": "ChIJWfpeOoOaezUR1L5cy5agS40",
+      "destination": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "departureTime": "2026-11-03T01:00:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 420,
+      "route": null,
+      "insufficientMinutes": null,
+      "verification": "unknown"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 1,
+      "origin": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "destination": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+      "departureTime": "2026-11-03T09:05:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 40,
+      "route": {
+        "durationMinutes": 12,
+        "distanceMeters": 773,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 1,
+      "origin": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "destination": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "departureTime": "2026-11-04T02:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 19,
+      "route": {
+        "durationMinutes": 19,
+        "distanceMeters": 1219,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 2,
+      "origin": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "destination": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "departureTime": "2026-11-04T03:49:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 146,
+      "route": {
+        "durationMinutes": 145,
+        "distanceMeters": 38072,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 3,
+      "origin": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "destination": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "departureTime": "2026-11-04T06:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 8,
+        "distanceMeters": 566,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 4,
+      "origin": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "destination": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "departureTime": "2026-11-04T08:10:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 110,
+      "route": {
+        "durationMinutes": 68,
+        "distanceMeters": 19736,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 5,
+      "origin": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "destination": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+      "departureTime": "2026-11-04T10:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 5,
+      "route": {
+        "durationMinutes": 2,
+        "distanceMeters": 85,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 1,
+      "origin": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+      "destination": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+      "departureTime": "2026-11-05T03:30:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 80,
+      "route": {
+        "durationMinutes": 34,
+        "distanceMeters": 7767,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 2,
+      "origin": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+      "destination": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "departureTime": "2026-11-05T05:30:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 30,
+      "route": {
+        "durationMinutes": 2,
+        "distanceMeters": 87,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 3,
+      "origin": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "destination": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "departureTime": "2026-11-05T07:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 50,
+      "route": {
+        "durationMinutes": 41,
+        "distanceMeters": 5414,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 4,
+      "origin": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "destination": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "departureTime": "2026-11-05T09:20:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 50,
+      "route": {
+        "durationMinutes": 31,
+        "distanceMeters": 5758,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 1,
+      "origin": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "destination": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "departureTime": "2026-11-06T03:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 35,
+      "route": {
+        "durationMinutes": 26,
+        "distanceMeters": 1745,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 2,
+      "origin": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "destination": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "departureTime": "2026-11-06T05:10:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 20,
+      "route": {
+        "durationMinutes": 4,
+        "distanceMeters": 243,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 1,
+      "origin": "ChIJe1ASN0-pQjQRIeghXqXkkAg",
+      "destination": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "departureTime": "2026-11-07T03:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 12,
+        "distanceMeters": 1097,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 2,
+      "origin": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "destination": "ChIJ1RXSYsCfQjQRCbG1qZC2o3A",
+      "departureTime": "2026-11-07T05:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 225,
+      "route": {
+        "durationMinutes": 63,
+        "distanceMeters": 37033,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "origin": "ChIJWfpeOoOaezUR1L5cy5agS40",
+      "destination": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "departureTime": "2026-11-03T01:00:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 420,
+      "route": null,
+      "insufficientMinutes": null,
+      "verification": "unknown"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 1,
+      "origin": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+      "destination": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+      "departureTime": "2026-11-03T09:05:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 40,
+      "route": {
+        "durationMinutes": 12,
+        "distanceMeters": 773,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 1,
+      "origin": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+      "destination": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "departureTime": "2026-11-04T02:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 19,
+      "route": {
+        "durationMinutes": 19,
+        "distanceMeters": 1219,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 2,
+      "origin": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+      "destination": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "departureTime": "2026-11-04T03:49:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 146,
+      "route": {
+        "durationMinutes": 145,
+        "distanceMeters": 38072,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 3,
+      "origin": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+      "destination": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "departureTime": "2026-11-04T06:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 8,
+        "distanceMeters": 566,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 4,
+      "origin": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+      "destination": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "departureTime": "2026-11-04T08:10:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 110,
+      "route": {
+        "durationMinutes": 68,
+        "distanceMeters": 19736,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 5,
+      "origin": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+      "destination": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+      "departureTime": "2026-11-04T10:45:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 5,
+      "route": {
+        "durationMinutes": 2,
+        "distanceMeters": 85,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 1,
+      "origin": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+      "destination": "ChIJ0aIdGFqlQjQRKMswTtT-i_8",
+      "departureTime": "2026-11-05T03:30:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 80,
+      "route": {
+        "durationMinutes": 40,
+        "distanceMeters": 8084,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 2,
+      "origin": "ChIJ0aIdGFqlQjQRKMswTtT-i_8",
+      "destination": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "departureTime": "2026-11-05T05:30:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 30,
+      "route": {
+        "durationMinutes": 6,
+        "distanceMeters": 404,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 3,
+      "origin": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+      "destination": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "departureTime": "2026-11-05T07:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 50,
+      "route": {
+        "durationMinutes": 41,
+        "distanceMeters": 5414,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 4,
+      "origin": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+      "destination": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+      "departureTime": "2026-11-05T09:20:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 50,
+      "route": {
+        "durationMinutes": 31,
+        "distanceMeters": 5758,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 1,
+      "origin": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+      "destination": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "departureTime": "2026-11-06T03:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 35,
+      "route": {
+        "durationMinutes": 26,
+        "distanceMeters": 1745,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 2,
+      "origin": "ChIJGWd9fuysQjQRrbiebsWZitw",
+      "destination": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "departureTime": "2026-11-06T05:10:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 20,
+      "route": {
+        "durationMinutes": 4,
+        "distanceMeters": 243,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 3,
+      "origin": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+      "destination": "ChIJKT-hO_KsQjQRqcJBaStmlxY",
+      "departureTime": "2026-11-06T06:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 55,
+      "route": {
+        "durationMinutes": 17,
+        "distanceMeters": 2079,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 4,
+      "origin": "ChIJKT-hO_KsQjQRqcJBaStmlxY",
+      "destination": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+      "departureTime": "2026-11-06T08:40:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 65,
+      "route": {
+        "durationMinutes": 23,
+        "distanceMeters": 6773,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 1,
+      "origin": "ChIJe1ASN0-pQjQRIeghXqXkkAg",
+      "destination": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "departureTime": "2026-11-07T03:50:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 25,
+      "route": {
+        "durationMinutes": 12,
+        "distanceMeters": 1097,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 2,
+      "origin": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+      "destination": "ChIJ1RXSYsCfQjQRCbG1qZC2o3A",
+      "departureTime": "2026-11-07T05:15:00.000Z",
+      "mode": "public_transit",
+      "gapMinutes": 225,
+      "route": {
+        "durationMinutes": 63,
+        "distanceMeters": 37033,
+        "travelMode": "public_transit",
+        "isFallback": false
+      },
+      "insufficientMinutes": 0,
+      "verification": "recorded_route_result"
+    }
+  ],
+  "duplicatePlaceIds": [],
+  "independentLabels": {
+    "scope": "only exact historical B generation and audited venue/area identity; no transfer to new outputs",
+    "generationId": "b90f552b-513d-4db9-a16e-1e598d953bab",
+    "labels": [
+      {
+        "visitId": "visit-1",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-2",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-3",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-4",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-5",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-6",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-7",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-8",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-9",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-10",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-11",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-12",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-13",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-14",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-15",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-16",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-17",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-18",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-19",
+        "label": "A"
+      },
+      {
+        "visitId": "visit-20",
+        "label": "B"
+      }
+    ]
+  },
+  "verification": {
+    "status": "pass",
+    "execution": "current service + recorded selected assessment, memory persistence; not full AI pipeline",
+    "aiVisits": 20,
+    "snapshotCount": 20,
+    "identityUnknown": 13,
+    "purposeUnknown": 2,
+    "userInfo": 15,
+    "legacy": 0,
+    "userSelected": 0,
+    "requeryPreserved": true
+  },
+  "cost": {
+    "usd": 0.454056,
+    "kind": "usage_estimate",
+    "reasoningIncludedInOutput": true,
+    "actualBill": null,
+    "googleCost": null,
+    "searchContentTokens": "unknown"
+  },
+  "unexecuted": {
+    "status": "not_executed",
+    "evidence": "raw provider responses missing; historical Repair request must not be treated as current request"
+  },
+  "error": null
+}
+
+단일 과거 실행과 합성 실행은 서비스 평균 품질·성공률 근거가 아닙니다. 정확한 출입구, 특별 운영시간, 자연·여유로운 경험 품질은 수동/추가 증거 검토 필요.
+
+재현: node tools/ai-planner-prompt-ab/evaluation/run.cjs --suite --out=/tmp/tripus-offline-evaluation

@@ -1,0 +1,4891 @@
+{
+  "request": {
+    "trip": {
+      "title": "타이페이 여행",
+      "destination": "대만",
+      "regions": [
+        {
+          "name": "타이베이",
+          "address": "대만 타이베이",
+          "latitude": 25.0329694,
+          "longitude": 121.5654177
+        }
+      ],
+      "startDate": "2026-11-03",
+      "endDate": "2026-11-07",
+      "nights": 4,
+      "days": 5,
+      "timezone": "Asia/Taipei",
+      "startTimeMeaning": "ready_to_travel",
+      "endTimeMeaning": "arrival_at_end_point"
+    },
+    "additionalRequests": "도심 관광은 줄이고 공원, 산책로, 호수, 해변처럼 자연을 여유롭게 즐길 수 있는 일정으로 구성해 주세요.\n하루는 예.스.지.펀 관광으로 빼주세요",
+    "lodgings": [
+      {
+        "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+        "name": "Sunny hotel",
+        "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "latitude": 25.046357,
+        "longitude": 121.509936
+      }
+    ],
+    "startPoint": {
+      "name": "인천국제공항",
+      "time": "09:00",
+      "address": "대한민국 인천광역시 중구 공항로 272",
+      "latitude": 37.458666,
+      "longitude": 126.4419679,
+      "googlePlaceId": "ChIJWfpeOoOaezUR1L5cy5agS40"
+    },
+    "endPoint": {
+      "name": "타이완 타오위안 국제공항",
+      "time": "17:00",
+      "address": "No. 9號, Hangzhan S Rd, Sanshi Village, Dayuan District, Taoyuan City, 대만 33758",
+      "latitude": 25.0804884,
+      "longitude": 121.23115789999999,
+      "googlePlaceId": "ChIJ1RXSYsCfQjQRCbG1qZC2o3A"
+    },
+    "places": [],
+    "itineraryDates": [
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-07"
+    ],
+    "dayLodgings": [
+      {
+        "date": "2026-11-03",
+        "startLodging": null,
+        "endLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        }
+      },
+      {
+        "date": "2026-11-04",
+        "startLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        },
+        "endLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        }
+      },
+      {
+        "date": "2026-11-05",
+        "startLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        },
+        "endLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        }
+      },
+      {
+        "date": "2026-11-06",
+        "startLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        },
+        "endLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        }
+      },
+      {
+        "date": "2026-11-07",
+        "startLodging": {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        },
+        "endLodging": null
+      }
+    ]
+  },
+  "draft": {
+    "days": [
+      {
+        "date": "2026-11-03",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "大安森林公園 (다안삼림공원)",
+            "regionName": "타이베이시 다안구",
+            "startTime": "16:00",
+            "durationMinutes": 65,
+            "description": "해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다. ([travel.taipei](https://travel.taipei/en/attraction/details/524?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "好公道金雞園",
+            "regionName": "타이베이시 다안구",
+            "startTime": "17:45",
+            "durationMinutes": 55,
+            "description": "융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다. ([travel.taipei](https://www.travel.taipei/file/2416/?utm_source=openai#page=61))",
+            "mealType": "dinner"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "野柳地質公園 (예류 지질공원)",
+            "regionName": "신베이시 완리구",
+            "startTime": "09:05",
+            "durationMinutes": 100,
+            "description": "바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다. ([ylgeopark.org.tw](https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice?fr=75991C0401C0401M03&language=TW&utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "美觀園海鮮餐廳",
+            "regionName": "신베이시 완리구",
+            "startTime": "11:04",
+            "durationMinutes": 45,
+            "description": "예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다. ([media.taiwan.net.tw](https://media.taiwan.net.tw/en-us/portal/travel/details/restaurant_a15011000h_000072?utm_source=openai))",
+            "mealType": "lunch"
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "十分老街 (스펀 옛거리)",
+            "regionName": "신베이시 핑시구",
+            "startTime": "14:15",
+            "durationMinutes": 35,
+            "description": "상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/business-district?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "十分瀑布 (스펀폭포)",
+            "regionName": "신베이시 핑시구",
+            "startTime": "15:15",
+            "durationMinutes": 55,
+            "description": "계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111592?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "九份老街 (지우펀 옛거리)",
+            "regionName": "신베이시 루이팡구",
+            "startTime": "18:00",
+            "durationMinutes": 45,
+            "description": "붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다. ([newtaipei.travel](https://newtaipei.travel/en/shop/business-district?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "九份張記傳統魚丸",
+            "regionName": "신베이시 루이팡구",
+            "startTime": "18:50",
+            "durationMinutes": 35,
+            "description": "손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206364?utm_source=openai))",
+            "mealType": "dinner"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-05",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "關渡自然公園 (관두자연공원)",
+            "regionName": "타이베이시 베이터우구",
+            "startTime": "09:45",
+            "durationMinutes": 105,
+            "description": "습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다. ([gd-park.org.tw](https://gd-park.org.tw/en/hours?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "淡水文化阿給",
+            "regionName": "신베이시 단수이구",
+            "startTime": "12:50",
+            "durationMinutes": 40,
+            "description": "유부에 당면을 채우고 어묵 반죽으로 봉해 쪄낸 단수이식 아게이를 어묵탕과 함께 먹습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206815?utm_source=openai))",
+            "mealType": "lunch"
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "淡水金色水岸",
+            "regionName": "신베이시 단수이구",
+            "startTime": "14:00",
+            "durationMinutes": 75,
+            "description": "옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/attractions/detail/209657?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "淡水漁人碼頭",
+            "regionName": "신베이시 단수이구",
+            "startTime": "16:05",
+            "durationMinutes": 75,
+            "description": "어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/tour/196?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "黑殿飯店 岩岸店",
+            "regionName": "신베이시 단수이구",
+            "startTime": "18:10",
+            "durationMinutes": 50,
+            "description": "단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다. ([taishan.ris.ca.ntpc.gov.tw](https://www.taishan.ris.ca.ntpc.gov.tw/Content/Upload/file/20241225/6387072168067316754732445.pdf?utm_source=openai#page=44))",
+            "mealType": "dinner"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-06",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "大溝溪生態治水園區",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "10:00",
+            "durationMinutes": 100,
+            "description": "다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다. ([travel.taipei](https://travel.taipei/zh-tw/attraction/details/2269?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "廚房客家小館",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "12:15",
+            "durationMinutes": 55,
+            "description": "객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다. ([metrobites.app](https://metrobites.app/taipei/dahu-park/food/%E5%BB%9A%E6%88%BF%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%A4%A8?lang=zh-TW&utm_source=openai))",
+            "mealType": "lunch"
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "大湖公園 (다후공원)",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "13:30",
+            "durationMinutes": 80,
+            "description": "호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/198?ccms_cs=1&utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "白石湖吊橋",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "15:45",
+            "durationMinutes": 55,
+            "description": "연보라색 현수교를 건너 숲이 둘러싼 골짜기를 바라보고, 다리 건너편의 짧은 산책길을 걸어봅니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/231?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "內湖737商圈",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "17:45",
+            "durationMinutes": 65,
+            "description": "저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/2270?utm_source=openai))",
+            "mealType": "dinner"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-07",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "台北植物園 (타이베이 식물원)",
+            "regionName": "타이베이시 중정구",
+            "startTime": "10:15",
+            "durationMinutes": 95,
+            "description": "연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다. ([tpbg.tfri.gov.tw](https://tpbg.tfri.gov.tw/?utm_source=openai))",
+            "mealType": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "南門市場",
+            "regionName": "타이베이시 중정구",
+            "startTime": "12:15",
+            "durationMinutes": 60,
+            "description": "전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다. ([tcma.gov.taipei](https://www.tcma.gov.taipei/News_Content.aspx?n=2C62B1A893F3E530&s=A2AD1B693C0694A8&sms=F2408AF2AB129F44&utm_source=openai))",
+            "mealType": "lunch"
+          }
+        ]
+      }
+    ]
+  },
+  "visitIdentities": [
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "visitId": "visit-1",
+      "googlePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 1,
+      "visitId": "visit-2",
+      "googlePlaceId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 0,
+      "visitId": "visit-3",
+      "googlePlaceId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 1,
+      "visitId": "visit-4",
+      "googlePlaceId": "ChIJV_ylvHZMXTQREqRaXJKTJds"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 2,
+      "visitId": "visit-5",
+      "googlePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 3,
+      "visitId": "visit-6",
+      "googlePlaceId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 4,
+      "visitId": "visit-7",
+      "googlePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 5,
+      "visitId": "visit-8",
+      "googlePlaceId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 0,
+      "visitId": "visit-9",
+      "googlePlaceId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 1,
+      "visitId": "visit-10",
+      "googlePlaceId": "ChIJ01IjiVClQjQRTMyWl7MbX9I"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 2,
+      "visitId": "visit-11",
+      "googlePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 3,
+      "visitId": "visit-12",
+      "googlePlaceId": "ChIJE54YSgClQjQRs6U0g-yWyk8"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 4,
+      "visitId": "visit-13",
+      "googlePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 0,
+      "visitId": "visit-14",
+      "googlePlaceId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 1,
+      "visitId": "visit-15",
+      "googlePlaceId": "ChIJGWd9fuysQjQRrbiebsWZitw"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 2,
+      "visitId": "visit-16",
+      "googlePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 3,
+      "visitId": "visit-17",
+      "googlePlaceId": null
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 4,
+      "visitId": "visit-18",
+      "googlePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 0,
+      "visitId": "visit-19",
+      "googlePlaceId": "ChIJe1ASN0-pQjQRIeghXqXkkAg"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 1,
+      "visitId": "visit-20",
+      "googlePlaceId": "ChIJYc6aBCipQjQRhBT3qZzWX5c"
+    }
+  ],
+  "validationIssues": [
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "大安森林公園 다안삼림공원",
+          "candidateName": "다안 삼림 공원",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "다안삼림공원"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "다안삼림공원"
+              ],
+              "numerator": 0,
+              "denominator": 1,
+              "coverage": 0,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-03",
+      "visitIndex": 0
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "大安森林公園 다안삼림공원",
+          "candidateName": "다안 삼림 공원",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "다안삼림공원"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "다안삼림공원"
+              ],
+              "numerator": 0,
+              "denominator": 1,
+              "coverage": 0,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-03",
+      "visitIndex": 0
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "好公道金雞園",
+          "candidateName": "호공도금계원",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-03",
+      "visitIndex": 1
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "好公道金雞園",
+          "candidateName": "호공도금계원",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-03",
+      "visitIndex": 1
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "十分老街 스펀 옛거리",
+          "candidateName": "스펀라오지에",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "스펀",
+                "옛거리"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "스펀",
+                "옛거리"
+              ],
+              "numerator": 1,
+              "denominator": 2,
+              "coverage": 0.5,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-04",
+      "visitIndex": 2
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "十分老街 스펀 옛거리",
+          "candidateName": "스펀라오지에",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "스펀",
+                "옛거리"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "스펀",
+                "옛거리"
+              ],
+              "numerator": 1,
+              "denominator": 2,
+              "coverage": 0.5,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-04",
+      "visitIndex": 2
+    },
+    {
+      "issue": "OPENING_HOURS_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "basis": "regular",
+        "specialHours": "not_available",
+        "actualGooglePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+        "requestedPlaceName": "十分老街 (스펀 옛거리)",
+        "actualPlaceName": "스펀라오지에",
+        "identityStatus": "unknown"
+      },
+      "date": "2026-11-04",
+      "visitIndex": 2
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "九份老街 지우펀 옛거리",
+          "candidateName": "지우펀 라오지에",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "지우펀",
+                "옛거리"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "지우펀",
+                "옛거리"
+              ],
+              "numerator": 1,
+              "denominator": 2,
+              "coverage": 0.5,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-04",
+      "visitIndex": 4
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "九份老街 지우펀 옛거리",
+          "candidateName": "지우펀 라오지에",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "지우펀",
+                "옛거리"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "지우펀",
+                "옛거리"
+              ],
+              "numerator": 1,
+              "denominator": 2,
+              "coverage": 0.5,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-04",
+      "visitIndex": 4
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "九份張記傳統魚丸",
+          "candidateName": "장기전통어환",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-04",
+      "visitIndex": 5
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "九份張記傳統魚丸",
+          "candidateName": "장기전통어환",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-04",
+      "visitIndex": 5
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "關渡自然公園 관두자연공원",
+          "candidateName": "guandu nature park",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 0
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "關渡自然公園 관두자연공원",
+          "candidateName": "guandu nature park",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 0
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "淡水文化阿給",
+          "candidateName": "문화 아게이",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 1
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "淡水文化阿給",
+          "candidateName": "문화 아게이",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 1
+    },
+    {
+      "issue": "MEAL_SUITABILITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "primaryType": "snack_bar",
+        "description": "유부에 당면을 채우고 어묵 반죽으로 봉해 쪄낸 단수이식 아게이를 어묵탕과 함께 먹습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206815?utm_source=openai))",
+        "mealType": "lunch"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 1
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "淡水金色水岸",
+          "candidateName": "tamsui golden anchor",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 2
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "淡水金色水岸",
+          "candidateName": "tamsui golden anchor",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 2
+    },
+    {
+      "issue": "PLACE_COMPATIBILITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "reason": "purpose_not_confirmed",
+        "requestedRegion": "신베이시 단수이구",
+        "primaryType": "tourist_attraction"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 3
+    },
+    {
+      "issue": "OPENING_HOURS_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "basis": "regular",
+        "specialHours": "not_available",
+        "actualGooglePlaceId": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+        "requestedPlaceName": "淡水漁人碼頭",
+        "actualPlaceName": "淡水漁人碼頭",
+        "identityStatus": "confirmed"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 3
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "黑殿飯店 岩岸店",
+          "candidateName": "dark palace taiwanese gourmet",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 4
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "黑殿飯店 岩岸店",
+          "candidateName": "dark palace taiwanese gourmet",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-05",
+      "visitIndex": 4
+    },
+    {
+      "issue": "MISSING_MEAL",
+      "severity": "error",
+      "date": "2026-11-05",
+      "evidence": {
+        "mealType": "lunch",
+        "basis": "full_interior_day"
+      }
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "大溝溪生態治水園區",
+          "candidateName": "dagouxi waterfront park",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-06",
+      "visitIndex": 0
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "大溝溪生態治水園區",
+          "candidateName": "dagouxi waterfront park",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-06",
+      "visitIndex": 0
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "大湖公園 다후공원",
+          "candidateName": "다후 공원 팡자이 공원",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "다후공원"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "다후공원"
+              ],
+              "numerator": 0,
+              "denominator": 1,
+              "coverage": 0,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-06",
+      "visitIndex": 2
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "大湖公園 다후공원",
+          "candidateName": "다후 공원 팡자이 공원",
+          "sameScript": true,
+          "qualifiers": [],
+          "comparisons": [
+            {
+              "tokens": [
+                "다후공원"
+              ],
+              "facility": null,
+              "candidateFacility": null,
+              "facilityConflict": false,
+              "distinctive": [
+                "다후공원"
+              ],
+              "numerator": 0,
+              "denominator": 1,
+              "coverage": 0,
+              "exact": false,
+              "addressMatch": false,
+              "matches": false
+            }
+          ]
+        },
+        "googlePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-06",
+      "visitIndex": 2
+    },
+    {
+      "issue": "PLACE_MATCH_FAILED",
+      "severity": "error",
+      "evidence": {
+        "reason": "not_found",
+        "placeName": "白石湖吊橋"
+      },
+      "date": "2026-11-06",
+      "visitIndex": 3
+    },
+    {
+      "issue": "PLACE_IDENTITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "內湖737商圈",
+          "candidateName": "lane 737 food street",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+        "provenance": "ai_search"
+      },
+      "date": "2026-11-06",
+      "visitIndex": 4
+    },
+    {
+      "issue": "PLACE_IDENTITY_REQUIRES_REVIEW",
+      "severity": "review",
+      "evidence": {
+        "identity": {
+          "accepted": true,
+          "strength": 1,
+          "status": "unknown",
+          "reason": "translation_unknown",
+          "requestName": "內湖737商圈",
+          "candidateName": "lane 737 food street",
+          "sameScript": false,
+          "qualifiers": [],
+          "comparisons": []
+        },
+        "googlePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+        "reason": "provisional_search_match"
+      },
+      "date": "2026-11-06",
+      "visitIndex": 4
+    },
+    {
+      "issue": "PLACE_COMPATIBILITY_UNKNOWN",
+      "severity": "unknown",
+      "evidence": {
+        "reason": "purpose_not_confirmed",
+        "requestedRegion": "타이베이시 중정구",
+        "primaryType": "botanical_garden"
+      },
+      "date": "2026-11-07",
+      "visitIndex": 0
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "evidence": {
+        "origin": {
+          "name": "인천국제공항",
+          "time": "09:00",
+          "googlePlaceId": "ChIJWfpeOoOaezUR1L5cy5agS40",
+          "primaryType": null
+        },
+        "destination": {
+          "googlePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+          "name": "다안 삼림 공원",
+          "displayNameLanguageCode": "ko",
+          "types": [
+            "park",
+            "city_park",
+            "tourist_attraction",
+            "point_of_interest",
+            "establishment"
+          ],
+          "addressComponents": [
+            {
+              "longText": "1號",
+              "shortText": "1號",
+              "types": [
+                "street_number"
+              ],
+              "languageCode": "ko"
+            },
+            {
+              "longText": "Section 2, Xinsheng South Road",
+              "shortText": "Section 2, Xinsheng S Rd",
+              "types": [
+                "route"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Longmen Village",
+              "shortText": "Longmen Village",
+              "types": [
+                "administrative_area_level_3",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Da’an District",
+              "shortText": "Da’an District",
+              "types": [
+                "administrative_area_level_2",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Taipei City",
+              "shortText": "Taipei City",
+              "types": [
+                "administrative_area_level_1",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "대만",
+              "shortText": "TW",
+              "types": [
+                "country",
+                "political"
+              ],
+              "languageCode": "ko"
+            },
+            {
+              "longText": "106",
+              "shortText": "106",
+              "types": [
+                "postal_code"
+              ],
+              "languageCode": "ko"
+            }
+          ],
+          "countryCode": "TW",
+          "primaryType": "park",
+          "utcOffsetMinutes": 480
+        },
+        "gapMinutes": 420,
+        "departureTime": "2026-11-03T01:00:00.000Z",
+        "requestedMode": "public_transit",
+        "originIdentityStatus": "user_boundary",
+        "destinationIdentityStatus": "unknown"
+      },
+      "issue": "ROUTE_UNKNOWN",
+      "severity": "unknown"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 3,
+      "evidence": {
+        "origin": {
+          "googlePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+          "name": "다후 공원 (팡자이 공원)",
+          "displayNameLanguageCode": "ko",
+          "types": [
+            "city_park",
+            "tourist_attraction",
+            "park",
+            "point_of_interest",
+            "establishment"
+          ],
+          "addressComponents": [
+            {
+              "longText": "31",
+              "shortText": "31",
+              "types": [
+                "street_number"
+              ],
+              "languageCode": "ko"
+            },
+            {
+              "longText": "Section 5, Chenggong Road",
+              "shortText": "Section 5, Chenggong Rd",
+              "types": [
+                "route"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Xiuhu Village",
+              "shortText": "Xiuhu Village",
+              "types": [
+                "administrative_area_level_3",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Neihu District",
+              "shortText": "Neihu District",
+              "types": [
+                "administrative_area_level_2",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Taipei City",
+              "shortText": "Taipei City",
+              "types": [
+                "administrative_area_level_1",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "대만",
+              "shortText": "TW",
+              "types": [
+                "country",
+                "political"
+              ],
+              "languageCode": "ko"
+            },
+            {
+              "longText": "114",
+              "shortText": "114",
+              "types": [
+                "postal_code"
+              ],
+              "languageCode": "ko"
+            }
+          ],
+          "countryCode": "TW",
+          "primaryType": "city_park",
+          "utcOffsetMinutes": 480
+        },
+        "destination": null,
+        "gapMinutes": 55,
+        "departureTime": "2026-11-06T06:50:00.000Z",
+        "requestedMode": "public_transit",
+        "originIdentityStatus": "unknown",
+        "destinationIdentityStatus": "not_available"
+      },
+      "issue": "ROUTE_UNKNOWN",
+      "severity": "unknown"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 4,
+      "evidence": {
+        "origin": null,
+        "destination": {
+          "googlePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+          "name": "Lane 737 Food Street",
+          "displayNameLanguageCode": "en",
+          "types": [
+            "market",
+            "point_of_interest",
+            "establishment"
+          ],
+          "addressComponents": [
+            {
+              "longText": "Lane 737, Section 1, Neihu Road",
+              "shortText": "Lane 737, Section 1, Neihu Rd",
+              "types": [
+                "route"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Neihu District",
+              "shortText": "Neihu District",
+              "types": [
+                "administrative_area_level_2",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "Taipei City",
+              "shortText": "Taipei City",
+              "types": [
+                "administrative_area_level_1",
+                "political"
+              ],
+              "languageCode": "en"
+            },
+            {
+              "longText": "대만",
+              "shortText": "TW",
+              "types": [
+                "country",
+                "political"
+              ],
+              "languageCode": "ko"
+            },
+            {
+              "longText": "114",
+              "shortText": "114",
+              "types": [
+                "postal_code"
+              ],
+              "languageCode": "ko"
+            }
+          ],
+          "countryCode": "TW",
+          "primaryType": "market",
+          "utcOffsetMinutes": 480
+        },
+        "gapMinutes": 65,
+        "departureTime": "2026-11-06T08:40:00.000Z",
+        "requestedMode": "public_transit",
+        "originIdentityStatus": "not_available",
+        "destinationIdentityStatus": "unknown"
+      },
+      "issue": "ROUTE_UNKNOWN",
+      "severity": "unknown"
+    }
+  ],
+  "resolvedVisits": [
+    {
+      "date": "2026-11-03",
+      "visitIndex": 0,
+      "visitId": "visit-1",
+      "place": {
+        "googlePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E",
+        "name": "다안 삼림 공원",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "park",
+          "city_park",
+          "tourist_attraction",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "1號",
+            "shortText": "1號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Section 2, Xinsheng South Road",
+            "shortText": "Section 2, Xinsheng S Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Longmen Village",
+            "shortText": "Longmen Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Da’an District",
+            "shortText": "Da’an District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "106",
+            "shortText": "106",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 1號, Section 2, Xinsheng S Rd, Longmen Village, Da’an District, Taipei City, 대만 106",
+        "primaryType": "park",
+        "latitude": 25.0296587,
+        "longitude": 121.5362867,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "大安森林公園 다안삼림공원",
+        "candidateName": "다안 삼림 공원",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "다안삼림공원"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "다안삼림공원"
+            ],
+            "numerator": 0,
+            "denominator": 1,
+            "coverage": 0,
+            "exact": false,
+            "addressMatch": false,
+            "matches": false
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "nature_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJnzZlOoCpQjQRH-WG9egh-2E"
+    },
+    {
+      "date": "2026-11-03",
+      "visitIndex": 1,
+      "visitId": "visit-2",
+      "place": {
+        "googlePlaceId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw",
+        "name": "호공도금계원",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "dim_sum_restaurant",
+          "chinese_noodle_restaurant",
+          "cantonese_restaurant",
+          "chinese_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "28-1",
+            "shortText": "28-1",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Yongkang Street",
+            "shortText": "Yongkang St",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "East Gate",
+            "shortText": "East Gate",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Yongkang Village",
+            "shortText": "Yongkang Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Da’an District",
+            "shortText": "Da’an District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "106",
+            "shortText": "106",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 28-1, Yongkang St, Yongkang Village, Da’an District, Taipei City, 대만 106",
+        "primaryType": "dim_sum_restaurant",
+        "latitude": 25.0307503,
+        "longitude": 121.529454,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "好公道金雞園",
+        "candidateName": "호공도금계원",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJ2c7OvYOpQjQR0gsYO_lmsKw"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 0,
+      "visitId": "visit-3",
+      "place": {
+        "googlePlaceId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ",
+        "name": "예류지질공원",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "nature_preserve",
+          "tourist_attraction",
+          "park",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "167-1號",
+            "shortText": "167-1號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "港東路",
+            "shortText": "港東路",
+            "types": [
+              "route"
+            ],
+            "languageCode": "zh-TW"
+          },
+          {
+            "longText": "Wanli District",
+            "shortText": "Wanli District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "207",
+            "shortText": "207",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "207 대만 New Taipei City, Wanli District, 港東路167-1號",
+        "primaryType": "nature_preserve",
+        "latitude": 25.210557599999998,
+        "longitude": 121.69537629999999,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 8,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 2,
+        "status": "confirmed",
+        "reason": "comparable_name_evidence",
+        "requestName": "野柳地質公園 예류 지질공원",
+        "candidateName": "예류지질공원",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "예류",
+              "지질공원"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "예류",
+              "지질공원"
+            ],
+            "numerator": 2,
+            "denominator": 2,
+            "coverage": 1,
+            "exact": false,
+            "addressMatch": false,
+            "matches": true
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "nature_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJ1ZrmCnZMXTQRV2jCWjAX0eQ"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 1,
+      "visitId": "visit-4",
+      "place": {
+        "googlePlaceId": "ChIJV_ylvHZMXTQREqRaXJKTJds",
+        "name": "野柳美觀園海鮮餐廳 - 當季嚴選/平價活海鮮",
+        "displayNameLanguageCode": "zh-TW",
+        "types": [
+          "seafood_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "156號",
+            "shortText": "156號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "港東路",
+            "shortText": "港東路",
+            "types": [
+              "route"
+            ],
+            "languageCode": "zh-TW"
+          },
+          {
+            "longText": "Yehliu",
+            "shortText": "Yehliu",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Yeliu Village",
+            "shortText": "Yeliu Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Wanli District",
+            "shortText": "Wanli District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "207",
+            "shortText": "207",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "207 대만 New Taipei City, Wanli District, Yeliu Village, 港東路156號",
+        "primaryType": "seafood_restaurant",
+        "latitude": 25.2050764,
+        "longitude": 121.6897369,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 19,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 2,
+        "status": "confirmed",
+        "reason": "comparable_name_evidence",
+        "requestName": "美觀園海鮮餐廳",
+        "candidateName": "野柳美觀園海鮮餐廳 當季嚴選 平價活海鮮",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "美觀園海鮮餐廳"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "美觀園海鮮餐廳"
+            ],
+            "numerator": 1,
+            "denominator": 1,
+            "coverage": 1,
+            "exact": false,
+            "addressMatch": false,
+            "matches": true
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJV_ylvHZMXTQREqRaXJKTJds"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 2,
+      "visitId": "visit-5",
+      "place": {
+        "googlePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY",
+        "name": "스펀라오지에",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "tourist_attraction",
+          "historical_place",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "81號",
+            "shortText": "81號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Shifen Street",
+            "shortText": "Shifen St",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Shifen Village",
+            "shortText": "Shifen Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Pingxi District",
+            "shortText": "Pingxi District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "226",
+            "shortText": "226",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 81號, Shifen St, Shifen Village, Pingxi District, New Taipei City, 대만 226",
+        "primaryType": "tourist_attraction",
+        "latitude": 25.0423966,
+        "longitude": 121.77636620000001,
+        "regularOpeningHours": null,
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "十分老街 스펀 옛거리",
+        "candidateName": "스펀라오지에",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "스펀",
+              "옛거리"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "스펀",
+              "옛거리"
+            ],
+            "numerator": 1,
+            "denominator": 2,
+            "coverage": 0.5,
+            "exact": false,
+            "addressMatch": false,
+            "matches": false
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "street_visit_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJ_____y9RXTQRvnNyOkDE3vY"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 3,
+      "visitId": "visit-6",
+      "place": {
+        "googlePlaceId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA",
+        "name": "스펀폭포",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "tourist_attraction",
+          "scenic_spot",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "136號",
+            "shortText": "136號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "南山坪",
+            "shortText": "南山坪",
+            "types": [
+              "route"
+            ],
+            "languageCode": "und"
+          },
+          {
+            "longText": "Nanshan Village",
+            "shortText": "Nanshan Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Pingxi District",
+            "shortText": "Pingxi District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "226",
+            "shortText": "226",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 136號, 南山坪, Nanshan Village, Pingxi District, New Taipei City, 대만 226",
+        "primaryType": "tourist_attraction",
+        "latitude": 25.048960899999997,
+        "longitude": 121.78745079999999,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 3,
+        "status": "confirmed",
+        "reason": "comparable_name_evidence",
+        "requestName": "十分瀑布 스펀폭포",
+        "candidateName": "스펀폭포",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "스펀폭포"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "스펀폭포"
+            ],
+            "numerator": 1,
+            "denominator": 1,
+            "coverage": 1,
+            "exact": true,
+            "addressMatch": false,
+            "matches": true
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "provider_named_nature_attraction"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJ8Z5my_JQXTQRSSmYoOP3EbA"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 4,
+      "visitId": "visit-7",
+      "place": {
+        "googlePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8",
+        "name": "지우펀 라오지에",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "tourist_attraction",
+          "historical_landmark",
+          "historical_place",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "Jishan Street",
+            "shortText": "Jishan St",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Ruifang District",
+            "shortText": "Ruifang District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "224",
+            "shortText": "224",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "Jishan St, Ruifang District, New Taipei City, 대만 224",
+        "primaryType": "tourist_attraction",
+        "latitude": 25.109806,
+        "longitude": 121.84522299999999,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T12:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "九份老街 지우펀 옛거리",
+        "candidateName": "지우펀 라오지에",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "지우펀",
+              "옛거리"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "지우펀",
+              "옛거리"
+            ],
+            "numerator": 1,
+            "denominator": 2,
+            "coverage": 0.5,
+            "exact": false,
+            "addressMatch": false,
+            "matches": false
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "street_visit_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJcZT7-hdFXTQR0qekplqCFV8"
+    },
+    {
+      "date": "2026-11-04",
+      "visitIndex": 5,
+      "visitId": "visit-8",
+      "place": {
+        "googlePlaceId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM",
+        "name": "장기전통어환",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "taiwanese_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "25號",
+            "shortText": "25號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Jishan Street",
+            "shortText": "Jishan St",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Yongqing Village",
+            "shortText": "Yongqing Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Ruifang District",
+            "shortText": "Ruifang District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "224",
+            "shortText": "224",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 25號, Jishan St, Yongqing Village, Ruifang District, New Taipei City, 대만 224",
+        "primaryType": "taiwanese_restaurant",
+        "latitude": 25.1091682,
+        "longitude": 121.8456282,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 40
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 40
+              },
+              "close": {
+                "day": 1,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 40
+              },
+              "close": {
+                "day": 2,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 40
+              },
+              "close": {
+                "day": 3,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 40
+              },
+              "close": {
+                "day": 4,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 40
+              },
+              "close": {
+                "day": 5,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 40
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T11:30:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "九份張記傳統魚丸",
+        "candidateName": "장기전통어환",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJLbR5IhhFXTQRj2UzXC_E_lM"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 0,
+      "visitId": "visit-9",
+      "place": {
+        "googlePlaceId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns",
+        "name": "Guandu Nature Park",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "park",
+          "nature_preserve",
+          "tourist_attraction",
+          "non_profit_organization",
+          "association_or_organization",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "55號",
+            "shortText": "55號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Guandu Road",
+            "shortText": "Guandu Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Guandu",
+            "shortText": "Guandu",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "北投區",
+            "shortText": "北投區",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "zh"
+          },
+          {
+            "longText": "Beitou District",
+            "shortText": "Beitou District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "112",
+            "shortText": "112",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 55號, Guandu Rd, 北投區 Beitou District, Taipei City, 대만 112",
+        "primaryType": "park",
+        "latitude": 25.119452499999998,
+        "longitude": 121.46943449999999,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "關渡自然公園 관두자연공원",
+        "candidateName": "guandu nature park",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "nature_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJ5zkxI2yvQjQR-kyqKyvvdns"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 1,
+      "visitId": "visit-10",
+      "place": {
+        "googlePlaceId": "ChIJ01IjiVClQjQRTMyWl7MbX9I",
+        "name": "문화 아게이",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "snack_bar",
+          "taiwanese_restaurant",
+          "meal_takeaway",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "138號",
+            "shortText": "138號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Zhongzheng Road",
+            "shortText": "Zhongzheng Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Caodong Village",
+            "shortText": "Caodong Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Tamsui District",
+            "shortText": "Tamsui District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "251",
+            "shortText": "251",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 138號, Zhongzheng Rd, Caodong Village, Tamsui District, New Taipei City, 대만 251",
+        "primaryType": "snack_bar",
+        "latitude": 25.1697419,
+        "longitude": 121.441221,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T10:30:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "淡水文化阿給",
+        "candidateName": "문화 아게이",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJ01IjiVClQjQRTMyWl7MbX9I"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 2,
+      "visitId": "visit-11",
+      "place": {
+        "googlePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U",
+        "name": "Tamsui Golden Anchor",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "tourist_attraction",
+          "scenic_spot",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "Huanhe Road",
+            "shortText": "Huanhe Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Tamsui District",
+            "shortText": "Tamsui District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "251",
+            "shortText": "251",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "Huanhe Rd, Tamsui District, New Taipei City, 대만 251",
+        "primaryType": "tourist_attraction",
+        "latitude": 25.168909400000004,
+        "longitude": 121.4414592,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "淡水金色水岸",
+        "candidateName": "tamsui golden anchor",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "street_visit_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJdzh9H1GlQjQR_MyByBscV6U"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 3,
+      "visitId": "visit-12",
+      "place": {
+        "googlePlaceId": "ChIJE54YSgClQjQRs6U0g-yWyk8",
+        "name": "淡水漁人碼頭",
+        "displayNameLanguageCode": "zh-TW",
+        "types": [
+          "tourist_attraction",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "Guanhai Road",
+            "shortText": "Guanhai Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Shalun Village",
+            "shortText": "Shalun Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Tamsui District",
+            "shortText": "Tamsui District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "251",
+            "shortText": "251",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "Guanhai Rd, Shalun Village, Tamsui District, New Taipei City, 대만 251",
+        "primaryType": "tourist_attraction",
+        "latitude": 25.1842972,
+        "longitude": 121.41293610000001,
+        "regularOpeningHours": null,
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 3,
+        "status": "confirmed",
+        "reason": "comparable_name_evidence",
+        "requestName": "淡水漁人碼頭",
+        "candidateName": "淡水漁人碼頭",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "淡水漁人碼頭"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "淡水漁人碼頭"
+            ],
+            "numerator": 1,
+            "denominator": 1,
+            "coverage": 1,
+            "exact": true,
+            "addressMatch": false,
+            "matches": true
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "unknown",
+        "reason": "purpose_not_confirmed"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJE54YSgClQjQRs6U0g-yWyk8"
+    },
+    {
+      "date": "2026-11-05",
+      "visitIndex": 4,
+      "visitId": "visit-13",
+      "place": {
+        "googlePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0",
+        "name": "Dark Palace Taiwanese Gourmet",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "taiwanese_restaurant",
+          "chinese_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "11-10號",
+            "shortText": "11-10號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Zhongzheng Road",
+            "shortText": "Zhongzheng Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Caodong Village",
+            "shortText": "Caodong Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Tamsui District",
+            "shortText": "Tamsui District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "New Taipei City",
+            "shortText": "New Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "251",
+            "shortText": "251",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 11-10號, Zhongzheng Rd, Caodong Village, Tamsui District, New Taipei City, 대만 251",
+        "primaryType": "taiwanese_restaurant",
+        "latitude": 25.1691959,
+        "longitude": 121.4432845,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 30
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T12:30:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "黑殿飯店 岩岸店",
+        "candidateName": "dark palace taiwanese gourmet",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJFSbFVlilQjQRdX_8QpjPxc0"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 0,
+      "visitId": "visit-14",
+      "place": {
+        "googlePlaceId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM",
+        "name": "Dagouxi Waterfront Park",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "park",
+          "scenic_spot",
+          "tourist_attraction",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "네이후 구",
+            "shortText": "네이후 구",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "타이베이",
+            "shortText": "타이베이",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "114",
+            "shortText": "114",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "114 대만 타이베이 네이후 구",
+        "primaryType": "park",
+        "latitude": 25.0890977,
+        "longitude": 121.5984797,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "大溝溪生態治水園區",
+        "candidateName": "dagouxi waterfront park",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "nature_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJO41Xwu6sQjQRX8DLpyPUbNM"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 1,
+      "visitId": "visit-15",
+      "place": {
+        "googlePlaceId": "ChIJGWd9fuysQjQRrbiebsWZitw",
+        "name": "廚房客家小館",
+        "displayNameLanguageCode": "zh-TW",
+        "types": [
+          "chinese_restaurant",
+          "restaurant",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "347號",
+            "shortText": "347號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Section 4, Chenggong Road",
+            "shortText": "Section 4, Chenggong Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Xiuhu Village",
+            "shortText": "Xiuhu Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Neihu District",
+            "shortText": "Neihu District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "114",
+            "shortText": "114",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 347號, Section 4, Chenggong Rd, Xiuhu Village, Neihu District, Taipei City, 대만 114",
+        "primaryType": "chinese_restaurant",
+        "latitude": 25.0845323,
+        "longitude": 121.5995961,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 21,
+                "minute": 0
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T13:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 3,
+        "status": "confirmed",
+        "reason": "comparable_name_evidence",
+        "requestName": "廚房客家小館",
+        "candidateName": "廚房客家小館",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "廚房客家小館"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "廚房客家小館"
+            ],
+            "numerator": 1,
+            "denominator": 1,
+            "coverage": 1,
+            "exact": true,
+            "addressMatch": false,
+            "matches": true
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJGWd9fuysQjQRrbiebsWZitw"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 2,
+      "visitId": "visit-16",
+      "place": {
+        "googlePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI",
+        "name": "다후 공원 (팡자이 공원)",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "city_park",
+          "tourist_attraction",
+          "park",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "31",
+            "shortText": "31",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Section 5, Chenggong Road",
+            "shortText": "Section 5, Chenggong Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Xiuhu Village",
+            "shortText": "Xiuhu Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Neihu District",
+            "shortText": "Neihu District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "114",
+            "shortText": "114",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 31, Section 5, Chenggong Rd, Xiuhu Village, Neihu District, Taipei City, 대만 114",
+        "primaryType": "city_park",
+        "latitude": 25.082535099999998,
+        "longitude": 121.60316399999998,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "大湖公園 다후공원",
+        "candidateName": "다후 공원 팡자이 공원",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "다후공원"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "다후공원"
+            ],
+            "numerator": 0,
+            "denominator": 1,
+            "coverage": 0,
+            "exact": false,
+            "addressMatch": false,
+            "matches": false
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "nature_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJL25qhuqsQjQRjzwIZ7a6UbI"
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 3,
+      "visitId": "visit-17",
+      "place": null,
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": null
+    },
+    {
+      "date": "2026-11-06",
+      "visitIndex": 4,
+      "visitId": "visit-18",
+      "place": {
+        "googlePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ",
+        "name": "Lane 737 Food Street",
+        "displayNameLanguageCode": "en",
+        "types": [
+          "market",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "Lane 737, Section 1, Neihu Road",
+            "shortText": "Lane 737, Section 1, Neihu Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Neihu District",
+            "shortText": "Neihu District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "114",
+            "shortText": "114",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "Lane 737, Section 1, Neihu Rd, Neihu District, Taipei City, 대만 114",
+        "primaryType": "market",
+        "latitude": 25.079861599999997,
+        "longitude": 121.57821399999997,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 16,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T16:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 1,
+        "status": "unknown",
+        "reason": "translation_unknown",
+        "requestName": "內湖737商圈",
+        "candidateName": "lane 737 food street",
+        "sameScript": false,
+        "qualifiers": [],
+        "comparisons": []
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJv3OYmGOsQjQRsUnmjm-AllQ"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 0,
+      "visitId": "visit-19",
+      "place": {
+        "googlePlaceId": "ChIJe1ASN0-pQjQRIeghXqXkkAg",
+        "name": "타이베이 식물원",
+        "displayNameLanguageCode": "ko",
+        "types": [
+          "botanical_garden",
+          "tourist_attraction",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "53號",
+            "shortText": "53號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Nanhai Road",
+            "shortText": "Nanhai Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Bo'ai Special Zone",
+            "shortText": "Bo'ai Special Zone",
+            "types": [
+              "neighborhood",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Nanmen Village",
+            "shortText": "Nanmen Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Zhongzheng District",
+            "shortText": "Zhongzheng District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "100",
+            "shortText": "100",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 53號, Nanhai Rd, Nanmen Village, Zhongzheng District, Taipei City, 대만 100",
+        "primaryType": "botanical_garden",
+        "latitude": 25.031851099999997,
+        "longitude": 121.50945929999999,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 5,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 5,
+                "minute": 30
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 5,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 5,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 5,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 5,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 5,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T12:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 3,
+        "status": "confirmed",
+        "reason": "comparable_name_evidence",
+        "requestName": "台北植物園 타이베이 식물원",
+        "candidateName": "타이베이 식물원",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "타이베이",
+              "식물원"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "타이베이",
+              "식물원"
+            ],
+            "numerator": 2,
+            "denominator": 2,
+            "coverage": 1,
+            "exact": true,
+            "addressMatch": false,
+            "matches": true
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "unknown",
+        "reason": "purpose_not_confirmed"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJe1ASN0-pQjQRIeghXqXkkAg"
+    },
+    {
+      "date": "2026-11-07",
+      "visitIndex": 1,
+      "visitId": "visit-20",
+      "place": {
+        "googlePlaceId": "ChIJYc6aBCipQjQRhBT3qZzWX5c",
+        "name": "南門市場美食廣場",
+        "displayNameLanguageCode": "zh-TW",
+        "types": [
+          "food_court",
+          "food",
+          "point_of_interest",
+          "establishment"
+        ],
+        "addressComponents": [
+          {
+            "longText": "8號",
+            "shortText": "8號",
+            "types": [
+              "street_number"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "Section 1, Roosevelt Road",
+            "shortText": "Section 1, Roosevelt Rd",
+            "types": [
+              "route"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Longfu Village",
+            "shortText": "Longfu Village",
+            "types": [
+              "administrative_area_level_3",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Zhongzheng District",
+            "shortText": "Zhongzheng District",
+            "types": [
+              "administrative_area_level_2",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "Taipei City",
+            "shortText": "Taipei City",
+            "types": [
+              "administrative_area_level_1",
+              "political"
+            ],
+            "languageCode": "en"
+          },
+          {
+            "longText": "대만",
+            "shortText": "TW",
+            "types": [
+              "country",
+              "political"
+            ],
+            "languageCode": "ko"
+          },
+          {
+            "longText": "100",
+            "shortText": "100",
+            "types": [
+              "postal_code"
+            ],
+            "languageCode": "ko"
+          }
+        ],
+        "countryCode": "TW",
+        "address": "No. 8號, Section 1, Roosevelt Rd, Longfu Village, Zhongzheng District, Taipei City, 대만 100",
+        "primaryType": "food_court",
+        "latitude": 25.0324803,
+        "longitude": 121.51800340000001,
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 19,
+                "minute": 0
+              }
+            }
+          ],
+          "nextCloseTime": "2026-12-02T11:00:00Z"
+        },
+        "utcOffsetMinutes": 480
+      },
+      "identityEvidence": {
+        "accepted": true,
+        "strength": 2,
+        "status": "confirmed",
+        "reason": "comparable_name_evidence",
+        "requestName": "南門市場",
+        "candidateName": "南門市場美食廣場",
+        "sameScript": true,
+        "qualifiers": [],
+        "comparisons": [
+          {
+            "tokens": [
+              "南門市場"
+            ],
+            "facility": null,
+            "candidateFacility": null,
+            "facilityConflict": false,
+            "distinctive": [
+              "南門市場"
+            ],
+            "numerator": 1,
+            "denominator": 1,
+            "coverage": 1,
+            "exact": false,
+            "addressMatch": false,
+            "matches": true
+          }
+        ]
+      },
+      "compatibilityEvidence": {
+        "status": "compatible",
+        "reason": "food_experience_facility"
+      },
+      "provenance": "ai_search",
+      "identityAction": "preserve",
+      "previousGooglePlaceId": "ChIJYc6aBCipQjQRhBT3qZzWX5c"
+    }
+  ],
+  "semanticReview": "도심 관광은 줄이고 공원, 산책로, 호수, 해변처럼 자연을 여유롭게 즐길 수 있는 일정으로 구성해 주세요.\n하루는 예.스.지.펀 관광으로 빼주세요",
+  "searchContext": [
+    "{\"type\":\"search\",\"queries\":[\"예스지펀 예류 스펀 지우펀 스펀폭포 구성\",\"site:northguan-nsa.gov.tw Yehliu 8 17 opening 2026\",\"site:newtaipei.travel Shifen Waterfall 9 17 Shifen Old Street Jiufen\",\"site:travel.taipei Daan Forest Park Dahu Park Guandu Nature Park Taipei\"],\"query\":\"예스지펀 예류 스펀 지우펀 스펀폭포 구성\",\"sources\":[{\"type\":\"url\",\"url\":\"https://newtaipei.travel/en/Attractions/Detail/111592\"},{\"type\":\"url\",\"url\":\"https://travel.taipei/en/attraction/details/524\"},{\"type\":\"url\",\"url\":\"https://experiences.myrealtrip.com/products/3885408\"},{\"type\":\"url\",\"url\":\"https://mokaair.com/ko/guides/howto/jiufen-shifen-yehliu-day-trip\"},{\"type\":\"url\",\"url\":\"https://taiwanbite.com/blog-yehliu-jiufen-taxi-vs-bus-tour\"},{\"type\":\"url\",\"url\":\"https://sscd.verygoodtour.com/sm/Product/PackageDetail?PriceSeq=0&ProCode=APP118-260705ZE4\"},{\"type\":\"url\",\"url\":\"https://www.myrealtrip.com/experiences/products/3886664\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/en/shop/business-district\"},{\"type\":\"url\",\"url\":\"https://newtaipei.trav",
+    "{\"type\":\"search\",\"queries\":[\"Yehliu Geopark official opening hours 08 17 野柳地質公園\",\"site:railway.gov.tw 平溪線 十分 2026 11 復駛 瑞芳\",\"site:newtaipei.travel 九份 老街 阿柑姨 魚丸 lunch 九份 傳統 魚丸 十分 老街 十分 幸福食堂\",\"site:bus.taipei 野柳 790 基隆 瑞芳 788 2026\"],\"query\":\"Yehliu Geopark official opening hours 08 17 野柳地質公園\",\"sources\":[{\"type\":\"url\",\"url\":\"https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice?fr=75991C0401C0401M03&language=TW\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/en/attractions/detail/111495\"},{\"type\":\"url\",\"url\":\"https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewStaInfo/7332\"},{\"type\":\"url\",\"url\":\"https://www.tad.gov.tw/m1.aspx?id=2890&sNo=0001091\"},{\"type\":\"url\",\"url\":\"https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_a15011000h_000040\"},{\"type\":\"url\",\"url\":\"https://www.northguan-nsa.gov.tw/common/down.ashx?Lang=1&SNo=10005729#page=1\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/zh-tw/shop/detail/206364\"},{\"type\":\"url\",\"url\":\"https://www.ylgeopark.org.tw",
+    "{\"type\":\"search\",\"queries\":[\"平溪線 2026 10 11 月 復駛 十分 台鐵 2026 4\",\"野柳 海鮮 美觀園 食堂 野柳 11 萬里 新北 望海亭\",\"關渡自然公園 週四 開放 09 17 淡水 金色水岸 沙崙 淡水 阿給 文化阿給 淡水 黑殿飯店 營業\",\"site:travel.taipei 大湖公園 大溝溪 親水公園 737 內湖 夜市\"],\"query\":\"平溪線 2026 10 11 月 復駛 十分 台鐵 2026 4\",\"sources\":[{\"type\":\"url\",\"url\":\"https://gd-park.org.tw/guide/32\"},{\"type\":\"url\",\"url\":\"https://gd-park.org.tw/page/35\"},{\"type\":\"url\",\"url\":\"https://gd-park.org.tw/en/hours\"},{\"type\":\"url\",\"url\":\"https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=6ZmE5Lu2LTExNOW5tOiHuuWMl%2BW4guS4u%2BimgeingOWFiemBiuaGqeaTmum7nueHn%2BalreaZgumWk%2BS4gOimveihqC5wZGY%3D&u=LzAwMS9VcGxvYWQvMzA4L3JlbGZpbGUvMTAxNjIvOTQzNDY5MC9lOGYwMTNiNi1kMjYxLTQ4NDMtYWRhNy1hYTBlODEwMTgyYmMucGRm#page=1\"},{\"type\":\"url\",\"url\":\"https://www.pingxi.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&dataserno=76040c1ae38d49ba3589307c377a0fad&id=b4cafbf11e0d8c3b&mserno=6bcedc9ff2a32c29a5cb9fa7672209df\"},{\"type\":\"url\",\"url\":\"https://www.guandu-natureart.tw/visit\"},{\"type\":\"url\",\"url\":\"https://www.railway.go",
+    "{\"type\":\"search\",\"queries\":[\"site:travel.taipei \\\"大溝溪\\\" \\\"大湖公園\\\" 內湖\",\"site:travel.taipei 內湖 737 夜市 美食\",\"site:newtaipei.travel 淡水 文化阿給 黑殿飯店 本店 淡水漁人碼頭\",\"台北植物園 開放 2026 南門市場 二樓 合歡刀削麵 永康街 永康牛肉麵 official\"],\"query\":\"site:travel.taipei \\\"大溝溪\\\" \\\"大湖公園\\\" 內湖\",\"sources\":[{\"type\":\"url\",\"url\":\"https://www.tcma.gov.taipei/News_Content.aspx?n=2C62B1A893F3E530&s=A2AD1B693C0694A8&sms=F2408AF2AB129F44\"},{\"type\":\"url\",\"url\":\"https://www.tpnanmen.org.tw/article/136?clsid=31\"},{\"type\":\"url\",\"url\":\"https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=6ZmE5Lu2LTExNOW5tOiHuuWMl%2BW4guS4u%2BimgeingOWFiemBiuaGqeaTmum7nueHn%2BalreaZgumWk%2BS4gOimveihqC5wZGY%3D&u=LzAwMS9VcGxvYWQvMzA4L3JlbGZpbGUvMTAxNjIvOTQzNDY5MC9lOGYwMTNiNi1kMjYxLTQ4NDMtYWRhNy1hYTBlODEwMTgyYmMucGRm#page=2\"},{\"type\":\"url\",\"url\":\"https://www.travel.taipei/zh-tw/attraction/details/2270\"},{\"type\":\"url\",\"url\":\"https://www.travel.taipei/zh-tw/news/details/48421/\"},{\"type\":\"url\",\"url\":\"https://www.travel.taipei/en/attraction/details/2482\"},{\"type\":\"url\"",
+    "{\"type\":\"search\",\"queries\":[\"淡水 文化阿給 site:newtaipei.travel OR site:northguan-nsa.gov.tw\",\"淡水 黑殿飯店 本店 週四 site:heydian.com OR site:newtaipei.travel OR site:northguan-nsa.gov.tw\",\"site:newtaipei.travel 淡水 漁人碼頭 金色水岸\",\"site:travel.taipei 永康街 金雞園 東門 分店 營業 大安\"],\"query\":\"淡水 文化阿給 site:newtaipei.travel OR site:northguan-nsa.gov.tw\",\"sources\":[{\"type\":\"url\",\"url\":\"https://newtaipei.travel/zh-tw/shop/detail/206815\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/zh-tw/attractions/detail/209657\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/ja/shop/detail/402809\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/zh-cn/attractions/detail/209657\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/zh-tw/tour/196\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/file/1132#page=16\"},{\"type\":\"url\",\"url\":\"https://www.travel.taipei/ja/attraction/details/1710\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/zh-cn/tour/986\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/route2taiwan/zh-tw/explore\"},{\"type\":\"url\",\"url\"",
+    "{\"type\":\"search\",\"queries\":[\"黑殿飯店 本店 淡水 排骨 11:00 20:00 官方\",\"大湖公園 內湖 午餐 IKEA no 大湖公園 餐廳 內湖站 小吃 霸味\",\"site:tbri.gov.tw OR site:tfri.gov.tw 台北植物園 開放 2026 11\",\"九份張記傳統魚丸 星期三 營業 19:00 好公道金雞園 星期二 20:00 台北\"],\"query\":\"黑殿飯店 本店 淡水 排骨 11:00 20:00 官方\",\"sources\":[{\"type\":\"url\",\"url\":\"https://guide.michelin.com/tw/zh_TW/northern-taiwan/new-taipei-city_2853082/restaurant/zhang-ji-fish-ball\"},{\"type\":\"url\",\"url\":\"https://tw.openrice.com/zh-tw/newtaipei-keelung/r-%E4%B9%9D%E4%BB%BD%E5%BC%B5%E8%A8%98%E5%82%B3%E7%B5%B1%E9%AD%9A%E4%B8%B8%E5%BA%97-%E7%91%9E%E8%8A%B3%E5%8D%80-%E5%8F%B0%E7%81%A3%E6%96%99%E7%90%86-%E5%8F%B0%E5%BC%8F%E5%B0%8F%E5%90%83-r23591\"},{\"type\":\"url\",\"url\":\"https://www.ikea.com.tw/zh/store/nei-hu/info\"},{\"type\":\"url\",\"url\":\"https://newtaipei.travel/zh-tw/shop/detail/206364\"},{\"type\":\"url\",\"url\":\"https://www.jtb.co.jp/kaigai_guide/asia/taiwan/BCE/110203/\"},{\"type\":\"url\",\"url\":\"https://jiufenoldstreet.com/ja/food\"},{\"type\":\"url\",\"url\":\"https://iesn.tfri.gov.tw/SpeciesCalendarWeek.aspx?dt=20"
+  ]
+}

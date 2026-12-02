@@ -1,3 +1,5 @@
+import { VisitVerificationInfo } from './visit-verification';
+import type { ItineraryItem } from '../../api/itineraries.api';
 import { Pressable, StyleSheet, View } from "react-native";
 import { SortableItem } from "react-native-reanimated-dnd";
 
@@ -5,6 +7,7 @@ import { colors, spacing } from "@/shared/design/tokens";
 import { AppText } from "@/shared/ui/app-text";
 
 type Props = {
+  verificationItem?: ItineraryItem;
   index: number;
   itemCount: number;
   maxIndex?: number;
@@ -22,6 +25,7 @@ type Props = {
 };
 
 export function DraggableItineraryItem({
+  verificationItem,
   description,
   fixed = false,
   fixedLabel = "숙소",
@@ -83,6 +87,7 @@ export function DraggableItineraryItem({
         </View>
         </Pressable>
       </>}
+      {!fixed && verificationItem && <VisitVerificationInfo item={verificationItem} onOpenPlace={onPress} compact />}
       {fixed && onEdit && <Pressable accessibilityLabel={`${placeName} ${fixedLabel} 수정`} hitSlop={8} onPress={onEdit} style={styles.edit}>
         <AppText variant="label" color={colors.primary}>수정</AppText>
       </Pressable>}

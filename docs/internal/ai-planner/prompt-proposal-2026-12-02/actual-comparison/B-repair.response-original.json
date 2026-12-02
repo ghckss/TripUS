@@ -1,0 +1,701 @@
+{
+  "rawOutputText": "{\n  \"days\": [\n    {\n      \"date\": \"2026-11-03\",\n      \"visits\": [\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"大安森林公園 (다안삼림공원)\",\n          \"regionName\": \"타이베이시 다안구\",\n          \"startTime\": \"16:00\",\n          \"durationMinutes\": 65,\n          \"description\": \"해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-1\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"好公道金雞園\",\n          \"regionName\": \"타이베이시 다안구\",\n          \"startTime\": \"17:45\",\n          \"durationMinutes\": 55,\n          \"description\": \"융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다.\",\n          \"mealType\": \"dinner\",\n          \"sourceVisitId\": \"visit-2\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        }\n      ]\n    },\n    {\n      \"date\": \"2026-11-04\",\n      \"visits\": [\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"野柳地質公園 (예류 지질공원)\",\n          \"regionName\": \"신베이시 완리구\",\n          \"startTime\": \"09:05\",\n          \"durationMinutes\": 100,\n          \"description\": \"바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-3\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"美觀園海鮮餐廳\",\n          \"regionName\": \"신베이시 완리구\",\n          \"startTime\": \"11:04\",\n          \"durationMinutes\": 45,\n          \"description\": \"예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다.\",\n          \"mealType\": \"lunch\",\n          \"sourceVisitId\": \"visit-4\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"十分老街 (스펀 옛거리)\",\n          \"regionName\": \"신베이시 핑시구\",\n          \"startTime\": \"14:15\",\n          \"durationMinutes\": 35,\n          \"description\": \"상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-5\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"十分瀑布 (스펀폭포)\",\n          \"regionName\": \"신베이시 핑시구\",\n          \"startTime\": \"15:15\",\n          \"durationMinutes\": 55,\n          \"description\": \"계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-6\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"九份老街 (지우펀 옛거리)\",\n          \"regionName\": \"신베이시 루이팡구\",\n          \"startTime\": \"18:00\",\n          \"durationMinutes\": 45,\n          \"description\": \"붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-7\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"九份張記傳統魚丸\",\n          \"regionName\": \"신베이시 루이팡구\",\n          \"startTime\": \"18:50\",\n          \"durationMinutes\": 35,\n          \"description\": \"손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다.\",\n          \"mealType\": \"dinner\",\n          \"sourceVisitId\": \"visit-8\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        }\n      ]\n    },\n    {\n      \"date\": \"2026-11-05\",\n      \"visits\": [\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"關渡自然公園 (관두자연공원)\",\n          \"regionName\": \"타이베이시 베이터우구\",\n          \"startTime\": \"09:45\",\n          \"durationMinutes\": 105,\n          \"description\": \"습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-9\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"淡水紅樓中餐廳\",\n          \"regionName\": \"신베이시 단수이구\",\n          \"startTime\": \"12:50\",\n          \"durationMinutes\": 40,\n          \"description\": \"단수이 옛거리의 붉은 벽돌 건물에서 도미 쌀국수나 소프트셸크랩 요리로 점심을 먹습니다.\",\n          \"mealType\": \"lunch\",\n          \"sourceVisitId\": \"visit-10\",\n          \"placeAction\": \"replace\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"淡水金色水岸\",\n          \"regionName\": \"신베이시 단수이구\",\n          \"startTime\": \"14:00\",\n          \"durationMinutes\": 75,\n          \"description\": \"옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-11\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"淡水漁人碼頭\",\n          \"regionName\": \"신베이시 단수이구\",\n          \"startTime\": \"16:05\",\n          \"durationMinutes\": 75,\n          \"description\": \"어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-12\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"黑殿飯店 岩岸店\",\n          \"regionName\": \"신베이시 단수이구\",\n          \"startTime\": \"18:10\",\n          \"durationMinutes\": 50,\n          \"description\": \"단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다.\",\n          \"mealType\": \"dinner\",\n          \"sourceVisitId\": \"visit-13\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        }\n      ]\n    },\n    {\n      \"date\": \"2026-11-06\",\n      \"visits\": [\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"大溝溪生態治水園區\",\n          \"regionName\": \"타이베이시 네이후구\",\n          \"startTime\": \"10:00\",\n          \"durationMinutes\": 100,\n          \"description\": \"다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-14\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"廚房客家小館\",\n          \"regionName\": \"타이베이시 네이후구\",\n          \"startTime\": \"12:15\",\n          \"durationMinutes\": 55,\n          \"description\": \"객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다.\",\n          \"mealType\": \"lunch\",\n          \"sourceVisitId\": \"visit-15\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"大湖公園 (다후공원)\",\n          \"regionName\": \"타이베이시 네이후구\",\n          \"startTime\": \"13:30\",\n          \"durationMinutes\": 80,\n          \"description\": \"호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-16\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"碧湖步道\",\n          \"regionName\": \"타이베이시 네이후구\",\n          \"startTime\": \"15:45\",\n          \"durationMinutes\": 55,\n          \"description\": \"다후제 131항 입구에서 옛 탄광을 재현한 전시를 살펴보고, 양치식물과 대나무가 자라는 숲길을 천천히 걷습니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-17\",\n          \"placeAction\": \"replace\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"內湖737商圈\",\n          \"regionName\": \"타이베이시 네이후구\",\n          \"startTime\": \"17:45\",\n          \"durationMinutes\": 65,\n          \"description\": \"저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다.\",\n          \"mealType\": \"dinner\",\n          \"sourceVisitId\": \"visit-18\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        }\n      ]\n    },\n    {\n      \"date\": \"2026-11-07\",\n      \"visits\": [\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"台北植物園 (타이베이 식물원)\",\n          \"regionName\": \"타이베이시 중정구\",\n          \"startTime\": \"10:15\",\n          \"durationMinutes\": 95,\n          \"description\": \"연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다.\",\n          \"mealType\": null,\n          \"sourceVisitId\": \"visit-19\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        },\n        {\n          \"savedPlaceId\": null,\n          \"placeName\": \"南門市場\",\n          \"regionName\": \"타이베이시 중정구\",\n          \"startTime\": \"12:15\",\n          \"durationMinutes\": 60,\n          \"description\": \"전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다.\",\n          \"mealType\": \"lunch\",\n          \"sourceVisitId\": \"visit-20\",\n          \"placeAction\": \"preserve\",\n          \"requestEvidence\": null\n        }\n      ]\n    }\n  ]\n}",
+  "parsed": {
+    "days": [
+      {
+        "date": "2026-11-03",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "大安森林公園 (다안삼림공원)",
+            "regionName": "타이베이시 다안구",
+            "startTime": "16:00",
+            "durationMinutes": 65,
+            "description": "해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-1",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "好公道金雞園",
+            "regionName": "타이베이시 다안구",
+            "startTime": "17:45",
+            "durationMinutes": 55,
+            "description": "융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다.",
+            "mealType": "dinner",
+            "sourceVisitId": "visit-2",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          }
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "野柳地質公園 (예류 지질공원)",
+            "regionName": "신베이시 완리구",
+            "startTime": "09:05",
+            "durationMinutes": 100,
+            "description": "바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-3",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "美觀園海鮮餐廳",
+            "regionName": "신베이시 완리구",
+            "startTime": "11:04",
+            "durationMinutes": 45,
+            "description": "예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다.",
+            "mealType": "lunch",
+            "sourceVisitId": "visit-4",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "十分老街 (스펀 옛거리)",
+            "regionName": "신베이시 핑시구",
+            "startTime": "14:15",
+            "durationMinutes": 35,
+            "description": "상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-5",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "十分瀑布 (스펀폭포)",
+            "regionName": "신베이시 핑시구",
+            "startTime": "15:15",
+            "durationMinutes": 55,
+            "description": "계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-6",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "九份老街 (지우펀 옛거리)",
+            "regionName": "신베이시 루이팡구",
+            "startTime": "18:00",
+            "durationMinutes": 45,
+            "description": "붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-7",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "九份張記傳統魚丸",
+            "regionName": "신베이시 루이팡구",
+            "startTime": "18:50",
+            "durationMinutes": 35,
+            "description": "손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다.",
+            "mealType": "dinner",
+            "sourceVisitId": "visit-8",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          }
+        ]
+      },
+      {
+        "date": "2026-11-05",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "關渡自然公園 (관두자연공원)",
+            "regionName": "타이베이시 베이터우구",
+            "startTime": "09:45",
+            "durationMinutes": 105,
+            "description": "습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-9",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "淡水紅樓中餐廳",
+            "regionName": "신베이시 단수이구",
+            "startTime": "12:50",
+            "durationMinutes": 40,
+            "description": "단수이 옛거리의 붉은 벽돌 건물에서 도미 쌀국수나 소프트셸크랩 요리로 점심을 먹습니다.",
+            "mealType": "lunch",
+            "sourceVisitId": "visit-10",
+            "placeAction": "replace",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "淡水金色水岸",
+            "regionName": "신베이시 단수이구",
+            "startTime": "14:00",
+            "durationMinutes": 75,
+            "description": "옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-11",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "淡水漁人碼頭",
+            "regionName": "신베이시 단수이구",
+            "startTime": "16:05",
+            "durationMinutes": 75,
+            "description": "어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-12",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "黑殿飯店 岩岸店",
+            "regionName": "신베이시 단수이구",
+            "startTime": "18:10",
+            "durationMinutes": 50,
+            "description": "단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다.",
+            "mealType": "dinner",
+            "sourceVisitId": "visit-13",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          }
+        ]
+      },
+      {
+        "date": "2026-11-06",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "大溝溪生態治水園區",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "10:00",
+            "durationMinutes": 100,
+            "description": "다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-14",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "廚房客家小館",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "12:15",
+            "durationMinutes": 55,
+            "description": "객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다.",
+            "mealType": "lunch",
+            "sourceVisitId": "visit-15",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "大湖公園 (다후공원)",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "13:30",
+            "durationMinutes": 80,
+            "description": "호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-16",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "碧湖步道",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "15:45",
+            "durationMinutes": 55,
+            "description": "다후제 131항 입구에서 옛 탄광을 재현한 전시를 살펴보고, 양치식물과 대나무가 자라는 숲길을 천천히 걷습니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-17",
+            "placeAction": "replace",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "內湖737商圈",
+            "regionName": "타이베이시 네이후구",
+            "startTime": "17:45",
+            "durationMinutes": 65,
+            "description": "저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다.",
+            "mealType": "dinner",
+            "sourceVisitId": "visit-18",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          }
+        ]
+      },
+      {
+        "date": "2026-11-07",
+        "visits": [
+          {
+            "savedPlaceId": null,
+            "placeName": "台北植物園 (타이베이 식물원)",
+            "regionName": "타이베이시 중정구",
+            "startTime": "10:15",
+            "durationMinutes": 95,
+            "description": "연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다.",
+            "mealType": null,
+            "sourceVisitId": "visit-19",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          },
+          {
+            "savedPlaceId": null,
+            "placeName": "南門市場",
+            "regionName": "타이베이시 중정구",
+            "startTime": "12:15",
+            "durationMinutes": 60,
+            "description": "전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다.",
+            "mealType": "lunch",
+            "sourceVisitId": "visit-20",
+            "placeAction": "preserve",
+            "requestEvidence": null
+          }
+        ]
+      }
+    ]
+  },
+  "responseId": "resp_04e303ec504f26f0006b0fec5d6ec487d090d4ec3d80bcfad8",
+  "status": "completed",
+  "model": "gpt-6.2-sol",
+  "reasoning": {
+    "effort": "medium"
+  },
+  "elapsedMs": 80478,
+  "webSearchCalls": 4,
+  "searches": [
+    {
+      "id": "ws_04e303ec504f26f0006b0fec5f5ca087d0ac7a41b73490c1ee",
+      "type": "web_search_call",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "queries": [
+          "site:travel.taipei Neihu Bihu Park 碧湖公園 open Taipei 內湖",
+          "淡水 中正路 午餐 餐廳 淡水老街 滬尾豆花 老牌肉包 佘家孔雀蛤 官方 新北市 餐廳 營業 淡水",
+          "예.스.지.펀 예스지펀 예류 스펀 지우펀 스펀폭포"
+        ],
+        "query": "site:travel.taipei Neihu Bihu Park 碧湖公園 open Taipei 內湖",
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://travel.taipei/zh-tw/attraction/details/199"
+          },
+          {
+            "type": "url",
+            "url": "https://www.economic.ntpc.gov.tw/Api/ShoppingDistrict/Detail?id=15"
+          },
+          {
+            "type": "url",
+            "url": "https://taiwanbite.com/blog-yehliu-jiufen-taxi-vs-bus-tour"
+          },
+          {
+            "type": "url",
+            "url": "https://experiences.myrealtrip.com/products/3521416"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/ko/attraction/details/1114"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mytravelnotes.co.kr/taiwan-yes-tour-meeting-admission-luggage-guide"
+          },
+          {
+            "type": "url",
+            "url": "https://tour.yanolja.com/tna/products/710958ef-632a-4581-8de9-56cbdd84f2a7?endDate=2027-09-11&startDate=2026-09-12"
+          },
+          {
+            "type": "url",
+            "url": "https://experiences.myrealtrip.com/products/3409917"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/zh-cn/attraction/details/199/"
+          },
+          {
+            "type": "url",
+            "url": "https://hard2die.tistory.com/1312"
+          },
+          {
+            "type": "url",
+            "url": "https://mungmu.tistory.com/139?category=791923"
+          },
+          {
+            "type": "url",
+            "url": "https://www.yuanchuang.com.tw/zh-TW/pages/%E6%B7%A1%E6%B0%B4%E8%80%81%E8%A1%97%E5%BA%97"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cdri.org.tw/files/file_pool/1/0L287311038161813900/Danshui%20in%20New%20Taipei%20City%20Tourist%20Map.pdf#page=2"
+          },
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/zh-tw/trip/downloadtourpdf?id=343#page=9"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/file/2803/#page=23"
+          },
+          {
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=JKpOZOrD5os"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ntpc.gov.tw/uploaddowndoc?dis=news&file=news%2F202605071818034.pdf&filedisplay=%E6%96%B0%E8%81%9E%E7%A8%BF%E9%99%84%E4%BB%B6-2026%E6%B7%A1%E6%B1%9F%E8%88%AA%E6%B5%B7%E8%B6%A3%E6%96%B0%E5%8C%97%E5%B9%A3%E5%8F%8A%E5%95%86%E5%AE%B6%E6%97%85%E5%AE%BF%E5%84%AA%E6%83%A0.pdf&flag=doc#page=2"
+          },
+          {
+            "type": "url",
+            "url": "https://chihleeir.chihlee.edu.tw/bitstream/310993300Q/3174/2/%25E7%2582%25BA%25E6%2597%25A5%25E6%259C%25AC%25E8%25A7%2580%25E5%2585%2589%25E5%25AE%25A2%25E5%25AE%2589%25E6%258E%2592%25E8%25A1%258C%25E7%25A8%258B_%25E6%258E%25A2%25E8%25A8%258E%25E5%258F%25B0%25E5%258C%2597%25E4%25B8%2580%25E6%2597%25A5%25E9%2581%258A.pdf#page=62"
+          },
+          {
+            "type": "url",
+            "url": "https://travel.taipei/file/2868/#page=49"
+          },
+          {
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=dGyMxu_U38w"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E8%80%81%E8%A1%97"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E5%8D%80"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E5%95%86%E5%9C%88"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E6%BB%AC%E5%B0%BE%E8%97%9D%E6%96%87%E4%BC%91%E9%96%92%E5%9C%92%E5%8D%80"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E8%B2%B3%E6%A8%93%E9%A4%90%E5%BB%B3"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4_%28%E5%A4%A7%E5%AD%97%29"
+          },
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/zh-tw/shop/detail/206815"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ws_04e303ec504f26f0006b0fec66f52487d0affe7f1a392313bd",
+      "type": "web_search_call",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "queries": [
+          "site:travel.taipei 白石湖吊橋 2026 封閉 11",
+          "site:gov.taipei 白石湖吊橋 2026 11 修繕 封閉",
+          "site:travel.taipei 內湖 剪刀石山 金面山步道 碧湖步道 內湖",
+          "site:newtaipei.travel 佘家孔雀蛤 淡水 營業"
+        ],
+        "query": "site:travel.taipei 白石湖吊橋 2026 封閉 11",
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/zh-tw/shop/detail/206815"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/zh-tw/attraction/details/230"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/zh-tw/attraction/nearby-attractions/199"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/zh-tw/attraction/details/181?OpBrowser=1"
+          },
+          {
+            "type": "url",
+            "url": "https://english.udd.gov.taipei/News_Content.aspx?n=DD9CEC17A97FBC64&s=3A4A9D4FBFEB3B19&sms=72544237BBE4C5F6"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/zh-cn/attraction/details/181"
+          },
+          {
+            "type": "url",
+            "url": "https://pda5284.gov.taipei/MQS/stoplocation.jsp?slid=1165608547"
+          },
+          {
+            "type": "url",
+            "url": "https://www-ws.gov.taipei/001/Upload/356/relfile/31114/9381615/ad0f80d4-a8b6-4a20-8a78-dc8d22b9ab9c.pdf#page=19"
+          },
+          {
+            "type": "url",
+            "url": "https://travel.taipei/file/35560/#page=2"
+          },
+          {
+            "type": "url",
+            "url": "https://www.geo.gov.taipei/News_Content.aspx?n=AFC545DE0EBF76A8&s=8B0FE8D85484DD0C&sms=78D644F2755ACCAA"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/zh-tw/attraction/all-regions/outing-locations%2Cnorthern-taiwan?location=87&mode=list&page=1&sortby=location"
+          },
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/ja/Attractions/Detail/111727"
+          },
+          {
+            "type": "url",
+            "url": "https://tct.gov.taipei/News_Content.aspx?n=B4C9AF5D5D4BF947&s=2D0E58B9515B8C93&sms=72544237BBE4C5F6"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/zh-tw/attraction/nearby-attractions/230?page=1"
+          },
+          {
+            "type": "url",
+            "url": "https://www.geo.gov.taipei/News_Content.aspx?n=23285747C0511EC4&s=F03CCC4CB0201233&sms=72544237BBE4C5F6"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/file/2442/#page=78"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/file/2806/#page=23"
+          },
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/file/3935/#page=6"
+          },
+          {
+            "type": "url",
+            "url": "https://www.travel.taipei/file/2292/#page=43"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ws_04e303ec504f26f0006b0fec6c83a087d08e8f8cde0f82ec29",
+      "type": "web_search_call",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "queries": [
+          "淡水文化阿給 中正路138 菜單 肉燥飯 滷肉飯 文化阿給",
+          "白石湖吊橋 2026 十一月 11月 開放 11/6 2026 115",
+          "淡水 老淡水廟口魯肉飯 營業 菜單 中正路"
+        ],
+        "query": "淡水文化阿給 中正路138 菜單 肉燥飯 滷肉飯 文化阿給",
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/zh-tw/shop/detail/206815"
+          },
+          {
+            "type": "url",
+            "url": "https://villa.com.tw/%E6%B7%A1%E6%B0%B4%E6%96%87%E5%8C%96%E9%98%BF%E7%B5%A6/"
+          },
+          {
+            "type": "url",
+            "url": "https://wanteatfood.com/92315"
+          },
+          {
+            "type": "url",
+            "url": "https://udn.com/news/amp/story/7323/9535068"
+          },
+          {
+            "type": "url",
+            "url": "https://www.fonfood.com/store/792472"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ntpc.gov.tw/uploaddowndoc?dis=news&file=news%2F202605071818034.pdf&filedisplay=%E6%96%B0%E8%81%9E%E7%A8%BF%E9%99%84%E4%BB%B6-2026%E6%B7%A1%E6%B1%9F%E8%88%AA%E6%B5%B7%E8%B6%A3%E6%96%B0%E5%8C%97%E5%B9%A3%E5%8F%8A%E5%95%86%E5%AE%B6%E6%97%85%E5%AE%BF%E5%84%AA%E6%83%A0.pdf&flag=doc#page=2"
+          },
+          {
+            "type": "url",
+            "url": "https://srclogistic.com/article/924007"
+          },
+          {
+            "type": "url",
+            "url": "https://elainelife.com/tamsui-culture-agei/"
+          },
+          {
+            "type": "url",
+            "url": "https://www.findcompany.com.tw/%E8%80%81%E6%B7%A1%E6%B0%B4%E5%BB%9F%E5%8F%A3%E9%AD%AF%E8%82%89%E9%A3%AF"
+          },
+          {
+            "type": "url",
+            "url": "https://www.moea.gov.tw/mns/populace/news/wHandNews_File.ashx?file_id=121869#page=30"
+          },
+          {
+            "type": "url",
+            "url": "https://www.fonfood.com/store/687077"
+          },
+          {
+            "type": "url",
+            "url": "https://icecreamcat.tw/jay-chou/"
+          },
+          {
+            "type": "url",
+            "url": "https://blake.com.tw/blog/post/wenhua-a-gei"
+          },
+          {
+            "type": "url",
+            "url": "https://www.popdaily.com.tw/forum/food/1205347?is_app=true"
+          },
+          {
+            "type": "url",
+            "url": "https://chihleeir.chihlee.edu.tw/bitstream/310993300Q/3174/2/%25E7%2582%25BA%25E6%2597%25A5%25E6%259C%25AC%25E8%25A7%2580%25E5%2585%2589%25E5%25AE%25A2%25E5%25AE%2589%25E6%258E%2592%25E8%25A1%258C%25E7%25A8%258B_%25E6%258E%25A2%25E8%25A8%258E%25E5%258F%25B0%25E5%258C%2597%25E4%25B8%2580%25E6%2597%25A5%25E9%2581%258A.pdf#page=62"
+          },
+          {
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=JKpOZOrD5os"
+          },
+          {
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=lDkJXkoCsXU"
+          },
+          {
+            "type": "url",
+            "url": "https://www.yuanchuang.com.tw/zh-TW/pages/%E6%B7%A1%E6%B0%B4%E8%80%81%E8%A1%97%E5%BA%97"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ws_04e303ec504f26f0006b0fec782c4087d096314e6e28913da2",
+      "type": "web_search_call",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "queries": [
+          "老王牛肉麵 淡水 中正美食廣場 營業 星期四 菜單",
+          "淡水紅樓中餐廳 官方 菜單 營業 週四 淡水紅樓",
+          "site:newtaipei.travel 福又又 淡水 肉燥飯 魚丸"
+        ],
+        "query": "老王牛肉麵 淡水 中正美食廣場 營業 星期四 菜單",
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/zh-tw/shop/detail/206898"
+          },
+          {
+            "type": "url",
+            "url": "https://www.newtaipeimarket.ntpc.gov.tw/tc/mapDetail.aspx?chk=10ca6d18-8dbb-4557-a787-b93b7f993979&id=16&mid=26&param=pn%3D1%26cid%3D44%26mid%3D26%26id%3D60"
+          },
+          {
+            "type": "url",
+            "url": "https://tw.openrice.com/zh/newtaipei-keelung/r-%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%A8%93%E4%B8%AD%E9%A4%90%E5%BB%B3-%E6%B7%A1%E6%B0%B4%E5%8D%80-%E5%8F%B0%E7%81%A3%E8%8F%9C-%E5%8F%B0%E5%BC%8F%E5%B0%8F%E5%90%83-r227626"
+          },
+          {
+            "type": "url",
+            "url": "https://www.jtb.co.jp/kaigai_guide/asia/taiwan/ZTN/107540/"
+          },
+          {
+            "type": "url",
+            "url": "https://www.openrice.com/zh/taipei/r-%E8%80%81%E7%8E%8B%E8%A8%98%E7%89%9B%E8%82%89%E9%BA%B5-%E4%B8%AD%E6%AD%A3%E5%8D%80-%E5%8F%B0%E7%81%A3%E8%8F%9C-%E7%89%9B%E8%82%89%E9%BA%B5-r57170"
+          },
+          {
+            "type": "url",
+            "url": "https://page.line.me/xzg5883z"
+          },
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/zh-tw/shop/detail/206125"
+          },
+          {
+            "type": "url",
+            "url": "https://www.foodpanda.com.tw/restaurant/b5ly/dan-shui-hong-lou-zhong-can-ting"
+          },
+          {
+            "type": "url",
+            "url": "https://www.fonfood.com/store/113948"
+          },
+          {
+            "type": "url",
+            "url": "https://funpass.travel.taipei/store/info/ee9Q"
+          },
+          {
+            "type": "url",
+            "url": "https://www.taishan.ris.ca.ntpc.gov.tw/Content/Upload/file/20241225/6387072168067316754732445.pdf#page=28"
+          },
+          {
+            "type": "url",
+            "url": "https://mnscdn.moea.gov.tw/Mns/populace/news/wHandNews_File.ashx?file_id=122138#page=30"
+          },
+          {
+            "type": "url",
+            "url": "https://guide.easytravel.com.tw/scenic/75436"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ubereats.com/tw/store/%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%A8%93%E4%B8%AD%E9%A4%90%E5%BB%B3/638vvb4EQIegDkqflMxCUw?pl=JTdCJTIyYWRkcmVzcyUyMiUzQSUyMkwxJTIwMEFGJTIyJTJDJTIycmVmZXJlbmNlJTIyJTNBJTIyQ2hJSlc0LUtjOWdnZTBnUjZkVVhZY0h6eHM4JTIyJTJDJTIycmVmZXJlbmNlVHlwZSUyMiUzQSUyMmdvb2dsZV9wbGFjZXMlMjIlMkMlMjJsYXRpdHVkZSUyMiUzQTUzLjM5NzA1MzQlMkMlMjJsb25naXR1ZGUlMjIlM0EtMi45ODE3MzE4OTk5OTk5OTk4JTdE"
+          },
+          {
+            "type": "url",
+            "url": "https://www.tshs.ntpc.gov.tw/files/file_pool/1/0I207617458760895306/%E9%AD%85%E5%8A%9B%2C%E6%B7%A1%E6%B0%B4No.1.pdf#page=84"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ntpc.gov.tw/uploaddowndoc?dis=news&file=news%2F202605071818034.pdf&filedisplay=%E6%96%B0%E8%81%9E%E7%A8%BF%E9%99%84%E4%BB%B6-2026%E6%B7%A1%E6%B1%9F%E8%88%AA%E6%B5%B7%E8%B6%A3%E6%96%B0%E5%8C%97%E5%B9%A3%E5%8F%8A%E5%95%86%E5%AE%B6%E6%97%85%E5%AE%BF%E5%84%AA%E6%83%A0.pdf&flag=doc#page=2"
+          },
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/zh-tw/trip/downloadtourpdf?id=796#page=4"
+          },
+          {
+            "type": "url",
+            "url": "https://newtaipei.travel/file/3935/#page=5"
+          },
+          {
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=M2bv-iu83Xc"
+          },
+          {
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=JMAZIuybDzw"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%A8%93"
+          },
+          {
+            "type": "url",
+            "url": "https://en.wikipedia.org/wiki/Tamsui_Red_Castle"
+          },
+          {
+            "type": "url",
+            "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E5%8D%80"
+          }
+        ]
+      }
+    }
+  ],
+  "usageRef": {
+    "event": "ai.planner.call_usage",
+    "generationId": "b90f552b-513d-4db9-a16e-1e598d953bab",
+    "pass": "repair",
+    "responseId": "resp_04e303ec504f26f0006b0fec5d6ec487d090d4ec3d80bcfad8"
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "original-generate.txt",
+    "characters": 5869,
+    "utf8Bytes": 13415,
+    "tokenEstimate": 4472,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); heuristic, not actual tokenizer",
+    "sha256": "ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91"
+  },
+  {
+    "file": "original-repair-full.txt",
+    "characters": 8002,
+    "utf8Bytes": 18068,
+    "tokenEstimate": 6023,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); heuristic, not actual tokenizer",
+    "sha256": "ad991e15b3babc5991828d45332fa102a94795aac7b9ef082b7e8e790af64693"
+  },
+  {
+    "file": "original-repair-supplement.txt",
+    "characters": 2131,
+    "utf8Bytes": 4651,
+    "tokenEstimate": 1551,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); heuristic, not actual tokenizer",
+    "sha256": "b4e222add4e71c4a70487ae6708d0b6fb8408a1591abd29e486281ecf66018c4"
+  },
+  {
+    "file": "proposed-generate.txt",
+    "characters": 5151,
+    "utf8Bytes": 11846,
+    "tokenEstimate": 3949,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); heuristic, not actual tokenizer",
+    "sha256": "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175"
+  },
+  {
+    "file": "proposed-repair-full.txt",
+    "characters": 8353,
+    "utf8Bytes": 18746,
+    "tokenEstimate": 6249,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); heuristic, not actual tokenizer",
+    "sha256": "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+  },
+  {
+    "file": "proposed-repair-supplement.txt",
+    "characters": 3200,
+    "utf8Bytes": 6898,
+    "tokenEstimate": 2300,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); heuristic, not actual tokenizer",
+    "sha256": "3509a8fc9532d24b3e1f3ca3b7e8adadbff576696250a2186a63c914fc53884d"
+  }
+]

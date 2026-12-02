@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: 538 baseline and historical evidence untouched
+ok 1 - 538 baseline and historical evidence untouched
+  ---
+  duration_ms: 16.19675
+  ...
+# Subtest: Live disabled even with acknowledgement-like arguments
+ok 2 - Live disabled even with acknowledgement-like arguments
+  ---
+  duration_ms: 0.176083
+  ...
+# Subtest: model-only comparison changes model only
+ok 3 - model-only comparison changes model only
+  ---
+  duration_ms: 1.733625
+  ...
+# Subtest: reasoning omitted is distinct from explicit and cannot leak
+ok 4 - reasoning omitted is distinct from explicit and cannot leak
+  ---
+  duration_ms: 0.661125
+  ...
+# Subtest: reject model-specific unsupported reasoning combinations
+ok 5 - reject model-specific unsupported reasoning combinations
+  ---
+  duration_ms: 0.107166
+  ...
+# Subtest: strict schema, tools and both prompts kept at SDK boundary
+ok 6 - strict schema, tools and both prompts kept at SDK boundary
+  ---
+  duration_ms: 0.46275
+  ...
+# Subtest: unknown Places request is a fixture miss without fallback
+ok 7 - unknown Places request is a fixture miss without fallback
+  ---
+  duration_ms: 0.154792
+  ...
+# Subtest: route departure, mode and IDs must all match
+ok 8 - route departure, mode and IDs must all match
+  ---
+  duration_ms: 0.088125
+  ...
+# Subtest: changed Repair payload cannot consume recorded response
+ok 9 - changed Repair payload cannot consume recorded response
+  ---
+  duration_ms: 0.522292
+  ...
+# Subtest: fixture responses isolated across arms and not reusable twice
+ok 10 - fixture responses isolated across arms and not reusable twice
+  ---
+  duration_ms: 0.244208
+  ...
+# Subtest: historical A/B estimates reproduce without reasoning/cache double count
+ok 11 - historical A/B estimates reproduce without reasoning/cache double count
+  ---
+  duration_ms: 14.53425
+  ...
+# Subtest: cost rejects inconsistent input categories
+ok 12 - cost rejects inconsistent input categories
+  ---
+  duration_ms: 0.080833
+  ...
+# Subtest: missing required request fails while subjective quality stays unknown
+ok 13 - missing required request fails while subjective quality stays unknown
+  ---
+  duration_ms: 26.292958
+  ...
+# Subtest: structural errors use current product validator
+ok 14 - structural errors use current product validator
+  ---
+  duration_ms: 0.532708
+  ...
+# Subtest: SDK mock runs Generate and Repair with synthetic assessment and no network
+ok 15 - SDK mock runs Generate and Repair with synthetic assessment and no network
+  ---
+  duration_ms: 258.603583
+  ...
+# Subtest: valid draft survives synthetic Review failure
+ok 16 - valid draft survives synthetic Review failure
+  ---
+  duration_ms: 243.677125
+  ...
+# Subtest: invalid draft with failed correction does not become success
+ok 17 - invalid draft with failed correction does not become success
+  ---
+  duration_ms: 241.795125
+  ...
+# Subtest: no review issue skips unnecessary correction
+ok 18 - no review issue skips unnecessary correction
+  ---
+  duration_ms: 243.677625
+  ...
+# Subtest: A gate failure remains not_executed rather than zero physical errors
+ok 19 - A gate failure remains not_executed rather than zero physical errors
+  ---
+  duration_ms: 298.518042
+  ...
+# Subtest: B snapshot round-trip keeps 13 identity Unknown / 15 union warnings
+ok 20 - B snapshot round-trip keeps 13 identity Unknown / 15 union warnings
+  ---
+  duration_ms: 838.213417
+  ...
+# Subtest: recorded wrong and false-rejected candidates are evaluated by unchanged selector
+ok 21 - recorded wrong and false-rejected candidates are evaluated by unchanged selector
+  ---
+  duration_ms: 62.228875
+  ...
+# Subtest: network and DB blocked before SDK construction
+ok 22 - network and DB blocked before SDK construction
+  ---
+  duration_ms: 164.167042
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2466.642583

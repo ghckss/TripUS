@@ -1,0 +1,2300 @@
+{
+  "note": "Original recorded model output, NOT output from the proposal; no model call; full provider traces remain in existing archives",
+  "runs": [
+    {
+      "generationId": "83a0d1e8-5ffa-4f38-bd78-3f04ca33713f",
+      "stages": [
+        {
+          "stage": "generate.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 20,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Daan Forest Park",
+                    "regionName": "다안구, 타이베이",
+                    "startTime": "15:00",
+                    "durationMinutes": 60,
+                    "description": "도심의 큰 녹지대로 산책로와 연못이 있어 도착 첫날 가볍게 자연을 즐기기 좋습니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Dadaocheng Wharf",
+                    "regionName": "다다오청 / 타이베이 강변",
+                    "startTime": "16:30",
+                    "durationMinutes": 60,
+                    "description": "강변 산책로와 강 위의 석양 풍경을 즐길 수 있는 여유로운 산책 포인트입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Raohe Street Night Market",
+                    "regionName": "송산구, 타이베이",
+                    "startTime": "18:00",
+                    "durationMinutes": 90,
+                    "description": "현지 길거리 음식과 밤 분위기를 경험하며 저녁 식사를 할 수 있습니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Xiaoyoukeng",
+                    "regionName": "양명산",
+                    "startTime": "08:30",
+                    "durationMinutes": 60,
+                    "description": "화산 지형의 연기 구멍과 독특한 지질 풍경을 가까이에서 볼 수 있는 지역입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Qingtiangang Grassland",
+                    "regionName": "양명산",
+                    "startTime": "10:15",
+                    "durationMinutes": 90,
+                    "description": "넓은 초원과 완만한 산책로가 있어 여유로운 트레킹과 사진 촬영에 적합합니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Qingcaiyuan (竹子湖 青菜園)",
+                    "regionName": "Zhuzihu, 양명산",
+                    "startTime": "12:30",
+                    "durationMinutes": 60,
+                    "description": "지역 농산물과 산채 요리로 유명한 산속 식당가에서 점심을 즐깁니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Zhuzihu (Zhuzihu area)",
+                    "regionName": "Zhuzihu, 양명산",
+                    "startTime": "14:30",
+                    "durationMinutes": 60,
+                    "description": "해당 계곡의 꽃밭과 산책로를 따라 한적하게 걷는 체험입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jin Feng Lu Rou Fan (金峰魯肉飯)",
+                    "regionName": "중정구, 타이베이",
+                    "startTime": "18:30",
+                    "durationMinutes": 60,
+                    "description": "타이완 전통의 간단한 현지식(루로우판)으로 저녁을 채우기 좋은 유명 식당입니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Yehliu Geopark",
+                    "regionName": "완리(예류), 신베이시",
+                    "startTime": "07:30",
+                    "durationMinutes": 90,
+                    "description": "해안의 바람과 파도로 깎인 기암괴석(퀸스헤드 등)을 감상하는 해안 지질 공원입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Shifen Waterfall",
+                    "regionName": "핑시/신펀",
+                    "startTime": "10:30",
+                    "durationMinutes": 60,
+                    "description": "넓고 장쾌한 폭포로 산책로를 따라 여러 전망 포인트가 있습니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Shifen Old Street",
+                    "regionName": "핑시/신펀",
+                    "startTime": "12:00",
+                    "durationMinutes": 60,
+                    "description": "기찻길 위의 옛 거리에서 간단한 길거리 음식을 점심으로 즐기며 산책합니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jiufen Old Street",
+                    "regionName": "지우펀, 루이팡",
+                    "startTime": "14:30",
+                    "durationMinutes": 150,
+                    "description": "옛 금광 마을의 골목과 찻집, 전망을 느긋하게 둘러보는 시간입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "A-Mei Tea House",
+                    "regionName": "지우펀",
+                    "startTime": "17:30",
+                    "durationMinutes": 60,
+                    "description": "지우펀의 대표 찻집 중 하나에서 전통 차와 가벼운 식사로 저녁을 즐깁니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Caoling Historic Trail",
+                    "regionName": "훙롱/공랴오 지역",
+                    "startTime": "09:00",
+                    "durationMinutes": 120,
+                    "description": "해안 절벽과 숲길을 잇는 트레일로 해안 풍경과 자연 산책을 즐기기에 좋습니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Fulong Old Street",
+                    "regionName": "훙롱(福隆), 공랴오",
+                    "startTime": "12:00",
+                    "durationMinutes": 60,
+                    "description": "해변 근처의 오래된 상점가에서 해산물 및 지역 음식을 점심으로 즐깁니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Fulong Beach",
+                    "regionName": "훙롱 해변",
+                    "startTime": "13:30",
+                    "durationMinutes": 180,
+                    "description": "모래사장과 바다를 여유롭게 즐기며 해변 산책과 휴식을 취합니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jin Feng Lu Rou Fan (金峰魯肉飯)",
+                    "regionName": "중정구, 타이베이",
+                    "startTime": "19:00",
+                    "durationMinutes": 60,
+                    "description": "타이베이로 복귀한 뒤 현지식으로 저녁을 간단히 해결합니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Fisherman's Wharf",
+                    "regionName": "단수이, 신베이시",
+                    "startTime": "09:00",
+                    "durationMinutes": 90,
+                    "description": "바다와 방파제, 로맨틱한 러버스 브리지를 볼 수 있는 해안 산책지입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Old Street",
+                    "regionName": "단수이",
+                    "startTime": "11:30",
+                    "durationMinutes": 60,
+                    "description": "강변의 옛 거리에서 유명한 간식과 해산물 요리로 점심을 즐깁니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Riverside Park",
+                    "regionName": "단수이",
+                    "startTime": "13:00",
+                    "durationMinutes": 60,
+                    "description": "바닷바람을 맞으며 강변을 따라 천천히 걷기 좋은 공원 구간입니다.",
+                    "mealType": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "stage": "repair.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 20,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Daan Forest Park",
+                    "regionName": "다안구, 타이베이",
+                    "startTime": "15:00",
+                    "durationMinutes": 60,
+                    "description": "도심의 큰 녹지대로 산책로와 연못이 있어 도착 첫날 가볍게 자연을 즐기기 좋습니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Dadaocheng Wharf",
+                    "regionName": "다다오청 강변, 타이베이",
+                    "startTime": "16:45",
+                    "durationMinutes": 45,
+                    "description": "타이베이 강변의 산책로와 전망을 즐기며 석양을 감상하기 좋은 포인트입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Raohe Street Night Market",
+                    "regionName": "송산구, 타이베이",
+                    "startTime": "18:30",
+                    "durationMinutes": 90,
+                    "description": "다양한 길거리 음식과 현지 밤문화를 체험하며 저녁 식사를 즐길 수 있는 야시장입니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Xiaoyoukeng Recreation Area",
+                    "regionName": "양명산, 베이터우구",
+                    "startTime": "09:00",
+                    "durationMinutes": 60,
+                    "description": "화산 지형의 연기 구멍과 독특한 지질 풍경을 가까이에서 볼 수 있는 탐방지입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Qingtiangang Grassland",
+                    "regionName": "양명산, 스린구",
+                    "startTime": "10:30",
+                    "durationMinutes": 90,
+                    "description": "넓은 초원과 완만한 산책로로 여유로운 트레킹과 사진 촬영에 적합합니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Qingcaiyuan",
+                    "regionName": "주즈후, 양명산",
+                    "startTime": "13:00",
+                    "durationMinutes": 60,
+                    "description": "지역 농산물과 산채 요리로 유명한 산속 식당가에서 점심을 즐길 수 있습니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Zhuzihu (Zhuzihu area)",
+                    "regionName": "주즈후, 양명산",
+                    "startTime": "14:30",
+                    "durationMinutes": 60,
+                    "description": "계곡의 꽃밭과 산책로를 따라 한적하게 걷는 체험을 할 수 있습니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jin Feng Lu Rou Fan (金峰魯肉飯)",
+                    "regionName": "중정구, 타이베이",
+                    "startTime": "19:00",
+                    "durationMinutes": 60,
+                    "description": "타이완 전통의 루로우판으로 간단하지만 현지다운 저녁 식사를 즐기기 좋습니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Yehliu Geopark",
+                    "regionName": "완리구(예류), 신베이시",
+                    "startTime": "08:00",
+                    "durationMinutes": 90,
+                    "description": "해안의 풍화로 만들어진 기암괴석(퀸스 헤드 등)을 감상할 수 있는 해안 지질 공원입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Shifen Waterfall",
+                    "regionName": "핑시구, 신베이시",
+                    "startTime": "12:15",
+                    "durationMinutes": 60,
+                    "description": "넓고 장쾌한 폭포로 여러 전망 포인트를 따라 산책하기 좋은 장소입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Shifen Old Street",
+                    "regionName": "핑시구, 신베이시",
+                    "startTime": "13:30",
+                    "durationMinutes": 60,
+                    "description": "기찻길 위의 옛 거리에서 길거리 음식을 즐기며 여유롭게 산책할 수 있습니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jiufen Old Street",
+                    "regionName": "루이팡/지우펀, 신베이시",
+                    "startTime": "15:30",
+                    "durationMinutes": 150,
+                    "description": "옛 금광 마을의 골목과 찻집, 전망을 느긋하게 둘러보며 저녁 전후 분위기를 즐깁니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "A-Mei Tea House",
+                    "regionName": "지우펀, 루이팡",
+                    "startTime": "18:15",
+                    "durationMinutes": 60,
+                    "description": "지우펀의 대표 찻집 중 하나에서 전통 차와 가벼운 식사로 저녁을 즐길 수 있습니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Caoling Historic Trail",
+                    "regionName": "공랴오/훙롱 지역",
+                    "startTime": "09:00",
+                    "durationMinutes": 120,
+                    "description": "해안 절벽과 숲을 잇는 트레일로 해안 풍경과 자연 산책을 즐기기에 좋은 코스입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Fulong Old Street",
+                    "regionName": "훙롱(福隆), 공랴오",
+                    "startTime": "12:30",
+                    "durationMinutes": 60,
+                    "description": "해변 근처의 오래된 상점가에서 해산물과 지역 음식을 점심으로 즐기기 좋습니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Fulong Beach",
+                    "regionName": "훙롱 해변, 공랴오",
+                    "startTime": "14:00",
+                    "durationMinutes": 180,
+                    "description": "넓은 모래사장과 바다를 여유롭게 즐기며 해변 산책과 휴식을 취할 수 있습니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jin Feng Lu Rou Fan (金峰魯肉飯)",
+                    "regionName": "중정구, 타이베이",
+                    "startTime": "19:30",
+                    "durationMinutes": 60,
+                    "description": "타이베이 복귀 후 간단하고 현지다운 저녁 식사를 할 수 있는 유명 식당입니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Fisherman's Wharf",
+                    "regionName": "단수이, 신베이시",
+                    "startTime": "09:00",
+                    "durationMinutes": 90,
+                    "description": "바다와 방파제, 러버스 브리지 전망을 즐길 수 있는 해안 산책지입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Old Street",
+                    "regionName": "단수이, 신베이시",
+                    "startTime": "11:30",
+                    "durationMinutes": 60,
+                    "description": "강변의 옛 거리에서 유명 간식과 해산물 요리로 점심을 즐기며 산책합니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Riverside Park",
+                    "regionName": "단수이, 신베이시",
+                    "startTime": "13:45",
+                    "durationMinutes": 60,
+                    "description": "강변을 따라 바닷바람을 맞으며 천천히 걷기 좋은 공원 구간입니다.",
+                    "mealType": null
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "candidatePoolRecords": 0,
+      "physicalAssessmentRecords": 2
+    },
+    {
+      "generationId": "d6e8f04d-519c-43b3-a842-7914d03e4843",
+      "stages": [
+        {
+          "stage": "generate.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 17,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "碧潭老街",
+                    "regionName": "新北市 新店區",
+                    "startTime": "13:30",
+                    "durationMinutes": 60,
+                    "description": "신둥강 강변의 먹거리 골목과 보트·강변 산책로가 있는 휴식 공간.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "大安森林公園",
+                    "regionName": "台北市 大安區",
+                    "startTime": "15:00",
+                    "durationMinutes": 90,
+                    "description": "넓은 잔디와 연못이 있는 도시 공원으로 여유로운 산책에 적합.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水漁人碼頭",
+                    "regionName": "新北市 淡水區",
+                    "startTime": "17:30",
+                    "durationMinutes": 90,
+                    "description": "강과 바다가 만나는 석양 명소로 산책로와 전망대가 있음.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水老街",
+                    "regionName": "新北市 淡水區",
+                    "startTime": "19:30",
+                    "durationMinutes": 60,
+                    "description": "해안가 먹거리 골목에서 현지 길거리 음식을 즐길 수 있는 곳.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "陽明山國家公園",
+                    "regionName": "台北市/新北市 邊界",
+                    "startTime": "08:30",
+                    "durationMinutes": 300,
+                    "description": "화산지형과 초원, 온천이 어우러진 대표적인 자연공원.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "北投地熱谷",
+                    "regionName": "台北市 北投區",
+                    "startTime": "14:00",
+                    "durationMinutes": 60,
+                    "description": "온천수와 짙은 증기가 만들어내는 독특한 자연 경관지.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "北投老街",
+                    "regionName": "台北市 北投區",
+                    "startTime": "18:00",
+                    "durationMinutes": 60,
+                    "description": "온천 지역의 작은 골목 상점들과 현지 음식점이 모여 있는 거리.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "野柳地質公園 (Yehliu Geopark)",
+                    "regionName": "新北市 萬里區",
+                    "startTime": "09:00",
+                    "durationMinutes": 90,
+                    "description": "해안의 기암괴석과 Queen's Head 등 독특한 해식 지형이 발달한 공원.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "十分瀑布 (Shifen Waterfall)",
+                    "regionName": "新北市 平溪區",
+                    "startTime": "12:30",
+                    "durationMinutes": 60,
+                    "description": "폭포의 물줄기를 가까이에서 볼 수 있는 '타이완의 나이아가라'라 불리는 폭포.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "十分老街 (Shifen Old Street)",
+                    "regionName": "新北市 平溪區",
+                    "startTime": "13:45",
+                    "durationMinutes": 60,
+                    "description": "레일 사이로 늘어선 상점과 소원을 담는 천등(스카이랜턴) 체험 거리.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "九份老街 (Jiufen Old Street)",
+                    "regionName": "新北市 瑞芳區",
+                    "startTime": "15:30",
+                    "durationMinutes": 180,
+                    "description": "언덕 위 골목의 찻집과 등불이 멋진 옛 금광 마을의 대표 관광지.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "福隆海水浴場 (Fulong Beach)",
+                    "regionName": "新北市 貢寮區",
+                    "startTime": "08:30",
+                    "durationMinutes": 150,
+                    "description": "금빛 백사장과 해변 산책로가 있는 동해안의 인기 해변.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "草嶺古道 (Caoling Historic Trail)",
+                    "regionName": "新北市 貢寮區 / 平溪區 경계",
+                    "startTime": "11:15",
+                    "durationMinutes": 120,
+                    "description": "해안 전망을 품은 역사적 도보 코스로 경치가 뛰어남.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "福隆老街",
+                    "regionName": "新北市 貢寮區",
+                    "startTime": "14:00",
+                    "durationMinutes": 60,
+                    "description": "해변 근처의 먹거리 골목으로 지역 특산 요리를 즐기기 좋음.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "基隆廟口夜市 (Keelung Miaokou Night Market)",
+                    "regionName": "基隆市 仁愛區",
+                    "startTime": "18:30",
+                    "durationMinutes": 90,
+                    "description": "신선한 해산물과 다양한 길거리 음식으로 유명한 야시장.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "關渡自然公園 (Guandu Nature Park)",
+                    "regionName": "台北市 關渡",
+                    "startTime": "09:00",
+                    "durationMinutes": 120,
+                    "description": "습지와 철새 서식지로 조류 관찰과 산책에 적합한 자연공원.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水老街",
+                    "regionName": "新北市 淡水區",
+                    "startTime": "11:30",
+                    "durationMinutes": 90,
+                    "description": "강변의 전통 상점과 해산물 가게가 모인 먹거리 거리.",
+                    "mealType": "lunch"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "stage": "repair.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 18,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "碧潭老街",
+                    "regionName": "新北市 新店區",
+                    "startTime": "13:30",
+                    "durationMinutes": 60,
+                    "description": "신둥강 강변의 먹거리 골목과 보트·강변 산책로가 있는 휴식 공간.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-1",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "大安森林公園",
+                    "regionName": "台北市 大安區",
+                    "startTime": "15:30",
+                    "durationMinutes": 60,
+                    "description": "넓은 잔디와 연못이 있는 도시 공원으로 여유로운 산책에 적합.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-2",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水漁人碼頭",
+                    "regionName": "新北市 淡水區",
+                    "startTime": "17:45",
+                    "durationMinutes": 75,
+                    "description": "강과 바다가 만나는 석양 명소로 산책로와 전망대가 있음.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-3",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水老街",
+                    "regionName": "新北市 淡水區",
+                    "startTime": "19:15",
+                    "durationMinutes": 75,
+                    "description": "해안가 먹거리 골목에서 현지 길거리 음식을 즐길 수 있는 곳.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-4",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "陽明山國家公園",
+                    "regionName": "台北市/新北市 邊界",
+                    "startTime": "08:30",
+                    "durationMinutes": 240,
+                    "description": "화산지형과 초원, 온천이 어우러진 대표적인 자연공원.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-5",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "北投地熱谷",
+                    "regionName": "台北市 北投區",
+                    "startTime": "13:30",
+                    "durationMinutes": 45,
+                    "description": "온천수와 짙은 증기가 만들어내는 독특한 자연 경관지.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-6",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Beitou Market",
+                    "regionName": "台北市 北投區",
+                    "startTime": "14:30",
+                    "durationMinutes": 60,
+                    "description": "온천 지역의 시장과 가게들이 모여 있어 지역 음식과 간식을 즐기기 좋음.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-7",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "寧夏夜市",
+                    "regionName": "台北市 中山區",
+                    "startTime": "18:30",
+                    "durationMinutes": 90,
+                    "description": "현지인이 즐겨 찾는 야시장으로 다양한 길거리 음식을 경험하기 좋음.",
+                    "mealType": "dinner",
+                    "sourceVisitId": null,
+                    "placeAction": "new",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "野柳地質公園 (Yehliu Geopark)",
+                    "regionName": "新北市 萬里區",
+                    "startTime": "09:00",
+                    "durationMinutes": 90,
+                    "description": "해안의 기암괴석과 Queen's Head 등 독특한 해식 지형이 발달한 공원.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-8",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "十分瀑布 (Shifen Waterfall)",
+                    "regionName": "新北市 平溪區",
+                    "startTime": "12:00",
+                    "durationMinutes": 60,
+                    "description": "폭포의 물줄기를 가까이에서 볼 수 있는 웅장한 자연 경관.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-9",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "十分老街 (Shifen Old Street)",
+                    "regionName": "新北市 平溪區",
+                    "startTime": "13:15",
+                    "durationMinutes": 60,
+                    "description": "레일 사이로 늘어선 상점과 천등(스카이랜턴) 체험을 할 수 있는 거리.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-10",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "九份老街 (Jiufen Old Street)",
+                    "regionName": "新北市 瑞芳區",
+                    "startTime": "15:30",
+                    "durationMinutes": 180,
+                    "description": "언덕 위 골목의 찻집과 등불이 멋진 옛 금광 마을의 대표 관광지.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-11",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "福隆海水浴場 (Fulong Beach)",
+                    "regionName": "新北市 貢寮區",
+                    "startTime": "08:30",
+                    "durationMinutes": 150,
+                    "description": "금빛 백사장과 해변 산책로가 있는 동해안의 인기 해변.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-12",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "草嶺古道 (Caoling Historic Trail)",
+                    "regionName": "新北市 貢寮區 / 平溪區",
+                    "startTime": "11:30",
+                    "durationMinutes": 120,
+                    "description": "해안 전망을 품은 역사적인 도보 코스로 경치가 뛰어남.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-13",
+                    "placeAction": "replace",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Gong Liao Old Street",
+                    "regionName": "新北市 貢寮區",
+                    "startTime": "13:45",
+                    "durationMinutes": 60,
+                    "description": "해변 근처의 전통 골목으로 지역 특산 요리를 맛보기 좋음.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-14",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "基隆廟口夜市 (Keelung Miaokou Night Market)",
+                    "regionName": "基隆市 仁愛區",
+                    "startTime": "18:30",
+                    "durationMinutes": 90,
+                    "description": "신선한 해산물과 다양한 길거리 음식으로 유명한 야시장.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-15",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "關渡自然公園 (Guandu Nature Park)",
+                    "regionName": "台北市 北投區",
+                    "startTime": "09:00",
+                    "durationMinutes": 120,
+                    "description": "습지와 철새 서식지로 조류 관찰과 산책에 적합한 자연공원.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-16",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水老街",
+                    "regionName": "新北市 淡水區",
+                    "startTime": "12:00",
+                    "durationMinutes": 90,
+                    "description": "강변의 전통 상점과 해산물 가게가 모인 먹거리 거리.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-17",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "candidatePoolRecords": 19,
+      "physicalAssessmentRecords": 2
+    },
+    {
+      "generationId": "19d58e77-4764-4c8b-bb44-b86d14bff60c",
+      "stages": [
+        {
+          "stage": "generate.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 15,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水老街",
+                    "regionName": "新北市淡水區",
+                    "startTime": "15:00",
+                    "durationMinutes": 210,
+                    "description": "淡水강변의 옛 상점가로 길거리 음식과 강변 풍경을 여유롭게 즐길 수 있다.",
+                    "mealType": "dinner"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水漁人碼頭 (Tamsui Fisherman's Wharf)",
+                    "regionName": "新北市淡水區",
+                    "startTime": "19:00",
+                    "durationMinutes": 60,
+                    "description": "강 위로 펼쳐지는 석양과 사랑의 다리(情人橋) 야경을 볼 수 있는 해안 산책지다.",
+                    "mealType": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "擎天崗 (Qingtiangang, Yangmingshan)",
+                    "regionName": "台北市陽明山國家公園",
+                    "startTime": "09:00",
+                    "durationMinutes": 210,
+                    "description": "광활한 초원과 간단한 트레일이 있는 양명산의 대표 자연 전망지다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "金峰魯肉飯 (Jin Feng Braised Pork Rice)",
+                    "regionName": "台北市中正區",
+                    "startTime": "13:00",
+                    "durationMinutes": 60,
+                    "description": "현지인이 즐기는 전통 루로우판(돼지고기 조림밥)으로 점심을 해결하기 좋다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "北投地熱谷 (Beitou Thermal Valley)",
+                    "regionName": "台北市北投區",
+                    "startTime": "15:00",
+                    "durationMinutes": 90,
+                    "description": "온천 지대의 자연 증기와 주변 온천공원 산책로를 볼 수 있는 지역이다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "永康牛肉麵 (Yongkang Beef Noodle)",
+                    "regionName": "台北市大安區",
+                    "startTime": "18:30",
+                    "durationMinutes": 60,
+                    "description": "대만의 대표 국수 요리인 소고기 국수로 저녁 식사를 하기 좋은 유명 가게다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "九份老街 (Jiufen Old Street)",
+                    "regionName": "新北市瑞芳區",
+                    "startTime": "10:00",
+                    "durationMinutes": 180,
+                    "description": "산비탈에 자리한 좁은 골목과 찻집, 바다 조망이 어우러진 옛 금광 마을이다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "阿妹茶樓 (A-Mei Tea House)",
+                    "regionName": "新北市瑞芳區",
+                    "startTime": "13:30",
+                    "durationMinutes": 60,
+                    "description": "전통 찻집에서 대만 차와 경치를 즐기며 점심 또는 티타임을 가질 수 있다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "金瓜石黃金博物園區 (Jinguashi Gold Ecological Park)",
+                    "regionName": "新北市瑞芳區",
+                    "startTime": "15:30",
+                    "durationMinutes": 120,
+                    "description": "과거 금광 터와 해안의 자연 경관, 짧은 트레일을 함께 볼 수 있는 역사·자연 공간이다.",
+                    "mealType": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "貓空纜車 (Maokong Gondola)",
+                    "regionName": "台北市文山區",
+                    "startTime": "09:30",
+                    "durationMinutes": 150,
+                    "description": "차 밭이 펼쳐진 산자락을 곤돌라로 오르내리며 가벼운 산책과 전망을 즐길 수 있다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "貓空茶坊 (Maokong Tea House)",
+                    "regionName": "台北市文山區",
+                    "startTime": "12:15",
+                    "durationMinutes": 60,
+                    "description": "차밭 전망을 보며 대만 차와 간단한 식사를 할 수 있는 찻집이다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "碧潭風景區 (Bitan Scenic Area)",
+                    "regionName": "新北市新店區",
+                    "startTime": "14:30",
+                    "durationMinutes": 150,
+                    "description": "강변 산책로와 보트 체험이 가능한 조용한 호수형 강변 휴식 공간이다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "碧潭老街 (Bitan Old Street)",
+                    "regionName": "新北市新店區",
+                    "startTime": "17:30",
+                    "durationMinutes": 60,
+                    "description": "강변 식당과 길거리 음식이 모여 있는 지역으로 저녁 식사에 적합하다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "大安森林公園 (Daan Forest Park)",
+                    "regionName": "台北市大安區",
+                    "startTime": "09:00",
+                    "durationMinutes": 90,
+                    "description": "넓은 잔디와 연못을 가진 도심 속 큰 공원으로 아침 산책에 적합하다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "金峰魯肉飯 (Jin Feng Braised Pork Rice)",
+                    "regionName": "台北市中正區",
+                    "startTime": "11:00",
+                    "durationMinutes": 60,
+                    "description": "대만식 간단한 점심으로 출국 전 가볍게 현지 음식을 즐기기 좋다.",
+                    "mealType": "lunch"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "stage": "repair.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 16,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Danshui Old Street",
+                    "regionName": "新北市淡水區",
+                    "startTime": "15:00",
+                    "durationMinutes": 210,
+                    "description": "담수 강변의 옛 상점가로 길거리 음식과 강변 풍경을 여유롭게 즐길 수 있다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-1",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Fisherman's Wharf",
+                    "regionName": "新北市淡水區",
+                    "startTime": "19:00",
+                    "durationMinutes": 60,
+                    "description": "바다와 석양을 감상할 수 있는 항구형 산책지로 사랑의 다리 야경이 유명하다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-2",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "擎天崗 (Qingtiangang)",
+                    "regionName": "台北市陽明山國家公園",
+                    "startTime": "08:15",
+                    "durationMinutes": 210,
+                    "description": "광활한 초원과 가벼운 트레일이 있어 산책과 전망을 느긋하게 즐기기 좋다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-3",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "金峰魯肉飯 (Jin Feng Braised Pork Rice)",
+                    "regionName": "台北市中正區",
+                    "startTime": "13:00",
+                    "durationMinutes": 60,
+                    "description": "현지인에게 인기 있는 전통 루로우판으로 든든한 점심에 적합하다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-4",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "北投地熱谷 (Thermal Valley)",
+                    "regionName": "台北市北投區",
+                    "startTime": "15:00",
+                    "durationMinutes": 90,
+                    "description": "온천 지대의 자연 증기와 주변 공원의 산책로를 볼 수 있는 특색 있는 장소다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-5",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "永康刀削麵",
+                    "regionName": "台北市大安區",
+                    "startTime": "18:30",
+                    "durationMinutes": 60,
+                    "description": "대만 스타일의 면 요리를 즐길 수 있는 인기 식당이다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-6",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "九份老街 (Jiufen Old Street)",
+                    "regionName": "新北市瑞芳區",
+                    "startTime": "10:00",
+                    "durationMinutes": 180,
+                    "description": "산비탈의 좁은 골목과 찻집, 바다 조망이 어우러진 옛 금광 마을이다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-7",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "阿妹茶樓 (A-Mei Tea House)",
+                    "regionName": "新北市瑞芳區",
+                    "startTime": "13:30",
+                    "durationMinutes": 60,
+                    "description": "전통 찻집에서 경치와 대만 차를 여유롭게 즐길 수 있다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-8",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "金瓜石黃金博物園區 (Jinguashi Gold Ecological Park)",
+                    "regionName": "新北市瑞芳區",
+                    "startTime": "15:30",
+                    "durationMinutes": 120,
+                    "description": "금광 유적과 해안 경관이 어우러진 역사·자연 탐방지이다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-9",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "瑞芳夜市 (Ruifang Night Market)",
+                    "regionName": "新北市瑞芳區",
+                    "startTime": "18:30",
+                    "durationMinutes": 90,
+                    "description": "현지 길거리 음식과 분위기를 경험하며 저녁을 해결하기 좋은 시장이다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": null,
+                    "placeAction": "new",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "貓空纜車 (Maokong Gondola)",
+                    "regionName": "台北市文山區",
+                    "startTime": "09:30",
+                    "durationMinutes": 150,
+                    "description": "차밭이 펼쳐진 산자락을 곤돌라로 올라가며 전망과 가벼운 산책을 즐긴다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-10",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Mountain Tea House",
+                    "regionName": "台北市文山區",
+                    "startTime": "12:45",
+                    "durationMinutes": 60,
+                    "description": "차밭 전망을 보며 대만 차와 간단한 음식을 즐길 수 있는 찻집이다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-11",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "碧潭風景區 (Bitan Scenic Area)",
+                    "regionName": "新北市新店區",
+                    "startTime": "14:30",
+                    "durationMinutes": 150,
+                    "description": "강변 산책로와 보트 체험이 가능한 조용한 호수형 강변 휴식 공간이다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-12",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "士林夜市 (Shilin Night Market)",
+                    "regionName": "台北市士林區",
+                    "startTime": "18:30",
+                    "durationMinutes": 90,
+                    "description": "다양한 길거리 음식과 활기찬 분위기를 즐기며 저녁을 먹기 좋은 명소다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-13",
+                    "placeAction": "replace",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "大安森林公園 (Da'an Forest Park)",
+                    "regionName": "台北市大安區",
+                    "startTime": "09:00",
+                    "durationMinutes": 90,
+                    "description": "넓은 잔디와 연못이 있는 도심 속 큰 공원으로 아침 산책에 적합하다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-14",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "金峰魯肉飯 (Jin Feng Braised Pork Rice)",
+                    "regionName": "台北市中正區",
+                    "startTime": "11:00",
+                    "durationMinutes": 60,
+                    "description": "대만식 간단한 점심으로 출국 전 가볍게 현지 음식을 즐기기 좋다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-15",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "candidatePoolRecords": 17,
+      "physicalAssessmentRecords": 3
+    },
+    {
+      "generationId": "3ed5b5f3-1a04-4ffa-b268-d37a3335aca6",
+      "stages": [
+        {
+          "stage": "generate.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 17,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Bitan Scenic Area",
+                    "regionName": "Xindian, New Taipei",
+                    "startTime": "09:30",
+                    "durationMinutes": 90,
+                    "description": "강과 산이 어우러진 호수 풍경과 보드워크를 따라 여유롭게 산책할 수 있는 장소입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "水灣 BALI 景觀餐廳",
+                    "regionName": "Xindian, New Taipei",
+                    "startTime": "11:15",
+                    "durationMinutes": 60,
+                    "description": "강변 전망을 가진 경관 레스토랑으로 가벼운 현지식 점심을 즐기기 좋습니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Daan Forest Park",
+                    "regionName": "Daan, Taipei",
+                    "startTime": "14:30",
+                    "durationMinutes": 90,
+                    "description": "도심 한가운데 넓은 녹지와 연못이 있는 공원으로 편안한 산책과 새소리를 즐기기 좋습니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Raohe Street Night Market",
+                    "regionName": "Songshan, Taipei",
+                    "startTime": "19:00",
+                    "durationMinutes": 90,
+                    "description": "전통 대만 간식과 분위기 있는 야시장 거리로 다양한 길거리 음식을 맛볼 수 있습니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Qingtiangang (陽明山擎天崗)",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "09:00",
+                    "durationMinutes": 150,
+                    "description": "광활한 초원과 부드러운 능선이 펼쳐지는 양명산 내 대표 산책지로 여유로운 트레킹이 가능합니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "草山行館 (Grass Mountain Chateau)",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "12:30",
+                    "durationMinutes": 60,
+                    "description": "공원 내 전망을 보며 가벼운 식사나 다과를 할 수 있는 전통 분위기의 레스토랑입니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Xiaoyoukeng (小油坑)",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "14:00",
+                    "durationMinutes": 90,
+                    "description": "지열 현상과 분화구 풍경을 볼 수 있는 지열 지대의 대표 지점입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Yangmingshan Visitor Center",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "16:30",
+                    "durationMinutes": 45,
+                    "description": "공원 안내와 전시를 통해 지역 생태와 트레일 정보를 확인할 수 있는 방문자센터입니다.",
+                    "mealType": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Teapot Mountain Trail (茶壺山步道)",
+                    "regionName": "Jinguashi / Ruifang, New Taipei",
+                    "startTime": "08:30",
+                    "durationMinutes": 120,
+                    "description": "해안과 산을 조망하는 비교적 짧은 능선 트레일로 Jiufen 일대와 해안 풍경이 한눈에 들어옵니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jinguashi Gold Museum (金瓜石黃金博物館)",
+                    "regionName": "Jinguashi, Ruifang, New Taipei",
+                    "startTime": "11:00",
+                    "durationMinutes": 90,
+                    "description": "옛 금광 유적과 야외 전시, 황금폭포 등 채광 문화와 해안 경치를 함께 볼 수 있는 장소입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "A-Mei Tea House (阿妹茶樓)",
+                    "regionName": "Jiufen, Ruifang, New Taipei",
+                    "startTime": "12:45",
+                    "durationMinutes": 75,
+                    "description": "전망 좋은 전통 찻집으로 차와 다과를 즐기며 바다와 산의 전망을 감상할 수 있습니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jiufen Old Street (九份老街)",
+                    "regionName": "Jiufen, Ruifang, New Taipei",
+                    "startTime": "14:15",
+                    "durationMinutes": 120,
+                    "description": "산허리에 자리한 골목 상점가로 골목 풍경과 지역 간식을 느긋하게 즐길 수 있습니다.",
+                    "mealType": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Yehliu Geopark (野柳地質公園)",
+                    "regionName": "Wanli, New Taipei",
+                    "startTime": "09:00",
+                    "durationMinutes": 120,
+                    "description": "해안의 독특한 암석 지형(여왕의 머리 등)과 해안 산책로를 감상할 수 있는 북해안 대표 명소입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水老街文化阿給 (Tamsui A-Gei)",
+                    "regionName": "Tamsui, New Taipei",
+                    "startTime": "12:30",
+                    "durationMinutes": 60,
+                    "description": "담수(단수이) 지역의 명물 '阿給'을 맛볼 수 있는 대표 상점가의 노점/가게입니다.",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Old Street",
+                    "regionName": "Tamsui, New Taipei",
+                    "startTime": "14:00",
+                    "durationMinutes": 90,
+                    "description": "강변을 따라 늘어선 오래된 상점가와 해안 산책로를 여유롭게 걷기 좋은 구간입니다.",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Fisherman's Wharf (淡水漁人碼頭)",
+                    "regionName": "Tamsui, New Taipei",
+                    "startTime": "16:00",
+                    "durationMinutes": 90,
+                    "description": "해질녘 경치가 아름다운 선셋 포인트와 연인의 다리(러버스 브리지)로 유명한 해안 명소입니다.",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Elephant Mountain (象山親山步道)",
+                    "regionName": "Xinyi, Taipei",
+                    "startTime": "08:30",
+                    "durationMinutes": 60,
+                    "description": "짧고 잘 정비된 숲길에서 Taipei 101을 포함한 도시와 산의 전망을 감상할 수 있는 트레일입니다.",
+                    "mealType": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "stage": "repair.response",
+          "model": "gpt-5-mini-2025-08-07",
+          "visits": 19,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Bitan Scenic Area",
+                    "regionName": "Xindian, New Taipei",
+                    "startTime": "09:30",
+                    "durationMinutes": 90,
+                    "description": "강과 산이 어우러진 호수 풍경과 보드워크를 따라 여유로운 산책을 즐길 수 있습니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-1",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "水灣BALI景觀餐廳",
+                    "regionName": "Xindian, New Taipei",
+                    "startTime": "11:15",
+                    "durationMinutes": 60,
+                    "description": "碧潭 강변에 자리한 전망 레스토랑으로 경관을 보며 가벼운 현지식 점심을 즐기기 좋습니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-2",
+                    "placeAction": "replace",
+                    "requestEvidence": "水灣 BALI 景觀餐廳"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Daan Forest Park",
+                    "regionName": "Daan, Taipei",
+                    "startTime": "14:30",
+                    "durationMinutes": 90,
+                    "description": "광대한 녹지와 연못이 있는 도심 공원으로 평온한 산책과 자연 휴식을 제공합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-3",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Raohe Street Night Market",
+                    "regionName": "Songshan, Taipei",
+                    "startTime": "19:00",
+                    "durationMinutes": 90,
+                    "description": "전통 대만 간식과 다채로운 길거리 음식을 즐길 수 있는 분위기 좋은 야시장입니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-4",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Qingtiangang (擎天崗)",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "09:00",
+                    "durationMinutes": 150,
+                    "description": "광활한 초원과 완만한 능선이 펼쳐져 여유롭고 경치 좋은 트레킹을 할 수 있습니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-5",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "The Grass Mountain Chateau",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "12:00",
+                    "durationMinutes": 60,
+                    "description": "양명산 지역의 전통 분위기 레스토랑으로 간단한 점심과 전망을 즐기기 좋습니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-6",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Xiaoyoukeng (小油坑)",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "13:45",
+                    "durationMinutes": 60,
+                    "description": "지열 현상과 분화구 풍경을 관찰할 수 있는 대표 지열 지대입니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-7",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Yangmingshan National Park Tourist Information Center",
+                    "regionName": "Yangmingshan, Taipei",
+                    "startTime": "15:15",
+                    "durationMinutes": 45,
+                    "description": "공원 안내와 전시로 트레일 정보와 지역 생태를 확인할 수 있는 방문자센터입니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-8",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Shilin Night Market",
+                    "regionName": "Shilin, Taipei",
+                    "startTime": "19:00",
+                    "durationMinutes": 90,
+                    "description": "대만식 야시장 식문화를 체험할 수 있는 대표 시장입니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": null,
+                    "placeAction": "new",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Teapot Mountain Trail (茶壺山步道)",
+                    "regionName": "Jinguashi / Ruifang, New Taipei",
+                    "startTime": "08:30",
+                    "durationMinutes": 120,
+                    "description": "해안과 산을 조망하는 능선 트레일로 Jiufen과 동해안 전망이 한눈에 들어옵니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-9",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jinguashi Gold Museum (金瓜石黃金博物館)",
+                    "regionName": "Jinguashi, Ruifang, New Taipei",
+                    "startTime": "11:15",
+                    "durationMinutes": 90,
+                    "description": "옛 금광 유적과 야외 전시, 황금폭포 등 채광 문화를 볼 수 있는 박물관입니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-10",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "A-Mei Tea House (阿妹茶樓)",
+                    "regionName": "Jiufen, Ruifang, New Taipei",
+                    "startTime": "13:00",
+                    "durationMinutes": 75,
+                    "description": "전망 좋은 전통 찻집으로 차와 다과를 즐기며 바다와 산의 풍경을 감상할 수 있습니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-11",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Jiufen Old Street (九份老街)",
+                    "regionName": "Jiufen, Ruifang, New Taipei",
+                    "startTime": "14:30",
+                    "durationMinutes": 120,
+                    "description": "산허리에 자리한 골목 상점가로 지역 간식과 골목 풍경을 느긋하게 즐길 수 있습니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-12",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "臨江街觀光夜市 (Linjiang Night Market)",
+                    "regionName": "Da’an, Taipei",
+                    "startTime": "19:00",
+                    "durationMinutes": 90,
+                    "description": "대만식 야시장으로 저녁의 현지 음식을 다양하게 맛볼 수 있습니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": null,
+                    "placeAction": "new",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Yehliu Geopark (野柳地質公園)",
+                    "regionName": "Wanli, New Taipei",
+                    "startTime": "08:30",
+                    "durationMinutes": 120,
+                    "description": "해안의 독특한 암석 지형과 해안 산책로에서 기암을 관람할 수 있는 명소입니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-13",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "淡水老街文化阿給 (Tamsui A-Gei)",
+                    "regionName": "Tamsui, New Taipei",
+                    "startTime": "12:30",
+                    "durationMinutes": 60,
+                    "description": "담수 지역의 명물 '阿給'을 맛볼 수 있는 대표 상점가의 가게입니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-14",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Old Street",
+                    "regionName": "Tamsui, New Taipei",
+                    "startTime": "14:00",
+                    "durationMinutes": 90,
+                    "description": "강변을 따라 늘어선 오래된 상점가와 해안 산책로를 여유롭게 걸어볼 수 있습니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-15",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Tamsui Fisherman's Wharf",
+                    "regionName": "Tamsui, New Taipei",
+                    "startTime": "16:30",
+                    "durationMinutes": 90,
+                    "description": "선셋 포인트와 연인의 다리로 유명한 해안 명소로 해질녘 경치가 아름답습니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-16",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "Elephant Mountain (象山親山步道)",
+                    "regionName": "Xinyi, Taipei",
+                    "startTime": "08:30",
+                    "durationMinutes": 60,
+                    "description": "짧고 잘 정비된 숲길에서 Taipei 101을 포함한 도시와 산의 전망을 감상할 수 있는 트레일입니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-17",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "candidatePoolRecords": 20,
+      "physicalAssessmentRecords": 2
+    },
+    {
+      "generationId": "0fbc1e47-6060-47de-80bf-f9d1a1b0e4da",
+      "stages": [
+        {
+          "stage": "generate.response",
+          "model": "gpt-6.2-sol",
+          "visits": 23,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "타이베이 식물원 (臺北植物園)",
+                    "regionName": "타이베이시 중정구",
+                    "startTime": "15:45",
+                    "durationMinutes": 85,
+                    "description": "연못과 그늘진 산책길을 따라 대만 자생식물과 아열대 식물을 천천히 살펴볼 수 있는 식물원입니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/617/?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "룽산쓰 (艋舺龍山寺)",
+                    "regionName": "타이베이시 완화구",
+                    "startTime": "17:35",
+                    "durationMinutes": 40,
+                    "description": "지붕의 용 장식과 섬세한 석조 기둥을 가까이에서 볼 수 있는 완화의 오래된 사찰입니다. ([travel.taipei](https://travel.taipei/en/attraction/details/487?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "량시하오 시위안점 (兩喜號 西園店)",
+                    "regionName": "타이베이시 완화구",
+                    "startTime": "18:30",
+                    "durationMinutes": 50,
+                    "description": "쫄깃한 오징어를 넣은 걸쭉한 국물과 볶음 쌀국수를 맛볼 수 있는 완화의 노포입니다. ([www-ws.gov.taipei](https://www-ws.gov.taipei/001/Upload/409/relfile/20313/9295034/9c5af714-a7b6-4f24-80bd-2c7339dcfa73.pdf?utm_source=openai#page=19))",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "예류지질공원 (野柳地質公園)",
+                    "regionName": "신베이시 완리구",
+                    "startTime": "09:15",
+                    "durationMinutes": 100,
+                    "description": "바다로 길게 뻗은 곶을 걸으며 여왕머리 바위와 버섯바위 등 파도와 바람이 빚은 암석 지형을 감상합니다. ([ylgeopark.org.tw](https://www.ylgeopark.org.tw/Content/images/VisitInformationView/DigitalResources/Brochure/%E9%87%8E%E6%9F%B3%E5%9C%B0%E8%B3%AA%E5%85%AC%E5%9C%92%E7%B0%A1%E4%BB%8BDM%28%E8%8B%B1%E6%96%87%29.pdf?utm_source=openai#page=1))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "메이관위안 (美觀園海鮮餐廳)",
+                    "regionName": "신베이시 완리구",
+                    "startTime": "11:10",
+                    "durationMinutes": 45,
+                    "description": "예류 어항의 해산물을 찜이나 대만식 볶음으로 맛볼 수 있는 3대째 이어온 식당입니다. ([media.taiwan.net.tw](https://media.taiwan.net.tw/en-us/portal/travel/details/restaurant_a15011000h_000072?utm_source=openai))",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "스펀 폭포 (十分瀑布)",
+                    "regionName": "신베이시 핑시구",
+                    "startTime": "14:30",
+                    "durationMinutes": 65,
+                    "description": "지룽강의 물줄기가 넓은 암반을 타고 떨어지는 모습을 계곡 산책로와 전망대에서 감상합니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111592?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "스펀 옛거리 (十分老街)",
+                    "regionName": "신베이시 핑시구",
+                    "startTime": "16:05",
+                    "durationMinutes": 30,
+                    "description": "철길 양옆에 상점이 바짝 들어선 옛 철도 마을로, 선로 밖에서 골목 풍경을 둘러봅니다. ([newtaipei.travel](https://newtaipei.travel/en/attractions/detail/111989?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "지우펀 옛거리 (九份老街)",
+                    "regionName": "신베이시 루이팡구",
+                    "startTime": "18:05",
+                    "durationMinutes": 55,
+                    "description": "옛 광산 마을의 좁은 계단과 골목을 걸으며 붉은 홍등과 산비탈을 따라 늘어선 찻집을 둘러봅니다. ([newtaipei.travel](https://newtaipei.travel/ja/attractions/detail/111871?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "진즈훙자오러우위안 본점 (金枝紅糟肉圓)",
+                    "regionName": "신베이시 루이팡구",
+                    "startTime": "19:10",
+                    "durationMinutes": 30,
+                    "description": "붉은 누룩에 재운 돼지고기를 쫄깃한 피에 넣은 지우펀식 러우위안과 네 가지 완자탕을 맛보는 곳입니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206785))",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "칭톈강 초원 (擎天崗草原)",
+                    "regionName": "타이베이시 스린구",
+                    "startTime": "10:00",
+                    "durationMinutes": 70,
+                    "description": "양명산의 넓은 고지대 초원입니다. 지정된 산책로에서 완만한 능선과 탁 트인 풀밭을 감상합니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/ch/sglarticle/qingtiangang-grassland?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "렁수이컹 (冷水坑)",
+                    "regionName": "타이베이시 스린구",
+                    "startTime": "12:15",
+                    "durationMinutes": 45,
+                    "description": "화산 지형에 자리한 낮은 분지로, 우윳빛 연못과 숲이 둘러싼 산책길이 인상적입니다. ([ymsnp.gov.tw](https://www.ymsnp.gov.tw/ch/specialreport/recreation?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "쑹주위안 양명산점 (松竹園 陽明山門市)",
+                    "regionName": "타이베이시 스린구",
+                    "startTime": "13:40",
+                    "durationMinutes": 60,
+                    "description": "양명산 토종닭 요리와 산나물 볶음, 손으로 빚은 작은 만터우를 내는 식당입니다. ([28616261.com.tw](https://www.28616261.com.tw/))",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "베이터우 지열곡 (地熱谷)",
+                    "regionName": "타이베이시 베이터우구",
+                    "startTime": "16:00",
+                    "durationMinutes": 40,
+                    "description": "청록색 온천수가 고인 골짜기에서 수면 위로 피어오르는 증기를 감상합니다. ([english.udd.gov.taipei](https://english.udd.gov.taipei/News_Content.aspx?n=6E18BA96F3CB0148&s=CA22DFCC722E6905&sms=87415A8B9CE81B16&utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "베이터우 공원 (北投公園)",
+                    "regionName": "타이베이시 베이터우구",
+                    "startTime": "16:55",
+                    "durationMinutes": 40,
+                    "description": "온천수가 흐르는 베이터우천을 따라 나무 그늘과 목조 도서관 외관을 감상할 수 있는 공원입니다. ([travel.taipei](https://www.travel.taipei/en/attraction/details/532?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "만라이 온천 라멘 (滿來溫泉拉麵)",
+                    "regionName": "타이베이시 베이터우구",
+                    "startTime": "17:55",
+                    "durationMinutes": 50,
+                    "description": "돼지뼈를 고아 낸 국물과 대만산 흑돼지로 만든 두툼한 차슈가 특징인 라멘집입니다. ([friendlystore.taipei](https://friendlystore.taipei/store/tw/pg1/3/company/8766?utm_source=openai))",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "첸수이완 해변 (淺水灣)",
+                    "regionName": "신베이시 싼즈구",
+                    "startTime": "10:45",
+                    "durationMinutes": 90,
+                    "description": "넓은 모래사장과 바위 해안이 이어지는 만입니다. 해안 데크와 방파제 전망 구간에서 바다를 바라봅니다. ([newtaipei.travel](https://newtaipei.travel/en/attractions/detail/111545?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "단수이 원화 아게이 (淡水文化阿給)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "13:05",
+                    "durationMinutes": 45,
+                    "description": "튀긴 두부 속에 당면을 채우고 어묵 반죽으로 봉한 단수이의 향토 음식 아게이를 맛볼 수 있습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206815?utm_source=openai))",
+                    "mealType": "lunch"
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "후웨이 포대 (滬尾礮臺)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "14:20",
+                    "durationMinutes": 55,
+                    "description": "강어귀를 지키던 19세기 요새입니다. 언덕의 지형을 살려 지은 두꺼운 성벽과 잔디로 덮인 내부를 둘러봅니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/attractions/detail/110398?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "단수이 어인부두 (淡水漁人碼頭)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "16:00",
+                    "durationMinutes": 85,
+                    "description": "목재 데크를 따라 어선과 흰색 연인교를 바라보며, 단수이강이 바다와 만나는 곳의 해 질 녘 풍경을 감상합니다. ([newtaipei.travel](https://newtaipei.travel/en/attractions/detail/111429?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "헤이뎬판뎬 본점 (黑殿飯店 創始店)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "18:05",
+                    "durationMinutes": 55,
+                    "description": "두툼하게 튀긴 돼지고기에 절인 채소와 말린 두부를 곁들인 대만식 파이구판을 맛볼 수 있는 노포입니다. ([guide.michelin.com](https://guide.michelin.com/tw/zh_TW/northern-taiwan/new-taipei-city_2853082/restaurant/dark-palace-taiwanese-gourmet))",
+                    "mealType": "dinner"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "다후 공원 (大湖公園)",
+                    "regionName": "타이베이시 네이후구",
+                    "startTime": "10:00",
+                    "durationMinutes": 80,
+                    "description": "넓은 호수의 물가를 따라 걸으며 아치형 진다이교와 물에 비친 바이루산을 감상합니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/198?ccms_cs=1&utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "다거우시 생태치수공원 (大溝溪生態治水園區)",
+                    "regionName": "타이베이시 네이후구",
+                    "startTime": "11:40",
+                    "durationMinutes": 65,
+                    "description": "숲에서 내려오는 개울과 풀밭이 어우러진 생태공원입니다. 물길을 따라 완만한 산책로를 걷습니다. ([travel.taipei](https://travel.taipei/zh-tw/attraction/details/2269?utm_source=openai))",
+                    "mealType": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "류산둥 우육면 (劉山東牛肉麵)",
+                    "regionName": "타이베이시 중정구",
+                    "startTime": "13:45",
+                    "durationMinutes": 55,
+                    "description": "굵고 쫄깃한 면과 소고기 국물에 발효 검은콩이나 절인 채소를 곁들여 먹는 우육면 노포입니다. ([tw.openrice.com](https://tw.openrice.com/en/taipei/r-liu-shan-dong-zhongzheng-district-taiwanese-salad-r110811?utm_source=openai))",
+                    "mealType": "lunch"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "stage": "repair.response",
+          "model": "gpt-6.2-sol",
+          "visits": 23,
+          "plan": {
+            "days": [
+              {
+                "date": "2026-11-03",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "타이베이 식물원 (臺北植物園)",
+                    "regionName": "타이베이시 중정구",
+                    "startTime": "15:45",
+                    "durationMinutes": 85,
+                    "description": "연못과 그늘진 산책길을 따라 대만 자생식물과 아열대 식물을 천천히 살펴봅니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-1",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "룽산쓰 (艋舺龍山寺)",
+                    "regionName": "타이베이시 완화구",
+                    "startTime": "17:35",
+                    "durationMinutes": 40,
+                    "description": "지붕의 용 장식과 섬세한 석조 기둥이 돋보이는 완화의 오래된 사찰입니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-2",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "량시하오 본점 (兩喜號 總店)",
+                    "regionName": "타이베이시 완화구",
+                    "startTime": "18:30",
+                    "durationMinutes": 50,
+                    "description": "쫄깃한 오징어를 넣은 걸쭉한 국물과 볶음 쌀국수를 맛볼 수 있는 완화의 노포입니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-3",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-04",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "예류지질공원 (野柳地質公園)",
+                    "regionName": "신베이시 완리구",
+                    "startTime": "09:15",
+                    "durationMinutes": 100,
+                    "description": "바다로 뻗은 곶을 걸으며 여왕머리 바위와 버섯바위 등 파도와 바람이 빚은 암석 지형을 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-4",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "예류 메이관위안 (野柳美觀園海鮮餐廳)",
+                    "regionName": "신베이시 완리구",
+                    "startTime": "11:15",
+                    "durationMinutes": 45,
+                    "description": "예류 어항의 해산물을 찜과 대만식 볶음으로 맛볼 수 있는 식당입니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-5",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "스펀 폭포 (十分瀑布)",
+                    "regionName": "신베이시 핑시구",
+                    "startTime": "14:30",
+                    "durationMinutes": 65,
+                    "description": "지룽강의 물줄기가 넓은 암반을 타고 떨어지는 모습을 계곡 산책로와 전망대에서 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-6",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "스펀 옛거리 (十分老街)",
+                    "regionName": "신베이시 핑시구",
+                    "startTime": "16:05",
+                    "durationMinutes": 30,
+                    "description": "철길을 따라 작은 상점들이 늘어선 옛 철도 마을로, 선로 밖에서 골목 풍경을 둘러봅니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-7",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "지우펀 옛거리 (九份老街)",
+                    "regionName": "신베이시 루이팡구",
+                    "startTime": "17:45",
+                    "durationMinutes": 55,
+                    "description": "옛 광산 마을의 계단 골목을 걸으며 붉은 홍등과 산비탈을 따라 늘어선 찻집을 둘러봅니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-8",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "지우펀 진즈훙자오러우위안 (九份金枝紅糟肉圓)",
+                    "regionName": "신베이시 루이팡구",
+                    "startTime": "18:45",
+                    "durationMinutes": 30,
+                    "description": "붉은 누룩에 재운 돼지고기를 쫄깃한 피에 넣은 지우펀식 러우위안과 네 가지 완자탕을 맛봅니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-9",
+                    "placeAction": "replace",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-05",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "칭톈강 초원 (擎天崗草原)",
+                    "regionName": "타이베이시 스린구",
+                    "startTime": "10:00",
+                    "durationMinutes": 70,
+                    "description": "양명산의 고지대 초원입니다. 지정된 산책로에서 부드럽게 이어지는 능선과 탁 트인 풀밭을 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-10",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "렁수이컹 생태연못 (冷水坑生態池)",
+                    "regionName": "타이베이시 스린구",
+                    "startTime": "12:15",
+                    "durationMinutes": 45,
+                    "description": "화산 지형의 낮은 분지에 자리한 연못으로, 연못 가장자리의 습지 식생과 주변 숲을 살펴봅니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-11",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "쑹주위안 투지청 (松竹園土雞城)",
+                    "regionName": "타이베이시 스린구",
+                    "startTime": "13:50",
+                    "durationMinutes": 60,
+                    "description": "양명산의 토종닭 요리와 산나물 볶음, 손으로 빚은 작은 만터우를 맛볼 수 있는 식당입니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-12",
+                    "placeAction": "replace",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "베이터우 지열곡 (地熱谷)",
+                    "regionName": "타이베이시 베이터우구",
+                    "startTime": "16:00",
+                    "durationMinutes": 40,
+                    "description": "청록색 온천수가 고인 골짜기에서 수면 위로 피어오르는 증기를 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-13",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "베이터우 공원 (北投公園)",
+                    "regionName": "타이베이시 베이터우구",
+                    "startTime": "16:55",
+                    "durationMinutes": 40,
+                    "description": "베이터우천을 따라 걸으며 나무가 우거진 물가와 목조 도서관 외관을 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-14",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "만커우 타이완식 라멘 (滿客屋台式拉麵)",
+                    "regionName": "타이베이시 베이터우구",
+                    "startTime": "17:55",
+                    "durationMinutes": 50,
+                    "description": "돼지뼈 국물에 차슈를 얹은 라멘을 내는 베이터우 온천 마을의 작은 식당입니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-15",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "싼즈 첸수이완 해빈공원 (淺水灣海濱公園)",
+                    "regionName": "신베이시 싼즈구",
+                    "startTime": "10:45",
+                    "durationMinutes": 90,
+                    "description": "해안 데크를 따라 걸으며 초승달 모양의 모래사장과 바위 해안이 한 만에 나란히 펼쳐지는 풍경을 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-16",
+                    "placeAction": "replace",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "단수이 두촨터우 아게이 (淡水渡船頭阿給老店)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "13:15",
+                    "durationMinutes": 45,
+                    "description": "튀긴 두부에 당면을 채우고 어묵 반죽으로 봉한 단수이의 향토 음식 아게이를 맛봅니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-17",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "후웨이 포대 (滬尾礮臺)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "14:25",
+                    "durationMinutes": 55,
+                    "description": "강어귀를 지키던 19세기 요새로, 언덕 지형을 살려 지은 두꺼운 성벽과 잔디로 덮인 내부를 둘러봅니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-18",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "단수이 어인부두 (淡水漁人碼頭)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "16:00",
+                    "durationMinutes": 85,
+                    "description": "목재 데크를 따라 어선과 흰색 연인교를 바라보고, 단수이강이 바다와 만나는 곳의 해 질 녘 풍경을 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-19",
+                    "placeAction": "replace",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "헤이뎬판뎬 우안점 (黑殿飯店 右岸店)",
+                    "regionName": "신베이시 단수이구",
+                    "startTime": "18:15",
+                    "durationMinutes": 55,
+                    "description": "두툼하게 튀긴 돼지갈비에 절인 채소와 말린 두부를 곁들이는 대만식 파이구판을 맛봅니다.",
+                    "mealType": "dinner",
+                    "sourceVisitId": "visit-20",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-07",
+                "visits": [
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "다후 공원 (大湖公園)",
+                    "regionName": "타이베이시 네이후구",
+                    "startTime": "08:50",
+                    "durationMinutes": 80,
+                    "description": "넓은 호숫가를 따라 걸으며 아치형 진다이교와 물에 비친 바이루산을 감상합니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-21",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "다거우시 생태치수공원 (大溝溪生態治水園區)",
+                    "regionName": "타이베이시 네이후구",
+                    "startTime": "10:37",
+                    "durationMinutes": 65,
+                    "description": "숲에서 내려오는 개울과 풀밭이 어우러진 공원으로, 물길을 따라 완만한 산책로를 걷습니다.",
+                    "mealType": null,
+                    "sourceVisitId": "visit-22",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  },
+                  {
+                    "savedPlaceId": null,
+                    "placeName": "류산둥 우육면 (劉山東牛肉麵)",
+                    "regionName": "타이베이시 중정구",
+                    "startTime": "13:05",
+                    "durationMinutes": 55,
+                    "description": "굵고 쫄깃한 면과 소고기 국물에 발효 검은콩을 곁들여 먹는 우육면 노포입니다.",
+                    "mealType": "lunch",
+                    "sourceVisitId": "visit-23",
+                    "placeAction": "preserve",
+                    "requestEvidence": null
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "candidatePoolRecords": 23,
+      "physicalAssessmentRecords": 3
+    }
+  ]
+}

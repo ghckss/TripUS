@@ -1,0 +1,10 @@
+{
+  "tests": 538,
+  "productCodeChangedInBoundaryCheck": false,
+  "restoredOriginalSnapshot": true,
+  "assessedAtUnchanged": true,
+  "serviceRollbackCases": 2,
+  "postgresRollbackCases": 2,
+  "paidApiCalls": 0,
+  "sourceSha256": "864035e8972361142e96b2570c86ceb833b0f8fb3d0134404c69206421940ca7"
+}

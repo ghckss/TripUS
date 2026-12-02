@@ -1,0 +1,50 @@
+{
+  "id": "daytrip",
+  "origin": "synthetic input, not actual user data",
+  "input": {
+    "additionalRequests": "매일 12:00부터 16:00까지만 활동합니다.",
+    "trip": {
+      "title": "합성 테스트",
+      "destination": "대만",
+      "regions": [
+        {
+          "name": "타이베이",
+          "address": "대만 타이베이",
+          "latitude": 25.0329694,
+          "longitude": 121.5654177
+        }
+      ],
+      "timezone": "Asia/Taipei",
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "startPoint": {
+        "name": "합성 시작",
+        "time": "12:00"
+      },
+      "endPoint": {
+        "name": "합성 종료",
+        "time": "16:00"
+      },
+      "lodgings": [
+        {
+          "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+          "name": "Sunny hotel",
+          "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+          "latitude": 25.046357,
+          "longitude": 121.509936
+        }
+      ]
+    },
+    "places": [],
+    "days": [
+      {
+        "date": "2027-01-03",
+        "isFirstDay": true,
+        "isLastDay": true,
+        "startLodging": null,
+        "endLodging": null
+      }
+    ]
+  },
+  "requirements": {}
+}

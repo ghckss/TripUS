@@ -14,7 +14,6 @@ import { resolveVisitResult } from './visit-result.policy';
 export class TripRecordsService {
   constructor(
     @InjectRepository(TripEntity) private readonly trips: Repository<TripEntity>,
-    @InjectRepository(ItineraryItemEntity) private readonly items: Repository<ItineraryItemEntity>,
     @Inject(DataSource) private readonly dataSource: DataSource,
     @Inject(ItinerariesService) private readonly itineraries: ItinerariesService,
     @Inject(IDENTITY_PORT) private readonly identity: IdentityPort,
@@ -23,21 +22,23 @@ export class TripRecordsService {
   async complete(tripId: string, input: CompleteTripDto): Promise<CompleteTripResponseDto> {
     const trip = await this.trips.findOneBy({ id: tripId, ownerId: this.identity.getCurrentUserId(), active: true });
     if (!trip) throw new NotFoundException('Trip not found');
-    const items = await this.items.findBy({ tripId });
     const byId = new Map(input.items.map((item) => [item.itineraryItemId, item]));
     if (byId.size !== input.items.length) throw new BadRequestException('Duplicate itinerary item');
-    if (input.items.some((item) => !items.some((entity) => entity.id === item.itineraryItemId))) {
-      throw new BadRequestException('Itinerary item does not belong to trip');
-    }
+
 
     const archivedAt = new Date();
     await this.dataSource.transaction(async (manager) => {
+      await manager.query('SELECT id FROM trips WHERE id = $1 FOR UPDATE', [tripId]);
+      const items = await manager.findBy(ItineraryItemEntity, { tripId });
+      if (input.items.some((item) => !items.some((entity) => entity.id === item.itineraryItemId))) {
+        throw new BadRequestException('Itinerary item does not belong to trip');
+      }
       for (const item of items) {
         Object.assign(item, resolveVisitResult(byId.get(item.id)));
         await manager.save(ItineraryItemEntity, item);
       }
       trip.archivedAt = archivedAt;
-      await manager.save(TripEntity, trip);
+      await manager.update(TripEntity, { id: tripId }, { archivedAt });
     });
 
     return {

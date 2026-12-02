@@ -1,0 +1,10 @@
+$ pnpm -r --if-present lint
+Scope: 5 of 6 workspace projects
+apps/api lint$ eslint .
+infra lint$ eslint .
+infra lint: Done
+apps/api lint: Done
+apps/mobile lint$ expo lint
+apps/mobile lint: env: load .env
+apps/mobile lint: env: export EXPO_PUBLIC_API_URL EXPO_PUBLIC_AUTH_MODE EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID GOOGLE_MAPS_ANDROID_API_KEY GOOGLE_MAPS_IOS_API_KEY
+apps/mobile lint: Done

@@ -1,3 +1,6 @@
+import { itineraryFingerprint, plannerSourceFingerprint } from '../../itineraries/domain/itinerary-fingerprint';
+import { bindVerification, verificationKey, type BoundVisitVerification } from '../../itineraries/domain/visit-verification';
+import { visitVerification } from './visit-verification';
 import { correctPlanTimes } from './plan-time-corrector';
 import type { PlanValidationContext } from '../domain/plan-validation';
 import { PlanAssessor } from './plan-assessor';
@@ -49,6 +52,7 @@ import type { GenerateAiPlanDto } from './dto/generate-ai-plan.dto';
 import { writeStructuredLog } from '../../../common/http/json-logger';
 
 type PlannedPlacement = {
+  verification?: BoundVisitVerification | null;
   savedPlaceId: string;
   date: string;
   position: number;
@@ -159,6 +163,13 @@ export class AiPlanningService {
     if (planningPlaces.length > 100) throw new BadRequestException('AI planning supports at most 100 saved places');
     const days = buildPlannerDays(enumerateTripDates(trip.startDate, trip.endDate), current.items, places, primaryLodging)
       .filter((day) => !targetDate || day.date === targetDate);
+    const sourcePlaceIds = [...new Set([...planningPlaces.map((p) => p.id), ...locked.map((p) => p.savedPlaceId),
+      ...places.filter((p) => p.tag === PlaceTag.Lodging || p.isPrimaryLodging).map((p) => p.id)])];
+    const precondition = {
+      itinerary: itineraryFingerprint(current.items, targetDate),
+      sources: plannerSourceFingerprint(trip, places, sourcePlaceIds, !targetDate, targetDate),
+      placeIds: sourcePlaceIds, includeNewUserPlaces: !targetDate,
+    };
     let createdRecommendationEntities: SavedPlaceEntity[] = [];
     let stage = 'preparing';
     const deadlineMs = Date.now() + this.debugConfig.get<number>('OPENAI_TIMEOUT_MS', 600_000);
@@ -250,7 +261,7 @@ export class AiPlanningService {
       const materialized = await this.materializeVisits(
         trip.id, trip.destination, output.days, places,
         new Set(planningPlaces.map((place) => place.id)), validDates, lockedIds,
-        orderedResolved,
+        orderedResolved, finalAssessment.issues,
       );
       tracePlanner('server.materialized', materialized);
       createdRecommendationEntities = materialized.created;
@@ -278,10 +289,18 @@ export class AiPlanningService {
         ...(placement.travelMethod !== undefined ? { travelMethod: placement.travelMethod } : {}),
         ...(placement.travelDurationMinutes !== undefined ? { travelDurationMinutes: placement.travelDurationMinutes } : {}),
       }));
+      const verification = new Map(placementsWithLodging.map((placement) => {
+        const fixed = locked.find((item) => item.savedPlaceId === placement.savedPlaceId && item.date === placement.date
+          && (item.activitySummary ?? null) === (placement.activitySummary ?? null));
+        const place = places.find((p) => p.id === placement.savedPlaceId);
+        const inherited = fixed?.verification && place && place.tag !== PlaceTag.Lodging
+          ? bindVerification(fixed.verification, place, placement.activitySummary) : null;
+        return [verificationKey(placement), placement.verification ?? inherited] as const;
+      }));
       tracePlanner('server.save_input', { items: persistedPlacements, activities: [], targetDate: targetDate ?? null });
       const result = targetDate
-        ? await this.itineraries.replaceDay(tripId, targetDate, persistedPlacements, ItinerarySource.Ai, [])
-        : await this.itineraries.replace(tripId, persistedPlacements, ItinerarySource.Ai, []);
+        ? await this.itineraries.replaceDay(tripId, targetDate, persistedPlacements, ItinerarySource.Ai, [], verification, precondition)
+        : await this.itineraries.replace(tripId, persistedPlacements, ItinerarySource.Ai, [], verification, precondition);
       const finalItinerary = result.itinerary;
       tracePlanner('server.final', { status: result.status, conflicts: result.conflicts, itinerary: finalItinerary });
       if (result.status === ItineraryUpdateStatus.Updated) {
@@ -383,6 +402,7 @@ export class AiPlanningService {
     existingPlaces: SavedPlaceEntity[], allowedPlaceIds: Set<string>,
     validDates: Set<string>, lockedIds: Set<string>,
     resolvedVisits: ResolvedVisit[],
+    issues: PlanAssessment['issues'] = [],
   ): Promise<{ placements: PlannedPlacement[]; created: SavedPlaceEntity[]; unresolved: Array<{ placeName: string; reason: string }> }> {
     // Final structural and resolved-place validation has completed before any recommendation is written.
     const seenDates = new Set<string>();
@@ -449,7 +469,9 @@ export class AiPlanningService {
             selectedPlace: { id: entity.id, name: entity.name, googlePlaceId: entity.googlePlaceId, address: entity.address, latitude: entity.latitude, longitude: entity.longitude },
             placement: { date: day.date, position: materializedPosition, startTime: visit.startTime, durationMinutes: visit.durationMinutes },
           }));
+          const snapshot = entity.tag === PlaceTag.Lodging ? null : visitVerification(resolvedVisits.find((r) => r.date === day.date && r.visitIndex === visitIndex), issues, new Date().toISOString());
           placements.push({
+            verification: snapshot ? bindVerification(snapshot, entity, visit.description) : null,
             savedPlaceId: entity.id, date: day.date, position: materializedPosition++,
             scheduledTime: visit.startTime, durationMinutes: visit.durationMinutes,
             activitySummary: visit.description,

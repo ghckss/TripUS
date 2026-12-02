@@ -1,0 +1,50 @@
+[
+  {
+    "file": "original-generate.txt",
+    "characters": 5869,
+    "utf8Bytes": 13415,
+    "tokenEstimate": 4472,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); rough comparison only, not model tokenizer or API input usage",
+    "sha256": "ff003678c0e6e37f08919f707c8d191e1afac74a65ffb1eda297e2b13641eb91"
+  },
+  {
+    "file": "original-repair-full.txt",
+    "characters": 8002,
+    "utf8Bytes": 18068,
+    "tokenEstimate": 6023,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); rough comparison only, not model tokenizer or API input usage",
+    "sha256": "ad991e15b3babc5991828d45332fa102a94795aac7b9ef082b7e8e790af64693"
+  },
+  {
+    "file": "original-repair-supplement.txt",
+    "characters": 2131,
+    "utf8Bytes": 4651,
+    "tokenEstimate": 1551,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); rough comparison only, not model tokenizer or API input usage",
+    "sha256": "b4e222add4e71c4a70487ae6708d0b6fb8408a1591abd29e486281ecf66018c4"
+  },
+  {
+    "file": "proposed-generate.txt",
+    "characters": 4533,
+    "utf8Bytes": 10294,
+    "tokenEstimate": 3432,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); rough comparison only, not model tokenizer or API input usage",
+    "sha256": "518c8e1a9bb970f28d99cc2ae312b2c9c0a232f386052ceaea8d599a44c9a585"
+  },
+  {
+    "file": "proposed-repair-full.txt",
+    "characters": 7233,
+    "utf8Bytes": 16007,
+    "tokenEstimate": 5336,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); rough comparison only, not model tokenizer or API input usage",
+    "sha256": "78810d516aca009b3528cc664731fcd1b324c7b8b77b939a99952d8669ac93fb"
+  },
+  {
+    "file": "proposed-repair-supplement.txt",
+    "characters": 2698,
+    "utf8Bytes": 5711,
+    "tokenEstimate": 1904,
+    "tokenEstimateMethod": "ceil(UTF8 bytes/3); rough comparison only, not model tokenizer or API input usage",
+    "sha256": "9d87006287756770c2218f0b5b9275dd5100694fa4184e5076491cde515a71d2"
+  }
+]

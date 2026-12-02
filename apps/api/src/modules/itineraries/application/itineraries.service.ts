@@ -1,13 +1,15 @@
+import { itineraryFingerprint, plannerSourceFingerprint, type GenerationPrecondition } from '../domain/itinerary-fingerprint';
+import { bindVerification, readVerification, verificationKey, type BoundVisitVerification } from '../domain/visit-verification';
 import { serializeItineraryActivity, type ItineraryActivity } from '../domain/itinerary-activity';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
 
 import { IDENTITY_PORT, type IdentityPort } from '../../identity/domain/identity.port';
-import { SavedPlaceEntity } from '../../places/domain/entities/saved-place.entity';
+import { SavedPlaceEntity, PlaceTag } from '../../places/domain/entities/saved-place.entity';
 import { TripEntity } from '../../trips/domain/entities/trip.entity';
 import { ItineraryItemEntity, ItinerarySource } from '../domain/entities/itinerary-item.entity';
-import { ItineraryBoundaryType, ItineraryResponseDto, ItineraryUpdateResultDto, ItineraryUpdateStatus, ReplaceItineraryItemDto } from './dto/itinerary.dto';
+import { ItineraryItemResponseDto, ItineraryBoundaryType, ItineraryResponseDto, ItineraryUpdateResultDto, ItineraryUpdateStatus, ReplaceItineraryItemDto } from './dto/itinerary.dto';
 
 @Injectable()
 export class ItinerariesService {
@@ -25,14 +27,30 @@ export class ItinerariesService {
     return this.read(trip);
   }
 
-  async replace(tripId: string, input: ReplaceItineraryItemDto[], source = ItinerarySource.Manual, activities?: ItineraryActivity[]): Promise<ItineraryUpdateResultDto> {
+  async replace(tripId: string, input: ReplaceItineraryItemDto[], source = ItinerarySource.Manual, activities?: ItineraryActivity[], trustedVerification?: ReadonlyMap<string, BoundVisitVerification | null>, expectedFingerprint?: GenerationPrecondition): Promise<ItineraryUpdateResultDto> {
     const trip = await this.assertOwnedActiveTrip(tripId);
     const conflicts = await this.findConflicts(trip, input, activities);
     if (conflicts.length > 0) {
       return { status: ItineraryUpdateStatus.Conflict, conflicts, itinerary: await this.read(trip) };
     }
 
+    const verification = trustedVerification ?? await this.retainedVerification(tripId, input);
+    let changedDuringGeneration = false;
     await this.dataSource.transaction(async (manager) => {
+      // All itinerary writers use the same parent-row lock, including an empty itinerary.
+      await manager.query('SELECT id FROM trips WHERE id = $1 FOR UPDATE', [tripId]);
+      if (expectedFingerprint !== undefined) {
+        const current = await manager.find(ItineraryItemEntity, { where: { tripId }, relations: { savedPlace: true } });
+        const currentTrip = await manager.findOneByOrFail(TripEntity, { id: tripId });
+        // Existing-place updates/deletes wait until the comparison and write commit.
+        await manager.query('SELECT id FROM saved_places WHERE trip_id = $1 ORDER BY id FOR SHARE', [tripId]);
+        const currentPlaces = await manager.find(SavedPlaceEntity, { where: { tripId } });
+        if (itineraryFingerprint(current.map((item) => ItineraryItemResponseDto.fromEntity(item)), undefined) !== expectedFingerprint.itinerary
+          || plannerSourceFingerprint(currentTrip, currentPlaces, expectedFingerprint.placeIds, expectedFingerprint.includeNewUserPlaces) !== expectedFingerprint.sources) {
+          changedDuringGeneration = true;
+          return;
+        }
+      }
       if (activities !== undefined) await manager.update(TripEntity, { id: tripId }, { itineraryActivities: activities });
       await manager.delete(ItineraryItemEntity, { tripId });
       if (input.length > 0) {
@@ -48,6 +66,7 @@ export class ItinerariesService {
           travelDurationMinutes: item.travelDurationMinutes ?? null,
           locked: item.locked ?? false,
           source,
+          verification: verification.get(verificationKey(item)) ?? null,
           visitStatus: null,
           rating: null,
           review: null,
@@ -55,6 +74,9 @@ export class ItinerariesService {
       }
     });
 
+    if (changedDuringGeneration) return {
+      status: ItineraryUpdateStatus.Conflict, conflicts: ['ITINERARY_CHANGED_DURING_GENERATION'], itinerary: await this.get(tripId),
+    };
     if (activities !== undefined) trip.itineraryActivities = activities;
     return { status: ItineraryUpdateStatus.Updated, conflicts: [], itinerary: await this.read(trip) };
   }
@@ -65,6 +87,8 @@ export class ItinerariesService {
     input: ReplaceItineraryItemDto[],
     source = ItinerarySource.Manual,
     activities?: ItineraryActivity[],
+    trustedVerification?: ReadonlyMap<string, BoundVisitVerification | null>,
+    expectedFingerprint?: GenerationPrecondition,
   ): Promise<ItineraryUpdateResultDto> {
     const trip = await this.assertOwnedActiveTrip(tripId);
     const conflicts = input.some((item) => item.date !== date) || activities?.some((item) => item.date !== date)
@@ -74,8 +98,26 @@ export class ItinerariesService {
       return { status: ItineraryUpdateStatus.Conflict, conflicts, itinerary: await this.read(trip) };
     }
 
+    const verification = trustedVerification ?? await this.retainedVerification(tripId, input);
+    let changedDuringGeneration = false;
+    let lockedActivities = trip.itineraryActivities ?? [];
     await this.dataSource.transaction(async (manager) => {
-      if (activities !== undefined) await manager.update(TripEntity, { id: tripId }, { itineraryActivities: [...(trip.itineraryActivities ?? []).filter((item) => item.date !== date), ...activities] });
+      // All itinerary writers use the same parent-row lock, including an empty itinerary.
+      const lockedRows = await manager.query<Array<{ itinerary_activities: ItineraryActivity[] | null }>>('SELECT id, itinerary_activities FROM trips WHERE id = $1 FOR UPDATE', [tripId]);
+      lockedActivities = lockedRows[0]?.itinerary_activities ?? lockedActivities;
+      if (expectedFingerprint !== undefined) {
+        const current = await manager.find(ItineraryItemEntity, { where: { tripId }, relations: { savedPlace: true } });
+        const currentTrip = await manager.findOneByOrFail(TripEntity, { id: tripId });
+        // Existing-place updates/deletes wait until the comparison and write commit.
+        await manager.query('SELECT id FROM saved_places WHERE trip_id = $1 ORDER BY id FOR SHARE', [tripId]);
+        const currentPlaces = await manager.find(SavedPlaceEntity, { where: { tripId } });
+        if (itineraryFingerprint(current.map((item) => ItineraryItemResponseDto.fromEntity(item)), date) !== expectedFingerprint.itinerary
+          || plannerSourceFingerprint(currentTrip, currentPlaces, expectedFingerprint.placeIds, expectedFingerprint.includeNewUserPlaces, date) !== expectedFingerprint.sources) {
+          changedDuringGeneration = true;
+          return;
+        }
+      }
+      if (activities !== undefined) await manager.update(TripEntity, { id: tripId }, { itineraryActivities: [...lockedActivities.filter((item) => item.date !== date), ...activities] });
       await manager.delete(ItineraryItemEntity, { tripId, date });
       if (input.length > 0) {
         await manager.save(ItineraryItemEntity, input.map((item) => manager.create(ItineraryItemEntity, {
@@ -90,6 +132,7 @@ export class ItinerariesService {
           travelDurationMinutes: item.travelDurationMinutes ?? null,
           locked: item.locked ?? false,
           source,
+          verification: verification.get(verificationKey(item)) ?? null,
           visitStatus: null,
           rating: null,
           review: null,
@@ -97,8 +140,34 @@ export class ItinerariesService {
       }
     });
 
-    if (activities !== undefined) trip.itineraryActivities = [...(trip.itineraryActivities ?? []).filter((item) => item.date !== date), ...activities];
+    if (changedDuringGeneration) return {
+      status: ItineraryUpdateStatus.Conflict, conflicts: ['ITINERARY_CHANGED_DURING_GENERATION'], itinerary: await this.get(tripId),
+    };
+    if (activities !== undefined) trip.itineraryActivities = [...lockedActivities.filter((item) => item.date !== date), ...activities];
     return { status: ItineraryUpdateStatus.Updated, conflicts: [], itinerary: await this.read(trip) };
+  }
+
+  // Public inputs have no authority to set verification. Only unambiguous existing
+  // visits with the same place/date/purpose retain it; copies and replacements do not.
+  private async retainedVerification(tripId: string, input: ReplaceItineraryItemDto[]) {
+    const previous = await this.items.find({ where: { tripId }, relations: { savedPlace: true } });
+    const result = new Map<string, BoundVisitVerification | null>();
+    const newIds = [...new Set(input.map((item) => item.savedPlaceId))].filter((id) => !previous.some((p) => p.savedPlaceId === id));
+    const selectedPlaces = newIds.length ? await this.places.find({ where: { tripId, id: In(newIds) } }) : [];
+    for (const item of input) {
+      const same = (p: { savedPlaceId: string; date: string | null }) => p.savedPlaceId === item.savedPlaceId && p.date === item.date;
+      const candidates = previous.filter(same);
+      const prior = candidates.length === 1 && input.filter(same).length === 1 ? candidates[0] : undefined;
+      const selectedPlace = selectedPlaces.find((p) => p.id === item.savedPlaceId);
+      if (selectedPlace && !selectedPlace.isPrimaryLodging && selectedPlace.tag !== PlaceTag.Lodging) {
+        result.set(verificationKey(item), bindVerification({ schemaVersion: 1, identityStatus: 'user_selected', purposeStatus: 'not_assessed',
+          provenance: 'user_saved', reasonCodes: [], assessedAt: new Date().toISOString() }, selectedPlace, item.activitySummary));
+        continue;
+      }
+      result.set(verificationKey(item), prior?.savedPlace && (prior.activitySummary ?? null) === (item.activitySummary ?? null)
+        && readVerification(prior.verification, prior.savedPlace, item.activitySummary) ? prior.verification ?? null : null);
+    }
+    return result;
   }
 
   private async read(trip: TripEntity): Promise<ItineraryResponseDto> {
@@ -163,6 +232,7 @@ function ItineraryResponseDtoItem(entity: ItineraryItemEntity) {
     travelDurationMinutes: null,
     locked: entity.locked,
     source: entity.source,
+    verification: readVerification(entity.verification, entity.savedPlace, entity.activitySummary),
     visitStatus: entity.visitStatus,
     rating: entity.rating,
     review: entity.review,

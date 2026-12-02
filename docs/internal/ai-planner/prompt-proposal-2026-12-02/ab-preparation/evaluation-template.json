@@ -1,0 +1,80 @@
+{
+  "arm": null,
+  "generationId": null,
+  "sourceSha256": null,
+  "requestedModel": null,
+  "actualModel": null,
+  "effectiveReasoning": null,
+  "promptHashes": null,
+  "inputSha256": null,
+  "rawTraceDirectory": null,
+  "status": null,
+  "failureReason": null,
+  "selectedDraft": null,
+  "fallback": null,
+  "mandatoryErrors": {
+    "first": null,
+    "afterServerCorrection": null,
+    "final": null
+  },
+  "reviewIssues": null,
+  "unknownIssues": null,
+  "serverCorrection": {
+    "adoptedCount": null,
+    "resolved": null,
+    "newErrors": null
+  },
+  "repair": {
+    "called": null,
+    "resolved": null,
+    "persistent": null,
+    "evidenceChanged": null,
+    "newErrors": null,
+    "gateStatus": null,
+    "physicalAssessmentStatus": null,
+    "unverified": null,
+    "unrelatedVisitChanges": null,
+    "unsupportedReplacements": null
+  },
+  "quality": {
+    "requestedCourseSameDay": null,
+    "specificVisitPoints": null,
+    "realMealVenues": null,
+    "mealMissing": null,
+    "duplicatePlaces": null,
+    "unnecessaryRoundTrips": null,
+    "styleFulfilment": null,
+    "specialHoursConfirmed": null,
+    "userMandatoryRequests": null,
+    "tourismMisclassifiedAsMeals": null,
+    "identityGroundTruthVsPurposeOnly": null
+  },
+  "performance": {
+    "totalMs": null,
+    "stages": null,
+    "inputTokens": null,
+    "cachedInputTokens": null,
+    "outputTokens": null,
+    "reasoningTokensIncludedInOutput": null,
+    "cacheWriteTokens": null,
+    "openAiCalls": null,
+    "webSearchCalls": null,
+    "placesHttpCalls": null,
+    "routesHttpCalls": null,
+    "routeCacheHits": null,
+    "searchContextTokensIfProvided": null,
+    "searchContextTokenNote": "Unknown unless separately exposed by provider; do not infer exact contribution from total input"
+  },
+  "cost": {
+    "estimatedOpenAiUsd": null,
+    "pricingDate": null,
+    "actualBilledUsd": null,
+    "googleCostUsd": null,
+    "assumptions": null
+  },
+  "unadoptedCandidate": null,
+  "actuallySavedItinerary": null,
+  "limitations": [],
+  "comparisonKind": "prompt A/B on unchanged 523 baseline; old Mini/Sol runs are not current arm A",
+  "serverAttribution": "Separate wrong-place derived hours/routes, evidence_changed and verified resolution"
+}

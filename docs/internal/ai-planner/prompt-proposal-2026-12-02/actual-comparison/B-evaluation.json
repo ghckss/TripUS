@@ -1,0 +1,966 @@
+{
+  "arm": "B",
+  "generationId": "b90f552b-513d-4db9-a16e-1e598d953bab",
+  "sourceSha256": "47f32b02c17be11eab546b751e4393ae489d1004ed42aa19bb842da70839dbaf",
+  "userInputEqualsOriginal": true,
+  "actualRequestHashes": [
+    "4821b8803f0ed614d5a0be905eba28cbe34ee4c0ce6e5ecdbced472aabd9e175",
+    "20f6324e39811165ef9bbb7c11d5a777f34a7a024dff602134b9a3d141db38c8"
+  ],
+  "outcome": {
+    "event": "replay.completed",
+    "status": "generated",
+    "failureReason": null
+  },
+  "durationMs": 248125,
+  "usage": {
+    "input_tokens": 117053,
+    "output_tokens": 7884,
+    "total_tokens": 124937,
+    "cached_tokens": 0,
+    "reasoning_tokens": 2301,
+    "cache_write_tokens": 42220
+  },
+  "apiCounts": {
+    "openAi": 2,
+    "web": 12,
+    "places": 22,
+    "routes": 20,
+    "routeValidations": 47
+  },
+  "costEstimate": {
+    "usd": 0.454056,
+    "cacheWrites30m": 42220,
+    "cacheWrites12h": 0,
+    "actualBill": null,
+    "pricing": "Standard short-context; uncached/read/write token categories exclusive; reasoning included in output. Google excluded."
+  },
+  "gate": [
+    {
+      "status": "completed",
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "repairAssessmentStatus": [
+    {
+      "status": "completed"
+    }
+  ],
+  "assessmentCounts": [
+    {
+      "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+      "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+      "unknown:OPENING_HOURS_UNKNOWN": 2,
+      "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 1,
+      "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+      "error:MISSING_MEAL": 1,
+      "error:PLACE_MATCH_FAILED": 1,
+      "unknown:ROUTE_UNKNOWN": 3,
+      "error:INSUFFICIENT_TRAVEL_TIME": 1
+    },
+    {
+      "unknown:PLACE_IDENTITY_UNKNOWN": 12,
+      "review:PLACE_IDENTITY_REQUIRES_REVIEW": 12,
+      "unknown:OPENING_HOURS_UNKNOWN": 2,
+      "review:MEAL_SUITABILITY_REQUIRES_REVIEW": 1,
+      "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+      "error:MISSING_MEAL": 1,
+      "error:PLACE_MATCH_FAILED": 1,
+      "unknown:ROUTE_UNKNOWN": 3
+    },
+    {
+      "unknown:PLACE_IDENTITY_UNKNOWN": 13,
+      "review:PLACE_IDENTITY_REQUIRES_REVIEW": 13,
+      "unknown:OPENING_HOURS_UNKNOWN": 2,
+      "unknown:PLACE_COMPATIBILITY_UNKNOWN": 2,
+      "unknown:ROUTE_UNKNOWN": 1
+    }
+  ],
+  "selection": {
+    "selected": "repair",
+    "fallback": false,
+    "reason": null
+  },
+  "finalStored": [
+    {
+      "status": "updated",
+      "conflicts": [],
+      "itinerary": {
+        "activities": [],
+        "items": [
+          {
+            "id": "boundary:start_point:c2acebaf-ec61-4500-9e69-ae9db2d76964",
+            "savedPlaceId": "c2acebaf-ec61-4500-9e69-ae9db2d76964",
+            "placeName": "인천국제공항",
+            "address": "대한민국 인천광역시 중구 공항로 272",
+            "latitude": 37.458666,
+            "longitude": 126.4419679,
+            "date": "2026-11-03",
+            "position": 0,
+            "scheduledTime": "09:00",
+            "durationMinutes": null,
+            "activitySummary": "여행 시작 지점",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": true,
+            "source": "manual",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": "start_point"
+          },
+          {
+            "id": "b6341cce-e816-433c-bf88-64fc411ce3d1",
+            "savedPlaceId": "a474ef9f-f587-4eb9-8fd1-0c8731d9d258",
+            "placeName": "다안 삼림 공원",
+            "address": "No. 1號, Section 2, Xinsheng S Rd, Longmen Village, Da’an District, Taipei City, 대만 106",
+            "latitude": 25.0296587,
+            "longitude": 121.5362867,
+            "date": "2026-11-03",
+            "position": 1,
+            "scheduledTime": "16:00",
+            "durationMinutes": 65,
+            "activitySummary": "해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "fa4819f1-d4d1-4c91-b4bf-3767289c700e",
+            "savedPlaceId": "141fc59e-d48e-4da8-a593-2b8fbbbaa57d",
+            "placeName": "호공도금계원",
+            "address": "No. 28-1, Yongkang St, Yongkang Village, Da’an District, Taipei City, 대만 106",
+            "latitude": 25.0307503,
+            "longitude": 121.529454,
+            "date": "2026-11-03",
+            "position": 2,
+            "scheduledTime": "17:45",
+            "durationMinutes": 55,
+            "activitySummary": "융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "d599d21f-7b05-483c-8ade-2eb1ae137ed3",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-03",
+            "position": 3,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "221fa49c-de59-4253-b169-4964c9bb6be7",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-04",
+            "position": 0,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "9398d28b-0d78-4526-a3ac-1bdd52956368",
+            "savedPlaceId": "a651ead8-cf7e-4a4f-868a-4df770fd2437",
+            "placeName": "예류지질공원",
+            "address": "207 대만 New Taipei City, Wanli District, 港東路167-1號",
+            "latitude": 25.210557599999998,
+            "longitude": 121.69537629999999,
+            "date": "2026-11-04",
+            "position": 1,
+            "scheduledTime": "09:05",
+            "durationMinutes": 100,
+            "activitySummary": "바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다. ([ylgeopark.org.tw](https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice?fr=75991C0401C0401M03&language=TW&utm_source=openai))",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "6dd1e91c-c129-4cf5-838d-795e60e538e2",
+            "savedPlaceId": "aab5a276-dfce-4f2f-99fc-cf63c06f07b0",
+            "placeName": "野柳美觀園海鮮餐廳 - 當季嚴選/平價活海鮮",
+            "address": "207 대만 New Taipei City, Wanli District, Yeliu Village, 港東路156號",
+            "latitude": 25.2050764,
+            "longitude": 121.6897369,
+            "date": "2026-11-04",
+            "position": 2,
+            "scheduledTime": "11:04",
+            "durationMinutes": 45,
+            "activitySummary": "예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다. ([media.taiwan.net.tw](https://media.taiwan.net.tw/en-us/portal/travel/details/restaurant_a15011000h_000072?utm_source=openai))",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "1f578558-8a58-400d-9f40-e4f039a9459f",
+            "savedPlaceId": "3ca5e262-3a23-4f53-9764-768353542ba1",
+            "placeName": "스펀라오지에",
+            "address": "No. 81號, Shifen St, Shifen Village, Pingxi District, New Taipei City, 대만 226",
+            "latitude": 25.0423966,
+            "longitude": 121.77636620000001,
+            "date": "2026-11-04",
+            "position": 3,
+            "scheduledTime": "14:15",
+            "durationMinutes": 35,
+            "activitySummary": "상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "34374242-73b3-4bb2-b6d2-8c94edaa7208",
+            "savedPlaceId": "98dbda4f-c3be-4a2d-95f5-3e303e7fa148",
+            "placeName": "스펀폭포",
+            "address": "No. 136號, 南山坪, Nanshan Village, Pingxi District, New Taipei City, 대만 226",
+            "latitude": 25.048960899999997,
+            "longitude": 121.78745079999999,
+            "date": "2026-11-04",
+            "position": 4,
+            "scheduledTime": "15:15",
+            "durationMinutes": 55,
+            "activitySummary": "계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111592?utm_source=openai))",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "35c56db6-1671-4cc4-a248-25f71c9d5bfa",
+            "savedPlaceId": "04622b97-1a38-4ae8-8021-2531e56d3d90",
+            "placeName": "지우펀 라오지에",
+            "address": "Jishan St, Ruifang District, New Taipei City, 대만 224",
+            "latitude": 25.109806,
+            "longitude": 121.84522299999999,
+            "date": "2026-11-04",
+            "position": 5,
+            "scheduledTime": "18:00",
+            "durationMinutes": 45,
+            "activitySummary": "붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "00597427-48e2-45b6-b3a1-a8c753b754ce",
+            "savedPlaceId": "90c63f97-2b8e-4246-bf04-c5f816ccc9df",
+            "placeName": "장기전통어환",
+            "address": "No. 25號, Jishan St, Yongqing Village, Ruifang District, New Taipei City, 대만 224",
+            "latitude": 25.1091682,
+            "longitude": 121.8456282,
+            "date": "2026-11-04",
+            "position": 6,
+            "scheduledTime": "18:50",
+            "durationMinutes": 35,
+            "activitySummary": "손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "c58581c1-81b2-4ddc-b428-ff0804a018fc",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-04",
+            "position": 7,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "8a72bf3d-f5f3-4e0d-8c27-9667834004c0",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-05",
+            "position": 0,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "f03c9426-41f0-4bcf-ade9-a9731f03a03d",
+            "savedPlaceId": "551ef624-7e2f-41a9-9963-7e680ba6541d",
+            "placeName": "Guandu Nature Park",
+            "address": "No. 55號, Guandu Rd, 北投區 Beitou District, Taipei City, 대만 112",
+            "latitude": 25.119452499999998,
+            "longitude": 121.46943449999999,
+            "date": "2026-11-05",
+            "position": 1,
+            "scheduledTime": "09:45",
+            "durationMinutes": 105,
+            "activitySummary": "습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "91c6f86f-16bf-47d3-876c-7a0d2f190435",
+            "savedPlaceId": "76e9cff4-8d38-4309-87dc-071e06f64779",
+            "placeName": "단수이 홍러우",
+            "address": "No. 6號, Lane 2, Sanmin St, Yongji Village, Tamsui District, New Taipei City, 대만 251",
+            "latitude": 25.1712682,
+            "longitude": 121.43943349999999,
+            "date": "2026-11-05",
+            "position": 2,
+            "scheduledTime": "12:50",
+            "durationMinutes": 40,
+            "activitySummary": "단수이 옛거리의 붉은 벽돌 건물에서 도미 쌀국수나 소프트셸크랩 요리로 점심을 먹습니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "1c45137c-3812-4d01-b03b-a58a3add1007",
+            "savedPlaceId": "1562986b-9d17-4d26-93a2-485f5be4930f",
+            "placeName": "Tamsui Golden Anchor",
+            "address": "Huanhe Rd, Tamsui District, New Taipei City, 대만 251",
+            "latitude": 25.168909400000004,
+            "longitude": 121.4414592,
+            "date": "2026-11-05",
+            "position": 3,
+            "scheduledTime": "14:00",
+            "durationMinutes": 75,
+            "activitySummary": "옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "b4ef626a-093c-412d-a4d4-40475c877fa2",
+            "savedPlaceId": "71b8ee1e-6278-4641-9bc9-fd5b0f8dc45c",
+            "placeName": "淡水漁人碼頭",
+            "address": "Guanhai Rd, Shalun Village, Tamsui District, New Taipei City, 대만 251",
+            "latitude": 25.1842972,
+            "longitude": 121.41293610000001,
+            "date": "2026-11-05",
+            "position": 4,
+            "scheduledTime": "16:05",
+            "durationMinutes": 75,
+            "activitySummary": "어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "2e924f2c-44f6-4c2d-8fc7-79b8ac85b539",
+            "savedPlaceId": "b38d3c3d-f3a0-4440-a323-512e004acde5",
+            "placeName": "Dark Palace Taiwanese Gourmet",
+            "address": "No. 11-10號, Zhongzheng Rd, Caodong Village, Tamsui District, New Taipei City, 대만 251",
+            "latitude": 25.1691959,
+            "longitude": 121.4432845,
+            "date": "2026-11-05",
+            "position": 5,
+            "scheduledTime": "18:10",
+            "durationMinutes": 50,
+            "activitySummary": "단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "46b0c35e-a2c3-4ab3-aaae-dd3d85659c65",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-05",
+            "position": 6,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "1048286c-902d-43cb-b7e0-88cba5c9b46a",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-06",
+            "position": 0,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "f288eb72-f7c3-4704-9b8b-54d66758cf87",
+            "savedPlaceId": "beab4957-b6e3-4aa2-87a1-288e99ff5a7f",
+            "placeName": "Dagouxi Waterfront Park",
+            "address": "114 대만 타이베이 네이후 구",
+            "latitude": 25.0890977,
+            "longitude": 121.5984797,
+            "date": "2026-11-06",
+            "position": 1,
+            "scheduledTime": "10:00",
+            "durationMinutes": 100,
+            "activitySummary": "다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "ab5f35bd-c6fa-4113-8e53-c786e21f130c",
+            "savedPlaceId": "ff12d90b-0df8-457d-841f-1da1836ce583",
+            "placeName": "廚房客家小館",
+            "address": "No. 347號, Section 4, Chenggong Rd, Xiuhu Village, Neihu District, Taipei City, 대만 114",
+            "latitude": 25.0845323,
+            "longitude": 121.5995961,
+            "date": "2026-11-06",
+            "position": 2,
+            "scheduledTime": "12:15",
+            "durationMinutes": 55,
+            "activitySummary": "객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다. ([metrobites.app](https://metrobites.app/taipei/dahu-park/food/%E5%BB%9A%E6%88%BF%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%A4%A8?lang=zh-TW&utm_source=openai))",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "4d3e8f5b-e271-47dd-aecf-5649ffe8a214",
+            "savedPlaceId": "d2ede30a-825d-4c80-8ffc-790a5830f8fe",
+            "placeName": "다후 공원 (팡자이 공원)",
+            "address": "No. 31, Section 5, Chenggong Rd, Xiuhu Village, Neihu District, Taipei City, 대만 114",
+            "latitude": 25.082535099999998,
+            "longitude": 121.60316399999998,
+            "date": "2026-11-06",
+            "position": 3,
+            "scheduledTime": "13:30",
+            "durationMinutes": 80,
+            "activitySummary": "호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "a018ed64-733d-4836-ad59-1f98dce08721",
+            "savedPlaceId": "0fe803e8-3d04-41c8-88f9-6049acb06a33",
+            "placeName": "Bihu Trail",
+            "address": "Lane 60, Section 3, Neihu Rd, Neihu District, Taipei City, 대만 114",
+            "latitude": 25.0894342,
+            "longitude": 121.59299589999999,
+            "date": "2026-11-06",
+            "position": 4,
+            "scheduledTime": "15:45",
+            "durationMinutes": 55,
+            "activitySummary": "다후제 131항 입구에서 옛 탄광을 재현한 전시를 살펴보고, 양치식물과 대나무가 자라는 숲길을 천천히 걷습니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "03728456-e737-49ea-add7-12481dc087a4",
+            "savedPlaceId": "fb00a160-433c-42c9-9f18-336f1b788258",
+            "placeName": "Lane 737 Food Street",
+            "address": "Lane 737, Section 1, Neihu Rd, Neihu District, Taipei City, 대만 114",
+            "latitude": 25.079861599999997,
+            "longitude": 121.57821399999997,
+            "date": "2026-11-06",
+            "position": 5,
+            "scheduledTime": "17:45",
+            "durationMinutes": 65,
+            "activitySummary": "저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다.",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "4781c7a5-046a-4c7e-a1dd-f8e5dde63a12",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-06",
+            "position": 6,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "5bd69af6-d1d1-487f-936b-75d34c2ff4e3",
+            "savedPlaceId": "609fb145-b6d4-4ce3-b0b0-03283d815de8",
+            "placeName": "Sunny hotel",
+            "address": "No. 21號, Section 1, Zhonghua Rd, Guangfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.046357,
+            "longitude": 121.509936,
+            "date": "2026-11-07",
+            "position": 0,
+            "scheduledTime": null,
+            "durationMinutes": null,
+            "activitySummary": null,
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "6e7e1c72-39c8-4383-8dc9-19ef7e8097fd",
+            "savedPlaceId": "e4fb3565-b459-4392-b3a4-1315be8b9863",
+            "placeName": "타이베이 식물원",
+            "address": "No. 53號, Nanhai Rd, Nanmen Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.031851099999997,
+            "longitude": 121.50945929999999,
+            "date": "2026-11-07",
+            "position": 1,
+            "scheduledTime": "10:15",
+            "durationMinutes": 95,
+            "activitySummary": "연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다. ([tpbg.tfri.gov.tw](https://tpbg.tfri.gov.tw/?utm_source=openai))",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "72d28437-238b-43c3-847c-c4a5f5fb4af2",
+            "savedPlaceId": "a3dc7ecc-60d2-4c3c-8620-29b53c825a6d",
+            "placeName": "南門市場美食廣場",
+            "address": "No. 8號, Section 1, Roosevelt Rd, Longfu Village, Zhongzheng District, Taipei City, 대만 100",
+            "latitude": 25.0324803,
+            "longitude": 121.51800340000001,
+            "date": "2026-11-07",
+            "position": 2,
+            "scheduledTime": "12:15",
+            "durationMinutes": 60,
+            "activitySummary": "전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다. ([tcma.gov.taipei](https://www.tcma.gov.taipei/News_Content.aspx?n=2C62B1A893F3E530&s=A2AD1B693C0694A8&sms=F2408AF2AB129F44&utm_source=openai))",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": false,
+            "source": "ai",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": null
+          },
+          {
+            "id": "boundary:end_point:c2acebaf-ec61-4500-9e69-ae9db2d76964",
+            "savedPlaceId": "c2acebaf-ec61-4500-9e69-ae9db2d76964",
+            "placeName": "타이완 타오위안 국제공항",
+            "address": "No. 9號, Hangzhan S Rd, Sanshi Village, Dayuan District, Taoyuan City, 대만 33758",
+            "latitude": 25.0804884,
+            "longitude": 121.23115789999999,
+            "date": "2026-11-07",
+            "position": 3,
+            "scheduledTime": "17:00",
+            "durationMinutes": null,
+            "activitySummary": "여행 종료 지점",
+            "travelMethod": null,
+            "travelDurationMinutes": null,
+            "locked": true,
+            "source": "manual",
+            "visitStatus": null,
+            "rating": null,
+            "review": null,
+            "boundaryType": "end_point"
+          }
+        ],
+        "unplaced": []
+      }
+    }
+  ],
+  "repairInputKeys": [
+    "request",
+    "draft",
+    "visitIdentities",
+    "validationIssues",
+    "resolvedVisits",
+    "semanticReview",
+    "searchContext"
+  ],
+  "repairChanges": [
+    {
+      "sourceVisitId": "visit-1",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다. ([travel.taipei](https://travel.taipei/en/attraction/details/524?utm_source=openai))",
+          "after": "해가 지기 전 녹음이 짙은 산책로를 걷고, 연못가에서 물새를 찾아봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-2",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다. ([travel.taipei](https://www.travel.taipei/file/2416/?utm_source=openai#page=61))",
+          "after": "융캉제의 오래된 식당에서 따끈한 샤오룽바오와 상하이식 면 요리로 첫 저녁을 즐깁니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-3",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다. ([ylgeopark.org.tw](https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice?fr=75991C0401C0401M03&language=TW&utm_source=openai))",
+          "after": "바닷바람을 맞으며 해안 탐방로를 걷고 여왕머리 바위와 버섯 모양의 기암을 가까이에서 살펴봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-4",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다. ([media.taiwan.net.tw](https://media.taiwan.net.tw/en-us/portal/travel/details/restaurant_a15011000h_000072?utm_source=openai))",
+          "after": "예류 어촌의 해산물 식당에서 제철 해산물을 찜이나 대만식 볶음으로 맛봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-5",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/business-district?utm_source=openai))",
+          "after": "상점 사이로 철길이 지나는 마을을 둘러보고, 선로 밖에서 옛 기찻길 풍경과 천등 공예를 구경합니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-6",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다. ([newtaipei.travel](https://newtaipei.travel/en/Attractions/Detail/111592?utm_source=openai))",
+          "after": "계곡 산책로를 따라 전망대로 가서 넓은 암반 위로 물줄기가 커튼처럼 쏟아지는 모습을 봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-7",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다. ([newtaipei.travel](https://newtaipei.travel/en/shop/business-district?utm_source=openai))",
+          "after": "붉은 등불이 켜진 계단 골목을 거닐며 저녁 산마을의 분위기를 느껴봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-8",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206364?utm_source=openai))",
+          "after": "손으로 빚은 어묵이 들어간 따뜻한 국물에 밥이나 면을 곁들여 저녁을 먹습니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-9",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다. ([gd-park.org.tw](https://gd-park.org.tw/en/hours?utm_source=openai))",
+          "after": "습지 탐방로와 관찰 시설을 둘러보며 물새를 찾아보고, 강 하구의 습지 풍경을 천천히 감상합니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-10",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "淡水文化阿給",
+          "after": "淡水紅樓中餐廳"
+        },
+        "description": {
+          "before": "유부에 당면을 채우고 어묵 반죽으로 봉해 쪄낸 단수이식 아게이를 어묵탕과 함께 먹습니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/shop/detail/206815?utm_source=openai))",
+          "after": "단수이 옛거리의 붉은 벽돌 건물에서 도미 쌀국수나 소프트셸크랩 요리로 점심을 먹습니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-11",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/attractions/detail/209657?utm_source=openai))",
+          "after": "옛거리와 맞닿은 강변 산책로를 거닐며 물 건너 관인산과 탁 트인 하구를 바라봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-12",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다. ([newtaipei.travel](https://newtaipei.travel/zh-tw/tour/196?utm_source=openai))",
+          "after": "어항의 나무 데크를 따라 천천히 걷고, 날이 맑으면 해 질 무렵 강과 바다가 만나는 풍경을 감상합니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-13",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다. ([taishan.ris.ca.ntpc.gov.tw](https://www.taishan.ris.ca.ntpc.gov.tw/Content/Upload/file/20241225/6387072168067316754732445.pdf?utm_source=openai#page=44))",
+          "after": "단수이의 오래된 식당에서 뼈째 튀긴 돼지갈비를 밥과 함께 맛봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-14",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다. ([travel.taipei](https://travel.taipei/zh-tw/attraction/details/2269?utm_source=openai))",
+          "after": "다거우시 계곡 하류의 물가 산책로를 따라 풀밭과 숲 사이를 느긋하게 걷습니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-15",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다. ([metrobites.app](https://metrobites.app/taipei/dahu-park/food/%E5%BB%9A%E6%88%BF%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%A4%A8?lang=zh-TW&utm_source=openai))",
+          "after": "객가식 볶음과 대만 가정식 반찬을 밥에 곁들여 점심을 먹습니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-16",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/198?ccms_cs=1&utm_source=openai))",
+          "after": "호숫가를 한가롭게 걸으며 아치형 다리의 물그림자와 호숫가에 내려앉는 새를 구경합니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-17",
+      "placeAction": "replace",
+      "requestEvidence": null,
+      "changes": {
+        "placeName": {
+          "before": "白石湖吊橋",
+          "after": "碧湖步道"
+        },
+        "description": {
+          "before": "연보라색 현수교를 건너 숲이 둘러싼 골짜기를 바라보고, 다리 건너편의 짧은 산책길을 걸어봅니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/231?utm_source=openai))",
+          "after": "다후제 131항 입구에서 옛 탄광을 재현한 전시를 살펴보고, 양치식물과 대나무가 자라는 숲길을 천천히 걷습니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-18",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다. ([travel.taipei](https://www.travel.taipei/zh-tw/attraction/details/2270?utm_source=openai))",
+          "after": "저녁에 문을 여는 골목 노점에서 철판에 구운 고기를 넣은 과바오와 속을 채운 전병을 골라 먹습니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-19",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다. ([tpbg.tfri.gov.tw](https://tpbg.tfri.gov.tw/?utm_source=openai))",
+          "after": "연못과 그늘진 정원길을 따라 걸으며 대만 자생식물과 다양한 수생식물을 살펴봅니다."
+        }
+      }
+    },
+    {
+      "sourceVisitId": "visit-20",
+      "placeAction": "preserve",
+      "requestEvidence": null,
+      "changes": {
+        "description": {
+          "before": "전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다. ([tcma.gov.taipei](https://www.tcma.gov.taipei/News_Content.aspx?n=2C62B1A893F3E530&s=A2AD1B693C0694A8&sms=F2408AF2AB129F44&utm_source=openai))",
+          "after": "전통시장의 2층 먹거리 구역에서 즉석에서 깎아 만든 도삭면이나 대만식 볶음밥으로 점심을 먹습니다."
+        }
+      }
+    }
+  ]
+}

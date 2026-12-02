@@ -146,7 +146,7 @@ describe('ItinerariesService', () => {
     const trips = { findOneBy: vi.fn().mockResolvedValue({
       id: tripId, active: true, startDate: '2026-11-08', endDate: '2026-11-10', startPoint: null, endPoint: null,
     }) };
-    const manager = {
+    const manager = { query: vi.fn().mockResolvedValue([]),
       create: vi.fn((_entity: typeof ItineraryItemEntity, value: Partial<ItineraryItemEntity>) => value as ItineraryItemEntity),
       delete: vi.fn().mockResolvedValue(undefined),
       save: vi.fn().mockResolvedValue(undefined),
@@ -182,7 +182,7 @@ describe('ItinerariesService', () => {
     const trips = { findOneBy: vi.fn().mockResolvedValue({
       id: tripId, active: true, startDate: '2026-11-08', endDate: '2026-11-10', startPoint: null, endPoint: null,
     }) };
-    const manager = {
+    const manager = { query: vi.fn().mockResolvedValue([]),
       create: vi.fn((_entity: typeof ItineraryItemEntity, value: Partial<ItineraryItemEntity>) => value as ItineraryItemEntity),
       delete: vi.fn().mockResolvedValue(undefined),
       save: vi.fn().mockResolvedValue(undefined),
@@ -218,7 +218,7 @@ describe('independent itinerary activities', () => {
   function setup() {
     const trip = { id: 'trip', startDate: '2026-11-08', endDate: '2026-11-10', startPoint: null, endPoint: null,
       itineraryActivities: [activity, { ...activity, id: 'other', date: '2026-11-09' }] };
-    const manager = { delete: vi.fn(), update: vi.fn().mockResolvedValue({ affected: 1 }) };
+    const manager = { query: vi.fn().mockResolvedValue([]), delete: vi.fn(), update: vi.fn().mockResolvedValue({ affected: 1 }) };
     const transit = vi.fn();
     const items = { find: vi.fn().mockResolvedValue([]) };
     const service = new ItinerariesService(
