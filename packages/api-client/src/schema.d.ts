@@ -404,6 +404,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/trips/{tripId}/routes/transit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RoutesController_transit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/trips": {
         parameters: {
             query?: never;
@@ -462,22 +478,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["TripRecordsController_complete"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/trips/{tripId}/routes/transit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["RoutesController_transit"];
         delete?: never;
         options?: never;
         head?: never;
@@ -604,6 +604,19 @@ export interface components {
             fromLocation: string | null;
             toLocation: string | null;
             travelMethod: string | null;
+        };
+        VisitVerificationDto: {
+            /** @enum {number} */
+            schemaVersion: 1;
+            /** @enum {string} */
+            identityStatus: "confirmed" | "unconfirmed" | "user_selected" | "not_assessed";
+            /** @enum {string} */
+            purposeStatus: "compatible" | "unknown" | "not_assessed";
+            /** @enum {string} */
+            provenance: "ai_search" | "user_saved";
+            reasonCodes: string[];
+            /** Format: date-time */
+            assessedAt: string;
         };
         /** @enum {string} */
         ItinerarySource: "manual" | "ai";
@@ -753,6 +766,28 @@ export interface components {
         RemoveSavedPlacesDto: {
             placeIds: string[];
         };
+        TransitRouteRequestDto: {
+            /** Format: uuid */
+            originSavedPlaceId?: string;
+            /** Format: uuid */
+            destinationSavedPlaceId?: string;
+            originBoundaryType?: components["schemas"]["ItineraryBoundaryType"];
+            destinationBoundaryType?: components["schemas"]["ItineraryBoundaryType"];
+            /** Format: date-time */
+            departureTime?: string;
+        };
+        /** @enum {string} */
+        TransitRouteStatus: "available" | "unavailable";
+        /** @enum {string} */
+        TransitRouteTravelMode: "public_transit" | "walking" | "car";
+        TransitRouteResponseDto: {
+            status: components["schemas"]["TransitRouteStatus"];
+            durationMinutes?: number | null;
+            distanceMeters?: number | null;
+            reason?: string | null;
+            travelMode?: components["schemas"]["TransitRouteTravelMode"] | null;
+            isFallback: boolean;
+        };
         /** @enum {string} */
         TripListStatus: "current" | "completed" | "all";
         TripRegionDto: {
@@ -839,28 +874,6 @@ export interface components {
             trip: components["schemas"]["TripResponseDto"];
             itinerary: components["schemas"]["ItineraryResponseDto"];
         };
-        TransitRouteRequestDto: {
-            /** Format: uuid */
-            originSavedPlaceId?: string;
-            /** Format: uuid */
-            destinationSavedPlaceId?: string;
-            originBoundaryType?: components["schemas"]["ItineraryBoundaryType"];
-            destinationBoundaryType?: components["schemas"]["ItineraryBoundaryType"];
-            /** Format: date-time */
-            departureTime?: string;
-        };
-        /** @enum {string} */
-        TransitRouteStatus: "available" | "unavailable";
-        /** @enum {string} */
-        TransitRouteTravelMode: "public_transit" | "walking" | "car";
-        TransitRouteResponseDto: {
-            status: components["schemas"]["TransitRouteStatus"];
-            durationMinutes?: number | null;
-            distanceMeters?: number | null;
-            reason?: string | null;
-            travelMode?: components["schemas"]["TransitRouteTravelMode"] | null;
-            isFallback: boolean;
-        };
         ProductEventDto: {
             /** @example trip.created */
             name: string;
@@ -872,19 +885,6 @@ export interface components {
         };
         IngestEventsDto: {
             events: components["schemas"]["ProductEventDto"][];
-        };
-        VisitVerificationDto: {
-            /** @enum {number} */
-            schemaVersion: 1;
-            /** @enum {string} */
-            identityStatus: "confirmed" | "unconfirmed" | "user_selected" | "not_assessed";
-            /** @enum {string} */
-            purposeStatus: "compatible" | "unknown" | "not_assessed";
-            /** @enum {string} */
-            provenance: "ai_search" | "user_saved";
-            reasonCodes: string[];
-            /** Format: date-time */
-            assessedAt: string;
         };
     };
     responses: never;
@@ -1553,6 +1553,31 @@ export interface operations {
             };
         };
     };
+    RoutesController_transit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tripId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransitRouteRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransitRouteResponseDto"];
+                };
+            };
+        };
+    };
     TripsController_list: {
         parameters: {
             query?: {
@@ -1704,31 +1729,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompleteTripResponseDto"];
-                };
-            };
-        };
-    };
-    RoutesController_transit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                tripId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TransitRouteRequestDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TransitRouteResponseDto"];
                 };
             };
         };

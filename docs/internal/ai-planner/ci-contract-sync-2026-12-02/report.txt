@@ -1,0 +1,10 @@
+GitHub Actions contract sync fix
+Original commit: 131123b8253e8ea6565ba9ba2ecd9bb6031cd971
+Mobile CI: success (46889195157)
+Deploy AWS API: quality failed, deployment skipped (46889195044)
+Failure: Verify generated API contract
+Cause: incremental DTO schema merge retained old paths/components order, differing from official full app generation.
+Fix: regenerate using pnpm contracts:generate with a disposable PostgreSQL 18 DB, migrations, mock providers and CI environment.
+Canonical JSON semantic equality before/after: true. API behavior and DTO contract unchanged.
+Preserve previous baseline; this companion baseline updates only generated artifact byte hashes. API source SHA256 unchanged.
+Validation: full workspace typecheck passed; API 378 tests passed; offline tools 22 passed with companion baseline; diff check passed.

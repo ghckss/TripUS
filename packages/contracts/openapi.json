@@ -1078,6 +1078,47 @@
         ]
       }
     },
+    "/v1/trips/{tripId}/routes/transit": {
+      "post": {
+        "operationId": "RoutesController_transit",
+        "parameters": [
+          {
+            "name": "tripId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransitRouteRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransitRouteResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "routes"
+        ]
+      }
+    },
     "/v1/trips": {
       "get": {
         "operationId": "TripsController_list",
@@ -1306,47 +1347,6 @@
         },
         "tags": [
           "trip-records"
-        ]
-      }
-    },
-    "/v1/trips/{tripId}/routes/transit": {
-      "post": {
-        "operationId": "RoutesController_transit",
-        "parameters": [
-          {
-            "name": "tripId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TransitRouteRequestDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransitRouteResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "routes"
         ]
       }
     },
@@ -1765,6 +1765,59 @@
           "fromLocation",
           "toLocation",
           "travelMethod"
+        ]
+      },
+      "VisitVerificationDto": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "number",
+            "enum": [
+              1
+            ]
+          },
+          "identityStatus": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "unconfirmed",
+              "user_selected",
+              "not_assessed"
+            ]
+          },
+          "purposeStatus": {
+            "type": "string",
+            "enum": [
+              "compatible",
+              "unknown",
+              "not_assessed"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "ai_search",
+              "user_saved"
+            ]
+          },
+          "reasonCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assessedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "identityStatus",
+          "purposeStatus",
+          "provenance",
+          "reasonCodes",
+          "assessedAt"
         ]
       },
       "ItinerarySource": {
@@ -2386,6 +2439,91 @@
           "placeIds"
         ]
       },
+      "TransitRouteRequestDto": {
+        "type": "object",
+        "properties": {
+          "originSavedPlaceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "destinationSavedPlaceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "originBoundaryType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItineraryBoundaryType"
+              }
+            ]
+          },
+          "destinationBoundaryType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItineraryBoundaryType"
+              }
+            ]
+          },
+          "departureTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TransitRouteStatus": {
+        "type": "string",
+        "enum": [
+          "available",
+          "unavailable"
+        ]
+      },
+      "TransitRouteTravelMode": {
+        "type": "string",
+        "enum": [
+          "public_transit",
+          "walking",
+          "car"
+        ]
+      },
+      "TransitRouteResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransitRouteStatus"
+              }
+            ]
+          },
+          "durationMinutes": {
+            "type": "number",
+            "nullable": true
+          },
+          "distanceMeters": {
+            "type": "number",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "travelMode": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransitRouteTravelMode"
+              }
+            ]
+          },
+          "isFallback": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "isFallback"
+        ]
+      },
       "TripListStatus": {
         "type": "string",
         "enum": [
@@ -2704,91 +2842,6 @@
           "itinerary"
         ]
       },
-      "TransitRouteRequestDto": {
-        "type": "object",
-        "properties": {
-          "originSavedPlaceId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "destinationSavedPlaceId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "originBoundaryType": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ItineraryBoundaryType"
-              }
-            ]
-          },
-          "destinationBoundaryType": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ItineraryBoundaryType"
-              }
-            ]
-          },
-          "departureTime": {
-            "type": "string",
-            "format": "date-time"
-          }
-        }
-      },
-      "TransitRouteStatus": {
-        "type": "string",
-        "enum": [
-          "available",
-          "unavailable"
-        ]
-      },
-      "TransitRouteTravelMode": {
-        "type": "string",
-        "enum": [
-          "public_transit",
-          "walking",
-          "car"
-        ]
-      },
-      "TransitRouteResponseDto": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TransitRouteStatus"
-              }
-            ]
-          },
-          "durationMinutes": {
-            "type": "number",
-            "nullable": true
-          },
-          "distanceMeters": {
-            "type": "number",
-            "nullable": true
-          },
-          "reason": {
-            "type": "string",
-            "nullable": true
-          },
-          "travelMode": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TransitRouteTravelMode"
-              }
-            ]
-          },
-          "isFallback": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "status",
-          "isFallback"
-        ]
-      },
       "ProductEventDto": {
         "type": "object",
         "properties": {
@@ -2825,59 +2878,6 @@
         },
         "required": [
           "events"
-        ]
-      },
-      "VisitVerificationDto": {
-        "type": "object",
-        "properties": {
-          "schemaVersion": {
-            "type": "number",
-            "enum": [
-              1
-            ]
-          },
-          "identityStatus": {
-            "type": "string",
-            "enum": [
-              "confirmed",
-              "unconfirmed",
-              "user_selected",
-              "not_assessed"
-            ]
-          },
-          "purposeStatus": {
-            "type": "string",
-            "enum": [
-              "compatible",
-              "unknown",
-              "not_assessed"
-            ]
-          },
-          "provenance": {
-            "type": "string",
-            "enum": [
-              "ai_search",
-              "user_saved"
-            ]
-          },
-          "reasonCodes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "assessedAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "schemaVersion",
-          "identityStatus",
-          "purposeStatus",
-          "provenance",
-          "reasonCodes",
-          "assessedAt"
         ]
       }
     }
