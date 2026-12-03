@@ -42,3 +42,17 @@ A군 게이트 실패 후 물리 검증은 `not_executed`로 유지한다. B군�
 공통 보고서의 개별 상세 결과는 results.json에 있다. 종합 점수, 평균 성공률, 서비스 전체 품질 개선 주장은 하지 않는다. 실제 비교 전 예산·계정 모델 가용성·요율·정확한 provider 응답 기록·Repair 대응 계약을 다시 확인해야 한다.
 
 동시 편집 보호 구현 이후 현재 제품548개 기준을 검사하려면 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/local-integration-2026-12-02/baseline.json`을 명시한다. 기본값의 a919 기준은 해당 과거 소스에서만 통과하며, 현재 소스에 맞게 덮어쓰거나 검증을 건너뛰지 않는다. 별도 baseline을 선택해도 모든 파일 해시를 그대로 검증한다.
+
+
+## 실제 사용자 실패 회귀 (2026-12-03)
+
+향후 운영 모델/프롬프트 비교에는 `recorded-fixtures/taipei-v23-split-course.json`도 필수로 평가한다. 기존 `--suite`의 mock fixture와 다르며 새 SDK 요청에 과거 Review를 주입하지 않는다. 최초 요청의 동일 날짜 실패와 생성 이후의 3일차·08:00 피드백을 분리한다. 사용자 미지정 대체 시각은 null이며 자연·여유 평가는 unknown이다. 식별자·숙소 위치를 제거한 원본 일정은 fixture에, 상세 한계는 `docs/internal/ai-planner/yehliu-regression-2026-12-03/report.txt`에 있다.
+
+현재 계약 정렬 baseline을 선택해 기존22개 및 추가6개를 함께 실행한다:
+
+```sh
+TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/ci-contract-sync-2026-12-02/baseline.json node --test tools/ai-planner-prompt-ab/evaluation/*.test.cjs
+node tools/ai-planner-prompt-ab/evaluation/recorded-user-regression.cjs
+```
+
+`AI Planner Offline Regression` Actions도 동일28개를 실행한다. 네트워크 공급자 호출·배포·DB가 없는 독립 평가이며 제품 필수 검증 규칙은 변경하지 않는다. 실제 실패 기록의 sameDay=fail이 올바르게 탐지되는 것이 테스트 성공 조건이다. 합성 재배치 테스트는 의미 조건 평가만 확인하고 운영·이동·식사 정합성 성공을 의미하지 않는다.
