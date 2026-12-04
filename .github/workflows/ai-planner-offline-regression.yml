@@ -2,10 +2,11 @@ name: AI Planner Offline Regression
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, 'codex/**']
     paths:
       - 'tools/ai-planner-prompt-ab/**'
-      - 'docs/internal/ai-planner/ci-contract-sync-2026-12-02/baseline.json'
+      - 'apps/api/**'
+      - 'docs/internal/ai-planner/request-cohesion-2026-12-04/baseline.json'
       - '.github/workflows/ai-planner-offline-regression.yml'
   workflow_dispatch:
 
@@ -17,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      TRIPUS_EVAL_BASELINE: docs/internal/ai-planner/ci-contract-sync-2026-12-02/baseline.json
+      TRIPUS_EVAL_BASELINE: docs/internal/ai-planner/request-cohesion-2026-12-04/baseline.json
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -29,4 +30,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @tripus/api build
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
       - run: node --test tools/ai-planner-prompt-ab/evaluation/*.test.cjs

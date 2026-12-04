@@ -56,3 +56,8 @@ node tools/ai-planner-prompt-ab/evaluation/recorded-user-regression.cjs
 ```
 
 `AI Planner Offline Regression` Actions도 동일28개를 실행한다. 네트워크 공급자 호출·배포·DB가 없는 독립 평가이며 제품 필수 검증 규칙은 변경하지 않는다. 실제 실패 기록의 sameDay=fail이 올바르게 탐지되는 것이 테스트 성공 조건이다. 합성 재배치 테스트는 의미 조건 평가만 확인하고 운영·이동·식사 정합성 성공을 의미하지 않는다.
+
+
+## v26 요청 정합성 수정 기준 (2026-12-04)
+
+현재 v26 소스를 검증할 때는 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/request-cohesion-2026-12-04/baseline.json`을 사용한다. 이전 baseline은 당시 소스의 증거로 보존하며 덮어쓰지 않는다. CI는 API build·전체 typecheck/lint·제품 테스트550개·오프라인28개를 실행한다. 기존 A/B 모의 비교는 고정된 과거 A/B 프롬프트를 사용하므로 v26의 실제 모델 지시 준수 검증으로 해석하지 않는다. recorded 실패는 계속 fail로 평가되어야 하며 프롬프트 수정으로 역사적 실패를 성공으로 바꾸지 않는다. v26 실제 생성 품질과 운영 반영은 별도 확인 대상이다.

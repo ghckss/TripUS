@@ -79,6 +79,17 @@ describe('travel brief and selected preferences', () => {
     expect(requestedDailyTimeWindow('도보 10분 이내, 여행 1~5일 전 준비')).toBeUndefined();
   });
 
+  it.each([
+    '하루는 예.스.지.펀으로 묶어 주세요. 예류는 3일차에 가고 08:00은 너무 일러요.',
+    '3일차 두 박물관을 같은 날 방문하고 첫 관람 08:00은 피해주세요.',
+  ])('preserves scoped course feedback without inventing a trip-wide window: %s', (request) => {
+    const payload = buildPlannerUserInput({ ...input, additionalRequests: request });
+    expect(payload.additionalRequests).toBe(request);
+    expect(payload.itineraryDates).toEqual(['2026-12-03']);
+    expect(payload.trip.startDate).toBe('2026-12-01');
+    expect(payload).not.toHaveProperty('dailyTimeWindow');
+  });
+
   it('treats boundaries as ready-to-start and arrival times without adding airport procedures', () => {
     const prompt = buildPlannerSystemPrompt();
     expect(prompt).toContain('필요한 수속을 마치고');
