@@ -25,3 +25,7 @@ CI를 codex브랜치에서도 비배포로 실행하도록 확장하고 전체�
 
 참고: OpenAI 공식 프롬프트 가이드의 명시적 지시 및 평가 권고를 참고했다.
 https://developers.openai.com/api/docs/guides/prompt-engineering
+
+CI 후속 수정
+첫 일반CI는 계약/타입/린트/제품테스트/빌드를 통과하고 strict CDK synth에서 W3030 경고로 실패했다. 번들검증기가 NetworkConnector enum을 MicroVm만 인정했지만 AWS 공식 Web Function 문서는 WebFunction을 필수로 명시한다. 기존 WebFunction 값과 VPC/IAM/배포설정은 유지하고 해당 connector의 W3030만 출처를 명시해 acknowledge했다. 전역strict검사나 보안검사를 비활성화하지 않았다. 기존 infra 테스트에 connector의 WebFunction/IPv4 설정 유지 검사를 추가했다.
+후속 수정 후: 인프라4개 테스트·타입·린트 통과, API 재패키징 및 cdk synth --strict 성공. 실제 배포 없음.

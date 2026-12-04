@@ -54,6 +54,16 @@ describe('TripUS infrastructure', () => {
     });
     const template = Template.fromStack(stack);
 
+    template.hasResourceProperties('AWS::Lambda::NetworkConnector', {
+      Configuration: {
+        VpcEgressConfiguration: {
+          AssociatedComputeResourceTypes: ['WebFunction'],
+          NetworkProtocol: 'IPv4',
+          SecurityGroupIds: Match.anyValue(),
+          SubnetIds: Match.anyValue(),
+        },
+      },
+    });
     template.hasResourceProperties('AWS::Lambda::WebFunctionRevision', {
       BuildConfig: { RuntimeConfig: { Runtime: 'nodejs24.x' } },
       ServiceConfig: Match.objectLike({

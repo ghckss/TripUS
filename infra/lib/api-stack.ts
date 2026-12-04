@@ -102,6 +102,10 @@ export class ApiStack extends Stack {
       id: 'CloudFormation-Validate::F3006',
       reason: 'AWS::Lambda::NetworkConnector is live in ap-northeast-2, but the bundled regional availability data has not caught up yet.',
     });
+    Validations.of(connector).acknowledge({
+      id: 'CloudFormation-Validate::W3030',
+      reason: 'The bundled enum only lists MicroVm. AWS documents WebFunction as required for Web Function VPC egress: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.html',
+    });
 
     const artifact = new s3deployment.BucketDeployment(this, 'ApiArtifact', {
       destinationBucket: data.codeBucket,
