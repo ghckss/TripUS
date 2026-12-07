@@ -61,3 +61,6 @@ node tools/ai-planner-prompt-ab/evaluation/recorded-user-regression.cjs
 ## v26 요청 정합성 수정 기준 (2026-12-04)
 
 현재 v26 소스를 검증할 때는 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/request-cohesion-2026-12-04/baseline.json`을 사용한다. 이전 baseline은 당시 소스의 증거로 보존하며 덮어쓰지 않는다. CI는 API build·전체 typecheck/lint·제품 테스트550개·오프라인28개를 실행한다. 기존 A/B 모의 비교는 고정된 과거 A/B 프롬프트를 사용하므로 v26의 실제 모델 지시 준수 검증으로 해석하지 않는다. recorded 실패는 계속 fail로 평가되어야 하며 프롬프트 수정으로 역사적 실패를 성공으로 바꾸지 않는다. v26 실제 생성 품질과 운영 반영은 별도 확인 대상이다.
+
+
+2026-12-07 기록 보존 수정 소스는 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/record-retention-2026-12-07/baseline.json`으로 검증한다. 이전 v26 기준은 보존한다. 메모리 저장 포트도 실제 upsert·ID제한삭제와 맞췄으며 기존 B snapshot20/안내대상15 결과는 유지된다. 실제 PostgreSQL 기록/사진FK 검증은 별도 통합24개이며 `TRIPUS_INTEGRATION_OUTPUT=/tmp/<새 경로> node tools/ai-planner-local-integration/run.cjs`로 이전 증거를 보존하며 실행할 수 있다.

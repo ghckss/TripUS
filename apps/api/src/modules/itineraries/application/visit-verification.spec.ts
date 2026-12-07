@@ -23,8 +23,8 @@ function setup() {
   const places = fixture.places as unknown as SavedPlaceEntity[];
   const items = { find: vi.fn(() => Promise.resolve(structuredClone(stored).map((i) => ({ ...i, savedPlace: places.find((p) => p.id === i.savedPlaceId)! })))) };
   const trip = { id: 'trip', startDate: '2026-11-03', endDate: '2026-11-07', active: true, startPoint: null, endPoint: null };
-  const manager = { query: vi.fn().mockResolvedValue([]), update: vi.fn(), delete: vi.fn((_entity: unknown, scope: { date?: string }) => { stored = scope.date ? stored.filter((i) => i.date !== scope.date) : []; return Promise.resolve(); }),
-    create: vi.fn((_entity: unknown, value: ItineraryItemEntity) => ({ ...value, id: `item-${value.savedPlaceId}` })), save: vi.fn((_entity: unknown, value: ItineraryItemEntity[]) => { stored.push(...structuredClone(value)); return Promise.resolve(value); }) };
+  const manager = { find: items.find, query: vi.fn().mockResolvedValue([]), update: vi.fn(), delete: vi.fn((_entity: unknown, scope: { id: { value: string[] } }) => { stored = stored.filter((i) => !scope.id.value.includes(i.id)); return Promise.resolve(); }),
+    create: vi.fn((_entity: unknown, value: ItineraryItemEntity) => ({ ...value, id: value.id ?? `item-${value.savedPlaceId}` })), save: vi.fn((_entity: unknown, value: ItineraryItemEntity[]) => { stored = [...stored.filter((old) => !value.some((next) => next.id === old.id)), ...structuredClone(value)]; return Promise.resolve(value); }) };
   const repos = { find: vi.fn().mockResolvedValue(places), countBy: vi.fn((q: { id: { value: string[] } }) => Promise.resolve(q.id.value.length)) };
   const dataSource = { transaction: async (fn: (m: typeof manager) => Promise<void>) => { const before = structuredClone(stored); try { await fn(manager); } catch (error) { stored = before; throw error; } } };
   const create = () => new ItinerariesService(items as unknown as Repository<ItineraryItemEntity>, repos as unknown as Repository<SavedPlaceEntity>, { findOneBy: vi.fn().mockResolvedValue(trip) } as unknown as Repository<TripEntity>, dataSource as unknown as DataSource, { getCurrentUserId: () => 'user' });
@@ -71,7 +71,8 @@ describe('persisted visit verification, recorded selected Repair', () => {
     const other = { ...v, savedPlaceId: fixture.places[1]!.id };
     expect((await m.create().replace('trip', [other])).itinerary.items[0]!.verification).toMatchObject({ identityStatus: 'user_selected', provenance: 'user_saved', purposeStatus: 'not_assessed' });
     await m.create().replace('trip', [v], ItinerarySource.Ai, [], new Map([[verificationKey(v), bound]]));
-    expect((await m.create().replace('trip', [v, { ...v, position: 1 }])).itinerary.items.every((i) => i.verification === null)).toBe(true);
+    expect((await m.create().replace('trip', [v, { ...v, position: 1 }])).conflicts).toEqual(['AMBIGUOUS_VISIT_IDENTITY']);
+    expect((await m.create().get('trip')).items[0]!.verification).toEqual(snapshot);
     await m.create().replaceDay('trip', v.date, [v], ItinerarySource.Ai, [], new Map());
     expect((await m.create().get('trip')).items[0]!.verification).toBeNull();
   });

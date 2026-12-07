@@ -1,9 +1,10 @@
+import { retainedVisits } from '../domain/retained-visits';
 import { itineraryFingerprint, plannerSourceFingerprint, type GenerationPrecondition } from '../domain/itinerary-fingerprint';
 import { bindVerification, readVerification, verificationKey, type BoundVisitVerification } from '../domain/visit-verification';
 import { serializeItineraryActivity, type ItineraryActivity } from '../domain/itinerary-activity';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, In, Repository } from 'typeorm';
+import { DataSource, In, Repository, type EntityManager } from 'typeorm';
 
 import { IDENTITY_PORT, type IdentityPort } from '../../identity/domain/identity.port';
 import { SavedPlaceEntity, PlaceTag } from '../../places/domain/entities/saved-place.entity';
@@ -36,6 +37,7 @@ export class ItinerariesService {
 
     const verification = trustedVerification ?? await this.retainedVerification(tripId, input);
     let changedDuringGeneration = false;
+    let ambiguousVisit = false;
     await this.dataSource.transaction(async (manager) => {
       // All itinerary writers use the same parent-row lock, including an empty itinerary.
       await manager.query('SELECT id FROM trips WHERE id = $1 FOR UPDATE', [tripId]);
@@ -51,10 +53,14 @@ export class ItinerariesService {
           return;
         }
       }
+      const previous = await manager.find(ItineraryItemEntity, { where: { tripId } });
+      const retained = retainedVisits(previous, input);
+      if (!retained) { ambiguousVisit = true; return; }
       if (activities !== undefined) await manager.update(TripEntity, { id: tripId }, { itineraryActivities: activities });
-      await manager.delete(ItineraryItemEntity, { tripId });
+      await this.deleteRemovedVisits(manager, tripId, previous, retained);
       if (input.length > 0) {
-        await manager.save(ItineraryItemEntity, input.map((item) => manager.create(ItineraryItemEntity, {
+        await manager.save(ItineraryItemEntity, input.map((item, index) => manager.create(ItineraryItemEntity, {
+          id: retained[index]?.id,
           tripId,
           savedPlaceId: item.savedPlaceId,
           date: item.date,
@@ -67,13 +73,14 @@ export class ItinerariesService {
           locked: item.locked ?? false,
           source,
           verification: verification.get(verificationKey(item)) ?? null,
-          visitStatus: null,
-          rating: null,
-          review: null,
+          visitStatus: retained[index]?.visitStatus ?? null,
+          rating: retained[index]?.rating ?? null,
+          review: retained[index]?.review ?? null,
         })));
       }
     });
 
+    if (ambiguousVisit) return { status: ItineraryUpdateStatus.Conflict, conflicts: ['AMBIGUOUS_VISIT_IDENTITY'], itinerary: await this.get(tripId) };
     if (changedDuringGeneration) return {
       status: ItineraryUpdateStatus.Conflict, conflicts: ['ITINERARY_CHANGED_DURING_GENERATION'], itinerary: await this.get(tripId),
     };
@@ -100,6 +107,7 @@ export class ItinerariesService {
 
     const verification = trustedVerification ?? await this.retainedVerification(tripId, input);
     let changedDuringGeneration = false;
+    let ambiguousVisit = false;
     let lockedActivities = trip.itineraryActivities ?? [];
     await this.dataSource.transaction(async (manager) => {
       // All itinerary writers use the same parent-row lock, including an empty itinerary.
@@ -117,10 +125,14 @@ export class ItinerariesService {
           return;
         }
       }
+      const previous = await manager.find(ItineraryItemEntity, { where: { tripId, date } });
+      const retained = retainedVisits(previous, input);
+      if (!retained) { ambiguousVisit = true; return; }
       if (activities !== undefined) await manager.update(TripEntity, { id: tripId }, { itineraryActivities: [...lockedActivities.filter((item) => item.date !== date), ...activities] });
-      await manager.delete(ItineraryItemEntity, { tripId, date });
+      await this.deleteRemovedVisits(manager, tripId, previous, retained);
       if (input.length > 0) {
-        await manager.save(ItineraryItemEntity, input.map((item) => manager.create(ItineraryItemEntity, {
+        await manager.save(ItineraryItemEntity, input.map((item, index) => manager.create(ItineraryItemEntity, {
+          id: retained[index]?.id,
           tripId,
           savedPlaceId: item.savedPlaceId,
           date: item.date,
@@ -133,18 +145,25 @@ export class ItinerariesService {
           locked: item.locked ?? false,
           source,
           verification: verification.get(verificationKey(item)) ?? null,
-          visitStatus: null,
-          rating: null,
-          review: null,
+          visitStatus: retained[index]?.visitStatus ?? null,
+          rating: retained[index]?.rating ?? null,
+          review: retained[index]?.review ?? null,
         })));
       }
     });
 
+    if (ambiguousVisit) return { status: ItineraryUpdateStatus.Conflict, conflicts: ['AMBIGUOUS_VISIT_IDENTITY'], itinerary: await this.get(tripId) };
     if (changedDuringGeneration) return {
       status: ItineraryUpdateStatus.Conflict, conflicts: ['ITINERARY_CHANGED_DURING_GENERATION'], itinerary: await this.get(tripId),
     };
     if (activities !== undefined) trip.itineraryActivities = [...lockedActivities.filter((item) => item.date !== date), ...activities];
     return { status: ItineraryUpdateStatus.Updated, conflicts: [], itinerary: await this.read(trip) };
+  }
+
+  private async deleteRemovedVisits(manager: EntityManager, tripId: string, previous: ItineraryItemEntity[], retained: Array<ItineraryItemEntity | undefined>) {
+    const kept = new Set(retained.flatMap((item) => item ? [item.id] : []));
+    const removed = previous.filter((item) => !kept.has(item.id)).map((item) => item.id);
+    if (removed.length) await manager.delete(ItineraryItemEntity, { tripId, id: In(removed) });
   }
 
   // Public inputs have no authority to set verification. Only unambiguous existing
