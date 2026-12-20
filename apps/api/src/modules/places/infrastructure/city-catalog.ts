@@ -1,7 +1,6 @@
 import type { PlaceSearchCandidate } from '../domain/place-search.port';
 import { CITY_CATALOG } from './city-catalog.generated';
 
-const POPULAR_CITY_LIMIT = 20;
 const SEARCH_CITY_LIMIT = 30;
 
 function normalize(value: string): string {
@@ -19,7 +18,7 @@ export function listCountryCities(countryCode: string, query: string): PlaceSear
       || (koreanName !== null && normalize(koreanName).includes(normalizedQuery))),
   ).sort((left, right) => popularOnly ? Number(right[3] !== null) - Number(left[3] !== null) : 0);
 
-  return cities.slice(0, popularOnly ? POPULAR_CITY_LIMIT : SEARCH_CITY_LIMIT).map((city) => ({
+  return (popularOnly ? cities : cities.slice(0, SEARCH_CITY_LIMIT)).map((city) => ({
     googlePlaceId: `catalog:geonames:${city[0]}`,
     name: city[3] ?? city[2],
     address: null,

@@ -90,13 +90,38 @@ describe('PlacesService', () => {
     ]));
   });
 
-  it('limits the default dropdown to 20 population-ranked localized cities', async () => {
+  it('shows the country catalog in the default dropdown with localized cities first', async () => {
     const { placeSearchSearch, service } = createService();
 
     const cities = await service.searchCities('주요 도시', '일본', 'JP');
 
-    expect(cities).toHaveLength(20);
+    expect(cities).toHaveLength(50);
     expect(cities.slice(0, 5).map((city) => city.name)).toEqual(['도쿄', '요코하마', '오사카', '나고야', '삿포로']);
+    expect(placeSearchSearch).not.toHaveBeenCalled();
+  });
+
+  it('includes Jeju and the last catalog city in the Korean default dropdown without a provider call', async () => {
+    const { placeSearchSearch, service } = createService();
+
+    const cities = await service.searchCities('주요 도시', '대한민국', 'KR');
+
+    expect(cities).toHaveLength(50);
+    expect(cities).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        googlePlaceId: 'catalog:geonames:1846266', name: '제주', address: '대한민국',
+        primaryType: 'locality', latitude: 33.50972, longitude: 126.52194,
+      }),
+      expect.objectContaining({ googlePlaceId: 'catalog:geonames:6621166', name: 'Seogwipo' }),
+    ]));
+    expect(placeSearchSearch).not.toHaveBeenCalled();
+  });
+
+  it.each(['제주', 'Jeju'])('finds Jeju by its Korean or English name: %s', async (query) => {
+    const { placeSearchSearch, service } = createService();
+
+    await expect(service.searchCities(query, '대한민국', 'KR')).resolves.toEqual([
+      expect.objectContaining({ googlePlaceId: 'catalog:geonames:1846266', name: '제주' }),
+    ]);
     expect(placeSearchSearch).not.toHaveBeenCalled();
   });
 
