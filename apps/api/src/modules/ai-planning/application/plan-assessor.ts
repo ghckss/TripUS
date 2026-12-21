@@ -6,7 +6,9 @@ import type { AiPlannerInput, AiPlannerOutput } from '../domain/ai-planner.port'
 import type { PlanAssessment, PlanValidationContext, ResolvedVisit } from '../domain/plan-validation';
 import { validateResolvedPlan } from '../domain/plan-validation';
 import type { PlaceSearchCandidate, PlaceSearchPort } from '../../places/domain/place-search.port';
-import type { RoutesPort, RouteTravelMode, TransitRouteEstimate } from '../../routes/domain/routes.port';
+import type { RoutesPort, TransitRouteEstimate } from '../../routes/domain/routes.port';
+import { requestedTravelMode, requestedWalkingLimitMinutes } from '../../routes/domain/route-preferences';
+export { requestedTravelMode } from '../../routes/domain/route-preferences';
 import { tracePlanner } from '../debug/planner-trace';
 
 /** Per-generation cache: no user requests or travel plans survive into another request. */
@@ -85,9 +87,19 @@ export class PlanAssessor {
     }
     resolvedVisits.sort((a, b) => a.date.localeCompare(b.date) || a.visitIndex - b.visitIndex);
     const issues = validateResolvedPlan(plan, this.input, resolvedVisits);
+    // Reuse provider evidence so Repair can use a real name instead of guessing another alias.
+    // Candidates remain rejected until a corrected visit passes normal matching and validation.
+    for (const issue of issues) if (issue.issue === 'PLACE_MATCH_FAILED' && issue.date && issue.visitIndex !== undefined) {
+      const visit = plan.days.find((day) => day.date === issue.date)!.visits[issue.visitIndex]!;
+      issue.evidence = { ...issue.evidence, searchCandidates: (candidates.get(`${issue.date}:${issue.visitIndex}`) ?? []).slice(0, 3).map((place) => {
+        const eligibility = candidateEligibility(visit, place, requestedCountries(this.input));
+        return { name: place.name, googlePlaceId: place.googlePlaceId, address: place.address, primaryType: place.primaryType,
+          eligible: eligibility.eligible, eligibilityReason: eligibility.reason };
+      }) };
+    }
     for (const r of resolvedVisits) if (r.identityAction === 'replace' && r.place?.googlePlaceId && r.previousGooglePlaceId === r.place.googlePlaceId) issues.push({ issue: 'PLACE_REPLACEMENT_UNCHANGED', severity: 'error', date: r.date, visitIndex: r.visitIndex, evidence: { googlePlaceId: r.place.googlePlaceId } });
     const mode = requestedTravelMode(this.input.additionalRequests);
-    if (mode === 'public_transit' && /도보|렌터카|렌트카|자가용|walking|rental car/i.test(this.input.additionalRequests ?? '')) issues.push({ issue: 'TRAVEL_MODE_REQUIRES_REVIEW', severity: 'review', evidence: { reason: 'scoped_or_ambiguous_preference', defaultMode: mode } });
+    if (mode === undefined && /도보|렌터카|렌트카|자가용|walking|rental car/i.test(this.input.additionalRequests ?? '')) issues.push({ issue: 'TRAVEL_MODE_REQUIRES_REVIEW', severity: 'review', evidence: { reason: 'scoped_or_ambiguous_preference', defaultMode: 'optimal' } });
     const routeLegs: NonNullable<PlanAssessment['routeLegs']> = [];
     for (const day of plan.days) {
       const visits = day.visits.map((visit, visitIndex) => ({ visit, visitIndex, place: resolvedVisits.find((r) => r.date === day.date && r.visitIndex === visitIndex)?.place }))
@@ -111,12 +123,12 @@ export class PlanAssessor {
           issues.push({ ...base, issue: 'ROUTE_UNKNOWN', severity: 'unknown' }); continue;
         }
         const routeInput = { originGooglePlaceId: origin.googlePlaceId, destinationGooglePlaceId: destination.googlePlaceId,
-          departureTime, travelMode: mode, fallbackTravelModes: [], signal: context.signal };
+          departureTime, travelMode: mode, fallbackTravelModes: [], maxFallbackWalkingMinutes: requestedWalkingLimitMinutes(this.input.additionalRequests), signal: context.signal };
         const key = JSON.stringify([origin.googlePlaceId, destination.googlePlaceId, mode, departureTime]);
         let promise = this.routes.get(key);
         if (!promise) {
           promise = origin.googlePlaceId === destination.googlePlaceId
-            ? Promise.resolve({ durationMinutes: 0, distanceMeters: 0, travelMode: mode, isFallback: false })
+            ? Promise.resolve({ durationMinutes: 0, distanceMeters: 0, travelMode: mode ?? 'walking', isFallback: false })
             : this.routing.transit(routeInput).catch(() => { context.signal.throwIfAborted(); return null; });
           this.routes.set(key, promise);
         }
@@ -140,14 +152,6 @@ export class PlanAssessor {
   }
 }
 const timeMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
-export function requestedTravelMode(request: string | null): RouteTravelMode {
-  // Require an explicit whole-trip preference. Mixed/ambiguous requests keep the existing transit default and go to semantic review.
-  const text = request ?? '';
-  if (/(?:첫날|마지막 날|둘째|셋째|하루만|하루는|\d+일차|\d{1,2}월\s*\d{1,2}일|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))/i.test(text)) return 'public_transit';
-  const walking = /(?:도보로만|도보 위주|walking only|walk everywhere)/i.test(text);
-  const car = /(?:렌터카|렌트카|자가용|rental car|by car)/i.test(text) && !/(?:렌터카|렌트카|자가용)[^\n]{0,10}(?:안|않|피하|없이)|no (?:car|rental)/i.test(text);
-  return walking !== car ? walking ? 'walking' : 'car' : 'public_transit';
-}
 export function localDeparture(date: string, minute: number, timezone: string): string | null {
   try {
     const wall = Date.parse(`${date}T00:00:00Z`) + minute * 60_000;

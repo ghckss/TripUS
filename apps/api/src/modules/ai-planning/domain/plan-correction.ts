@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { createAiPlanSchema } from './ai-plan-schema';
 import type { AiPlannerInput, AiPlannerOutput, AiPlannerVisit } from './ai-planner.port';
 import type { PlanAssessment, PlanIssue, PlanValidationContext } from './plan-validation';
+import { isFixedVisit } from './fixed-visit';
 
 export function createCorrectionSchema(input: AiPlannerInput, ids: string[]) {
   const schema = createAiPlanSchema(input.places.map((p) => p.id), input.days.map((d) => d.date));
@@ -33,11 +34,20 @@ export function interpretCorrection(raw: AiPlannerOutput, draft: AiPlannerOutput
     if (sourceVisitId) seen.add(sourceVisitId);
     if (previous) {
       const changed = day.date !== previous.date || visit.startTime !== previous.visit.startTime || visit.durationMinutes !== previous.visit.durationMinutes || visit.mealType !== previous.visit.mealType || placeAction === 'replace';
-      // Route errors also permit adjusting the origin of the affected leg, not every visit on that date.
-      const routeOrigin = assessment.issues.some((i) => i.issue === 'INSUFFICIENT_TRAVEL_TIME' && i.date === previous.date && i.visitIndex === previous.visitIndex + 1);
-      if (changed && !affected(sourceVisitId!) && !routeOrigin && !semantic) add('UNRELATED_VISIT_CHANGED');
-      const note = input.places.find((p) => p.id === previous.visit.savedPlaceId)?.note ?? '';
-      if (/예약|고정|확정|reservation|booked|fixed time/i.test(`${previous.visit.description} ${note}`) && (day.date !== previous.date || visit.startTime !== previous.visit.startTime || visit.durationMinutes !== previous.visit.durationMinutes || placeAction !== 'preserve')) add('FIXED_VISIT_CHANGED');
+      // Only endpoints of a known infeasible leg may be replaced to reduce its travel burden.
+      const routeAffected = assessment.issues.some((i) => i.issue === 'INSUFFICIENT_TRAVEL_TIME' && i.severity === 'error' && i.date === previous.date
+        && (i.visitIndex === previous.visitIndex || i.visitIndex === previous.visitIndex + 1));
+      // Replacing an adjacent POI changes the leg even when the failed old match had no route.
+      // Only its neighbour's start time may move; the whole corrected plan is assessed again.
+      const adjacentReplacement = placeAction === 'preserve' && day.date === previous.date
+        && visit.durationMinutes === previous.visit.durationMinutes && visit.mealType === previous.visit.mealType
+        && [day.visits[visitIndex - 1], day.visits[visitIndex + 1]].some((neighbour) => {
+          const correction = neighbour as CorrectionVisit | undefined;
+          const old = correction?.sourceVisitId ? original.get(correction.sourceVisitId) : undefined;
+          return correction?.placeAction === 'replace' && old?.date === previous.date && Math.abs(old.visitIndex - previous.visitIndex) === 1;
+        });
+      if (changed && !affected(sourceVisitId!) && !routeAffected && !adjacentReplacement && !semantic) add('UNRELATED_VISIT_CHANGED');
+      if (isFixedVisit(previous.visit, input) && (day.date !== previous.date || visit.startTime !== previous.visit.startTime || visit.durationMinutes !== previous.visit.durationMinutes || placeAction !== 'preserve')) add('FIXED_VISIT_CHANGED');
       if (placeAction === 'replace' && previous.visit.savedPlaceId && visit.savedPlaceId === previous.visit.savedPlaceId) add('INVALID_PLACE_REPLACEMENT');
       if (placeAction === 'preserve') {
         if (visit.savedPlaceId !== previous.visit.savedPlaceId) add('INVALID_VISIT_IDENTITY');
@@ -46,14 +56,13 @@ export function interpretCorrection(raw: AiPlannerOutput, draft: AiPlannerOutput
         visit.regionName = previous.visit.regionName;
         if (!affected(sourceVisitId!) && !semantic) visit.description = previous.visit.description;
         if (visit.mealType !== previous.visit.mealType && !affected(sourceVisitId!) && !semantic) add('VISIT_PURPOSE_CHANGED');
-      } else if (!semantic && !assessment.issues.some((i) => i.date === previous.date && i.visitIndex === previous.visitIndex && /PLACE_MATCH|DUPLICATE|OPENING_HOURS|MEAL_|VISIT_POINT/.test(i.issue))) add('UNJUSTIFIED_PLACE_REPLACEMENT');
+      } else if (!semantic && !routeAffected && !assessment.issues.some((i) => i.date === previous.date && i.visitIndex === previous.visitIndex && /PLACE_MATCH|DUPLICATE|OPENING_HOURS|MEAL_|VISIT_POINT/.test(i.issue))) add('UNJUSTIFIED_PLACE_REPLACEMENT');
     } else if (!semantic && !assessment.issues.some((i) => i.date === day.date && i.severity !== 'unknown')) add('UNRELATED_VISIT_CHANGED');
     identities.push({ date: day.date, visitIndex, sourceVisitId, action: placeAction });
     return visit;
   }) }));
   for (const [id, r] of original) if (!seen.has(id)) {
-    const note = input.places.find((p) => p.id === r.visit.savedPlaceId)?.note ?? '';
-    const fixed = /예약|고정|확정|reservation|booked|fixed time/i.test(`${r.visit.description} ${note}`);
+    const fixed = isFixedVisit(r.visit, input);
     if (fixed || !affected(id)) issues.push({ issue: fixed ? 'FIXED_VISIT_REMOVED' : 'UNRELATED_VISIT_REMOVED', severity: 'error', date: r.date, visitIndex: r.visitIndex });
   }
   return { plan: { days }, identities, issues };

@@ -14,6 +14,12 @@ describe('comparable language name evidence',()=>{
  it('keeps the distinctive threshold and branch information',()=>{
   for(const [a,b] of [['Caoling Historic Trail','Historic Trail'],['Caoling Historic Trail','Other Historic Trail'],['Alpha Park (East Entrance)','Alpha Park West Entrance'],['Alpha Park (Branch North)','Alpha Park Branch South']] as const) expect(placeNameEvidence(a,b).accepted).toBe(false);
  });
+ it('confirms Korean spacing variants without merging different names or branches',()=>{
+  for(const [a,b] of [['성산일출봉','성산 일출봉'],['서귀포매일올레시장','서귀포 매일올레시장']] as const)
+   expect(placeNameEvidence(a,b)).toMatchObject({status:'confirmed',strength:3});
+  expect(placeNameEvidence('성산일출봉','다른 일출봉').status).not.toBe('confirmed');
+  expect(placeNameEvidence('맛집 (본점)','맛집 분점').accepted).toBe(false);
+ });
  it('uses the recorded Generate and Repair candidate pools',()=>{
   for(const row of fixture.cases){
    const actual=selectPlaceCandidate(row.requested,row.candidates,new Set());

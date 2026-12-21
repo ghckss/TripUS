@@ -29,6 +29,52 @@ describe('GoogleRoutesAdapter route coverage fallback', () => {
     vi.setSystemTime(new Date('2026-11-24T00:00:00.000Z'));
   });
 
+  it('compares all available modes even when transit succeeds and chooses the fastest', async () => {
+    const fetch = vi.fn().mockImplementation((_url: string, init: RequestInit) => {
+      const mode = (JSON.parse(init.body as string) as { travelMode: string }).travelMode;
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({ routes: [{ duration: mode === 'TRANSIT' ? '11580s' : mode === 'WALK' ? '360s' : '600s', distanceMeters: 700 }] }) });
+    });
+    vi.stubGlobal('fetch', fetch);
+    const adapter = new GoogleRoutesAdapter({ getOrThrow: () => 'key' } as never);
+    await expect(adapter.transit({ originGooglePlaceId: 'a', destinationGooglePlaceId: 'b' }))
+      .resolves.toMatchObject({ durationMinutes: 6, travelMode: 'walking', isFallback: false });
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
+  it('preserves explicit modes and walking limits, and tolerates failure of one alternative', async () => {
+    const fetch = vi.fn().mockImplementation((_url: string, init: RequestInit) => {
+      const mode = (JSON.parse(init.body as string) as { travelMode: string }).travelMode;
+      return Promise.resolve({ ok: mode !== 'TRANSIT', status: mode === 'TRANSIT' ? 503 : 200, json: () => Promise.resolve({ routes: [{ duration: mode === 'WALK' ? '600s' : '900s' }] }) });
+    });
+    vi.stubGlobal('fetch', fetch);
+    const adapter = new GoogleRoutesAdapter({ getOrThrow: () => 'key' } as never);
+    await expect(adapter.transit({ originGooglePlaceId: 'a', destinationGooglePlaceId: 'b', maxFallbackWalkingMinutes: 5 }))
+      .resolves.toMatchObject({ durationMinutes: 15, travelMode: 'car' });
+    fetch.mockClear();
+    await expect(adapter.transit({ originGooglePlaceId: 'a', destinationGooglePlaceId: 'b', travelMode: 'walking' }))
+      .resolves.toMatchObject({ durationMinutes: 10, travelMode: 'walking' });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not invent a duration when all route responses are empty or invalid', async () => {
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({ routes: [{ duration: 'NaNs' }] }) });
+    vi.stubGlobal('fetch', fetch);
+    const adapter = new GoogleRoutesAdapter({ getOrThrow: () => 'key' } as never);
+    await expect(adapter.transit({ originGooglePlaceId: 'a', destinationGooglePlaceId: 'b' })).resolves.toBeNull();
+  });
+
+  it('uses only the returned transit route when walking and driving coverage are absent', async () => {
+    const fetch = vi.fn().mockImplementation((_url: string, init: RequestInit) => {
+      const mode = (JSON.parse(init.body as string) as { travelMode: string }).travelMode;
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(mode === 'TRANSIT' ? { routes: [{ duration: '2754s' }] } : {}) });
+    });
+    vi.stubGlobal('fetch', fetch);
+    const adapter = new GoogleRoutesAdapter({ getOrThrow: () => 'key' } as never);
+    await expect(adapter.transit({ originGooglePlaceId: 'a', destinationGooglePlaceId: 'b' }))
+      .resolves.toMatchObject({ durationMinutes: 46, travelMode: 'public_transit', isFallback: false });
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
   it('returns a labelled walking duration when transit has no route', async () => {
     const fetch = vi.fn()
       .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({}) })

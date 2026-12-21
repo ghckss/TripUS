@@ -8,6 +8,8 @@ import { TripEntity } from '../../trips/domain/entities/trip.entity';
 import { ROUTES_PORT, type RouteTravelMode, type RoutesPort } from '../domain/routes.port';
 import { TransitRouteRequestDto, TransitRouteResponseDto, TransitRouteStatus } from './dto/transit-route.dto';
 import { writeStructuredLog } from '../../../common/http/json-logger';
+import { requestedTravelMode, requestedWalkingLimitMinutes } from '../domain/route-preferences';
+export { requestedWalkingLimitMinutes } from '../domain/route-preferences';
 
 @Injectable()
 export class RoutesService {
@@ -49,18 +51,20 @@ export class RoutesService {
 
     try {
       const fallbackTravelModes: Array<Exclude<RouteTravelMode, 'public_transit'>> = [];
-      const maxFallbackWalkingMinutes = undefined;
+      const maxFallbackWalkingMinutes = requestedWalkingLimitMinutes(trip.latestAiPlanRequest?.additionalRequests);
+      const travelMode = requestedTravelMode(trip.latestAiPlanRequest?.additionalRequests);
       const estimate = await this.routes.transit({
         originGooglePlaceId,
         destinationGooglePlaceId,
         departureTime: input.departureTime,
         fallbackTravelModes,
+        ...(travelMode ? { travelMode } : {}),
         ...(maxFallbackWalkingMinutes !== undefined ? { maxFallbackWalkingMinutes } : {}),
       });
       if (!estimate) {
         writeStructuredLog('warn', 'routes.transit.not_found', {
           tripId, departureTime: input.departureTime ?? null,
-          attemptedModes: ['public_transit', ...fallbackTravelModes],
+          attemptedModes: travelMode ? [travelMode] : ['walking', 'public_transit', 'car'],
           maxFallbackWalkingMinutes: maxFallbackWalkingMinutes ?? null,
         });
         return this.unavailable('ROUTE_NOT_FOUND');
@@ -86,12 +90,4 @@ export class RoutesService {
       reason, travelMode: null, isFallback: false,
     };
   }
-}
-
-export function requestedWalkingLimitMinutes(additionalRequests?: string): number | undefined {
-  if (!additionalRequests) return undefined;
-  const walkingFirst = additionalRequests.match(/(?:도보|걷기|걸어서|walking)[^\d\n]{0,20}(\d{1,3})\s*분/i);
-  const numberFirst = additionalRequests.match(/(\d{1,3})\s*분[^\n]{0,20}(?:도보|걷기|걸어서|walking)/i);
-  const value = Number.parseInt((walkingFirst ?? numberFirst)?.[1] ?? '', 10);
-  return Number.isFinite(value) && value > 0 ? value : undefined;
 }

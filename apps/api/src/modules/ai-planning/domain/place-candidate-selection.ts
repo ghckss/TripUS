@@ -5,7 +5,7 @@ import type { PlaceSearchCandidate } from '../../places/domain/place-search.port
 
 const normalize = (s: string) => s.normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const words = (s: string) => normalize(s).split(' ').filter((w) => w.length > 1);
-export const isFoodFacility = (type: string) => /restaurant|food_court|market|bakery|meal_takeaway|meal_delivery/.test(type);
+export const isFoodFacility = (type: string) => /restaurant|noodle_shop|food_court|market|bakery|meal_takeaway|meal_delivery/.test(type);
 export const isNonMealFacility = (type: string) => isTransportStop(type) || /park|museum|garden|hiking|waterfall|pier|beach|scenic|monument|bus_stop|transit|transportation|train_station|school|university/.test(type);
 
 /** A provisional translation needs affirmative purpose evidence and no contradictory comparable name. */

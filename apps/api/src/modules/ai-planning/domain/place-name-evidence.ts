@@ -29,7 +29,9 @@ export function placeNameEvidence(requested: string, candidate: string, address:
     const matchesWord = (text: string, word: string) => script === scripts[0] ? text.split(' ').includes(word) : text.includes(word);
     const matching = distinctive.filter((w) => script === scripts[0] ? candidateWords.includes(w) : candidateName.includes(w));
     const coverage = distinctive.length ? matching.length / distinctive.length : 0;
-    const exact = comparableRequest === comparableCandidate;
+    // Hangul/Han spacing is presentation, not a change of POI or branch identity.
+    const exact = comparableRequest === comparableCandidate || (script !== scripts[0]
+      && comparableRequest.replace(/\s/g, '') === comparableCandidate.replace(/\s/g, ''));
     const addressMatch = distinctive.length > 0 && distinctive.every((w) => matchesWord(actualAddress, w));
     return [{ tokens, facility: requestFacility.kind, candidateFacility: candidateFacility.kind, facilityConflict, distinctive, numerator: matching.length, denominator: distinctive.length, coverage, exact, addressMatch,
       matches: !facilityConflict && (exact || (distinctive.length > 0 && coverage >= 0.6) || addressMatch) }];

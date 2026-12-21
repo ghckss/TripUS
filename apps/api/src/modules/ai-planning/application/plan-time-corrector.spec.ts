@@ -37,6 +37,14 @@ describe('bounded server time correction', () => {
   const a=await x.assessor.assess(x.plan,x.context);
   expect((await correctPlanTimes(x.plan,a,x.input,x.assessor.assess.bind(x.assessor),x.context)).plan).toBe(x.plan);
  });
+ it('can correct opening-time errors when a generated description only advises checking reservations',async()=>{
+  const x=setup();x.plan.days[0]!.visits[0]!.description='탐방 예약과 기상·통제 확인이 필요합니다.';
+  const a=await x.assessor.assess(x.plan,x.context);
+  const r=await correctPlanTimes(x.plan,a,x.input,x.assessor.assess.bind(x.assessor),x.context);
+  expect(r.plan.days[0]!.visits[0]!.startTime).toBe('09:00');
+  expect(r.plan.days[0]!.visits[0]!.durationMinutes).toBe(60);
+  expect(r.assessment.issues.filter(i=>i.severity==='error')).toEqual([]);
+ });
  it('respects trip boundaries and explicit global activity window', async () => {
   const x=setup(['08:00','11:00']);x.input.additionalRequests='매일 09~11시 사이에만 관광';
   const a=await x.assessor.assess(x.plan,x.context);

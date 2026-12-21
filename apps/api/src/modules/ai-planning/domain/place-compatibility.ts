@@ -32,7 +32,7 @@ export function placeCompatibility(visit: AiPlannerVisit, place: PlaceSearchCand
   const purpose = `${visit.placeName} ${visit.description}`;
   const foodExperience = /cafe|coffee|dessert|bakery|tea\s*(house|experience|tasting)|brewery|restaurant|카페|커피|디저트|베이커리|찻집|다과|차\s*체험|양조장|식당|점심|저녁|餐廳|茶館/i.test(visit.placeName);
   const nature = /grassland|trail|hiking|waterfall|beach|forest|park|garden|scenic|mountain|thermal|valley|온천|공원|정원|초원|트레킹|등산|산책로|폭포|해변|숲|국립공원|草原|步道/i.test(purpose);
-  const foodOnly = /restaurant|cafe|coffee_shop|bakery|tea_house|snack_bar|bar|meal_takeaway|meal_delivery/.test(type);
+  const foodOnly = /restaurant|noodle_shop|cafe|coffee_shop|bakery|tea_house|snack_bar|bar|meal_takeaway|meal_delivery/.test(type);
   if (!visit.mealType && nature && !foodExperience && foodOnly)
     return { status: 'incompatible', reason: 'nature_visit_at_food_facility' };
   if (visit.mealType && /park|museum|garden|hiking|waterfall|pier|beach|scenic|monument|bus_stop|transit|school|university/.test(type))

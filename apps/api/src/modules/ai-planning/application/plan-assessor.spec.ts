@@ -18,7 +18,7 @@ describe('place and route assessment', () => {
   expect((await assessor.assess(plan,context)).issues).toContainEqual(expect.objectContaining({issue:'INSUFFICIENT_TRAVEL_TIME',severity:'error',evidence:expect.objectContaining({gapMinutes:30,insufficientMinutes:15}) as unknown}));
   await assessor.assess({days:[{date,visits:[visit,{...plan.days[0]!.visits[1]!,startTime:'12:00'}]}]},context);
   expect(search).toHaveBeenCalledTimes(2);expect(transit).toHaveBeenCalledTimes(1);
-  expect(transit).toHaveBeenCalledWith(expect.objectContaining({departureTime:'2026-11-05T03:00:00.000Z',travelMode:'public_transit',fallbackTravelModes:[]}));
+  expect(transit).toHaveBeenCalledWith(expect.objectContaining({departureTime:'2026-11-05T03:00:00.000Z',travelMode:undefined,fallbackTravelModes:[]}));
  });
  it('recalculates a changed departure while reusing matching', async () => {
   const { assessor,context,plan,transit,search } = setup();await assessor.assess(plan,context);
@@ -35,6 +35,14 @@ describe('place and route assessment', () => {
  it('does not drop matching failures or cross-country boundaries', async () => {
   const { assessor,context,plan,search } = setup();search.mockResolvedValueOnce([]);
   expect((await assessor.assess(plan,context)).issues).toContainEqual(expect.objectContaining({issue:'PLACE_MATCH_FAILED'}));
+ });
+ it('passes existing rejected candidate names and reasons to Repair without treating them as matches', async () => {
+  const { assessor,context,plan,search } = setup();
+  search.mockResolvedValue([{googlePlaceId:'other',name:'Different Restaurant',primaryType:'restaurant',address:'Taiwan',latitude:25,longitude:121}]);
+  const result=await assessor.assess(plan,context);
+  expect(result.resolvedVisits.every(r=>r.place===null)).toBe(true);
+  expect(result.issues).toContainEqual(expect.objectContaining({issue:'PLACE_MATCH_FAILED',evidence:expect.objectContaining({searchCandidates:[expect.objectContaining({name:'Different Restaurant',googlePlaceId:'other',eligible:false,eligibilityReason:expect.any(String) as unknown})]}) as unknown}));
+  expect(search).toHaveBeenCalledTimes(2);
  });
  it('keeps an unsupported international boundary unknown without changing user input', async () => {
   const { search,transit,context,plan }=setup();
@@ -54,11 +62,13 @@ describe('place and route assessment', () => {
   expect(localDeparture('2026-07-01',660,'Europe/Paris')).toBe('2026-07-01T09:00:00.000Z');
   expect(localDeparture(date,660,'invalid')).toBeNull();
  });
- it('keeps transit as the default and recognizes explicit whole-trip preferences', () => {
-  expect(requestedTravelMode(null)).toBe('public_transit');
+ it('optimizes the default across modes and recognizes explicit whole-trip preferences', () => {
+  expect(requestedTravelMode(null)).toBeUndefined();
   expect(requestedTravelMode('렌터카로 여행')).toBe('car');
   expect(requestedTravelMode('렌터카 없이 여행')).toBe('public_transit');
   expect(requestedTravelMode('도보로만 이동')).toBe('walking');
+  expect(requestedTravelMode('대중교통만 이용')).toBe('public_transit');
+  expect(requestedTravelMode('첫날 렌터카 이용')).toBeUndefined();
  });
 });
 

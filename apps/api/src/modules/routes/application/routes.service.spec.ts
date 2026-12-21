@@ -52,6 +52,12 @@ describe('route legs after itinerary edits', () => {
       fallbackTravelModes: [],
     }));
   });
+  it('uses the same explicit travel constraint as itinerary validation',async()=>{
+    const {service,transit,trips}=setup();
+    trips.findOneBy.mockResolvedValue({startPoint:{googlePlaceId:'airport'},endPoint:{googlePlaceId:'end-airport'},latestAiPlanRequest:{additionalRequests:'도보로만 이동'}});
+    await service.transit('trip',{originSavedPlaceId:'hotel',destinationSavedPlaceId:'visit'});
+    expect(transit).toHaveBeenCalledWith(expect.objectContaining({travelMode:'walking',fallbackTravelModes:[]}));
+  });
   it('returns zero only when both endpoints resolve to the same real place', async () => {
     const { service, transit } = setup();
     expect(await service.transit('trip', { originSavedPlaceId: 'hotel', destinationSavedPlaceId: 'hotel' })).toMatchObject({ durationMinutes: 0, status: 'available' });

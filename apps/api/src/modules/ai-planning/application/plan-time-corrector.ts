@@ -4,6 +4,7 @@ import type { AssessPlan, PlanAssessment, PlanValidationContext } from '../domai
 import { openingHoursIssue } from '../domain/plan-validation';
 import { validateAiPlan } from '../domain/ai-plan-schema';
 import { requestedDailyTimeWindow } from '../domain/requested-daily-time-window';
+import { isFixedVisit } from '../domain/fixed-visit';
 import { tracePlanner } from '../debug/planner-trace';
 
 const minute = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
@@ -77,8 +78,7 @@ async function correctDateTimes(original: AiPlannerOutput, assessment: PlanAsses
         if (context.deadlineMs - Date.now() < 5_000) return unchanged;
         const old = minute(v.startTime), duration = v.durationMinutes;
         const place = assessment.resolvedVisits.find((r) => r.date === day.date && r.visitIndex === index)?.place;
-        const note = input.places.find((p) => p.id === v.savedPlaceId)?.note ?? '';
-        const immovable = /예약|고정|확정|reservation|booked|fixed time/i.test(`${v.description} ${note}`);
+        const immovable = isFixedVisit(v, input);
         const meal = v.mealType === 'lunch' ? [660, 840] : v.mealType === 'dinner' ? [1020, 1260] : v.mealType === 'breakfast' ? [420, 660] : [0, 1440];
         const slots: number[] = [];
         for (let start = Math.max(lower, meal[0]!); start + duration <= Math.min(upper, meal[1]!); start++) {

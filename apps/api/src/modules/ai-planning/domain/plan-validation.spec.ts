@@ -58,6 +58,12 @@ describe('resolved visit validation', () => {
 });
 
 describe('meal purpose cannot be created by description', () => {
+ it('counts a provider-confirmed noodle shop meal without accepting a park or cafe as a meal', () => {
+  const full={...input,trip:{...input.trip,startDate:'2026-11-04',endDate:'2026-11-06'}};
+  const issues=check([{...visit,mealType:'lunch',description:'점심 식사'}],{...place,primaryType:'noodle_shop'},full);
+  expect(issues.some(i=>i.issue==='MEAL_SUITABILITY_REQUIRES_REVIEW')).toBe(false);
+  expect(issues.filter(i=>i.issue==='MISSING_MEAL').map(i=>i.evidence)).toEqual([{mealType:'dinner',basis:'full_interior_day'}]);
+ });
  it.each(['national_park','park','museum','transportation_service','bus_stop'])('rejects %s with food words and does not satisfy the full-day lunch', (primaryType) => {
   const full={...input,trip:{...input.trip,startDate:'2026-11-04',endDate:'2026-11-06'}};
   const issues=check([{...visit,mealType:'lunch',description:'점심 식사와 현지 음식'}],{...place,primaryType},full);
