@@ -6,6 +6,7 @@ export interface StageConfig {
   readonly authMode: 'development' | 'jwt';
   readonly billingProvider: 'disabled' | 'mock';
   readonly mapsProvider: 'google' | 'mock';
+  readonly openAiModel: string;
   readonly maxApiEnvironments: number;
   readonly maxApiRequestsPerSecond: number;
   readonly production: boolean;
@@ -22,6 +23,7 @@ export function loadStageConfig(app: App): StageConfig {
     authMode: contextProvider(app, 'authMode', production ? 'jwt' : 'development', ['development', 'jwt']),
     billingProvider: production ? 'disabled' : 'mock',
     mapsProvider: contextProvider(app, 'mapsProvider', production ? 'google' : 'mock', ['mock', 'google']),
+    openAiModel: contextString(app, 'openAiModel', 'gpt-6.1-terra'),
     maxApiEnvironments: contextInteger(app, 'maxApiEnvironments', production ? 20 : 2),
     maxApiRequestsPerSecond: contextInteger(app, 'maxApiRequestsPerSecond', production ? 1000 : 100),
     production,

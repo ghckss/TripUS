@@ -77,7 +77,6 @@ CloudFormation 출력의 `RuntimeSecretArn`을 AWS Secrets Manager 콘솔에서 
 ```json
 {
   "OPENAI_API_KEY": "...",
-  "OPENAI_MODEL": "...",
   "GOOGLE_MAPS_API_KEY": "...",
   "GOOGLE_OIDC_CLIENT_IDS": "...",
   "APPLE_OIDC_CLIENT_IDS": "..."
@@ -85,6 +84,8 @@ CloudFormation 출력의 `RuntimeSecretArn`을 AWS Secrets Manager 콘솔에서 
 ```
 
 키를 셸 명령 기록, CDK context, GitHub Actions 변수 또는 CloudFormation template에 넣지 않는다. 비밀값을 채운 다음 API 스택을 배포한다.
+
+AI 모델명은 비밀값이 아니므로 CDK `openAiModel` context로 관리한다. 현재 `infra/cdk.json`과 기본값은 `gpt-6.1-terra`이며 API revision의 `OPENAI_MODEL` 환경변수에 적용된다. runtime secret에 이전 `OPENAI_MODEL` 값이 남아 있어도 명시적인 환경변수가 우선한다. 모델 변경은 새 API revision을 배포해야 적용된다. Generate·Review·Repair는 같은 모델을 사용하며 reasoning은 기존처럼 명시하지 않는다. 로컬 개발은 `apps/api/.env`의 `OPENAI_MODEL`을 동일하게 설정한다.
 
 ```bash
 pnpm --filter @tripus/infra exec cdk deploy TripUs-prod-Api --context stage=prod --context applicationDatabaseRotation=false --require-approval broadening

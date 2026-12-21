@@ -64,3 +64,5 @@ node tools/ai-planner-prompt-ab/evaluation/recorded-user-regression.cjs
 
 
 2026-12-07 기록 보존 수정 소스는 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/record-retention-2026-12-07/baseline.json`으로 검증한다. 이전 v26 기준은 보존한다. 메모리 저장 포트도 실제 upsert·ID제한삭제와 맞췄으며 기존 B snapshot20/안내대상15 결과는 유지된다. 실제 PostgreSQL 기록/사진FK 검증은 별도 통합24개이며 `TRIPUS_INTEGRATION_OUTPUT=/tmp/<새 경로> node tools/ai-planner-local-integration/run.cjs`로 이전 증거를 보존하며 실행할 수 있다.
+
+2026-12-21 Terra 모델 배포 설정은 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/terra-model-2026-12-21/baseline.json`으로 검증한다. API 소스 해시는 기존 도시 목록 수정 기준과 같으며, 제품 변경 기록과 CDK 모델 설정·배포 가이드·로컬 예제 설정을 추가로 고정한다. 제품 테스트561개·오프라인28개를 유지한다. 이 오프라인 검사는 실제 Terra 생성 품질이나 배포 성공을 증명하지 않으며 과거 A/B 모델·프롬프트·실패 기록은 변경하지 않는다.

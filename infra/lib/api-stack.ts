@@ -245,6 +245,7 @@ export class ApiStack extends Stack {
           DEPLOYMENT_STAGE: config.stage,
           MAPS_PROVIDER: config.mapsProvider,
           NODE_ENV: 'production',
+          OPENAI_MODEL: config.openAiModel,
           PHOTO_S3_BUCKET: data.photoBucket.bucketName,
           PHOTO_STORAGE_PROVIDER: 's3',
           RUNTIME_SECRET_ARN: data.runtimeSecret.secretArn,

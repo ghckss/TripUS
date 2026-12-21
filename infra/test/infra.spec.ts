@@ -4,7 +4,7 @@ import { describe, it } from 'vitest';
 
 import { ApiStack } from '../lib/api-stack.js';
 import { DataStack } from '../lib/data-stack.js';
-import type { StageConfig } from '../lib/stage-config.js';
+import { loadStageConfig, type StageConfig } from '../lib/stage-config.js';
 
 const config: StageConfig = {
   aiPlannerProvider: 'mock',
@@ -12,6 +12,7 @@ const config: StageConfig = {
   authMode: 'development',
   billingProvider: 'mock',
   mapsProvider: 'mock',
+  openAiModel: 'gpt-6.1-terra',
   maxApiEnvironments: 2,
   maxApiRequestsPerSecond: 100,
   production: false,
@@ -46,10 +47,11 @@ describe('TripUS infrastructure', () => {
 
   it('deploys NestJS as a Node.js 24 Web Function behind a constrained endpoint', () => {
     const app = new App();
+    const deploymentConfig = { ...config, openAiModel: loadStageConfig(app).openAiModel };
     const data = new DataStack(app, 'Data', { config });
     const stack = new ApiStack(app, 'Api', {
       apiArtifactPath: new URL('fixtures/api.zip', import.meta.url).pathname,
-      config,
+      config: deploymentConfig,
       data,
     });
     const template = Template.fromStack(stack);
@@ -71,6 +73,7 @@ describe('TripUS infrastructure', () => {
           AWS_LAMBDA_NODEJS_ENTRYPOINT: 'dist/web-main.mjs',
           BILLING_PROVIDER: 'mock',
           DEPLOYMENT_STAGE: 'test',
+          OPENAI_MODEL: 'gpt-6.1-terra',
         }),
         MaxConcurrencyPerEnvironment: 8,
         TimeoutSeconds: 60,
