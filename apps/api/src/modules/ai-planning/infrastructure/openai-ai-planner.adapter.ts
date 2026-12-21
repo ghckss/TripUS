@@ -236,11 +236,18 @@ export class OpenAiPlannerAdapter implements AiPlannerPort {
           { role: 'user', content: JSON.stringify({ request, draft: { days: draft.days }, ...(correctionIds.length ? { visitIdentities: draftAssessment.resolvedVisits.map(({ date, visitIndex, visitId, place }) => ({ date, visitIndex, visitId, googlePlaceId: place?.googlePlaceId ?? null })) } : {}), ...compactValidationContext([...structuralIssues, ...draftAssessment.issues], draftAssessment.resolvedVisits), semanticReview: input.additionalRequests, searchContext }) },
         ]);
         const correction = correctionIds.length ? interpretCorrection(rawReviewed, draft, draftAssessment, input) : null;
-        const reviewed = correction?.plan ?? rawReviewed;
-        const reviewStructuralIssues = [...validateAiPlan(reviewed, input), ...(correction?.issues ?? [])];
+        let reviewed = correction?.plan ?? rawReviewed;
+        let reviewStructuralIssues = [...validateAiPlan(reviewed, input), ...(correction?.issues ?? [])];
         tracePlanner('correction.gate', { status: 'completed', passed: reviewStructuralIssues.length === 0, issues: reviewStructuralIssues });
-        const reviewAssessment: PlanAssessment = reviewStructuralIssues.length ? { issues: [], resolvedVisits: [], execution: { status: 'not_executed', reason: 'correction_gate_failed' } } : await assess(reviewed, correction?.identities, correctionPass);
+        let reviewAssessment: PlanAssessment = reviewStructuralIssues.length ? { issues: [], resolvedVisits: [], execution: { status: 'not_executed', reason: 'correction_gate_failed' } } : await assess(reviewed, correction?.identities, correctionPass);
         if (reviewStructuralIssues.length) tracePlanner(`${correctionPass}.assessment_status`, reviewAssessment.execution);
+        if (!reviewStructuralIssues.length && reviewAssessment.execution?.status === 'completed' && context?.correctTimes) {
+          tracePlanner('server.time_correction_phase', { pass: correctionPass });
+          const corrected = await context.correctTimes(reviewed, reviewAssessment, { signal: controller.signal, deadlineMs });
+          reviewed = corrected.plan;
+          reviewAssessment = corrected.assessment;
+          reviewStructuralIssues = validateAiPlan(reviewed, input);
+        }
         tracePlanner('correction.identities', { identities: correction?.identities ?? [], issues: correction?.issues ?? [] });
         tracePlanner('correction.assessment_comparison', compareAssessments(draftAssessment, reviewAssessment));
         const reviewIssues: PlanValidationIssue[] = [...reviewStructuralIssues, ...reviewAssessment.issues.filter((issue) => issue.severity === 'error')];

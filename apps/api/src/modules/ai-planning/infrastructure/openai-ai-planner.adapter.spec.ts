@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 
 import * as logs from '../../../common/http/json-logger';
-import type { AiPlannerInput } from '../domain/ai-planner.port';
+import type { AiPlannerContext, AiPlannerInput } from '../domain/ai-planner.port';
 import { ConfigService } from '@nestjs/config';
 import { createAiPlanSchema, validateAiPlan, OpenAiPlannerAdapter } from './openai-ai-planner.adapter';
 
@@ -351,15 +351,33 @@ describe('time correction and identity-aware correction integration', () => {
   const correctTimes=vi.fn().mockResolvedValue({plan:corrected,assessment:{issues:[],resolvedVisits}});
   finalResponse.mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[visit]}]}}).mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[{...corrected.days[0]!.visits[0],sourceVisitId:'one',placeAction:'preserve',requestEvidence:null}]}]}});
   const result=await adapter.generate({...plannerInput,additionalRequests:semantic?'자연 중심':null},{generationId:'test',tripId:'trip',assess,correctTimes});
-  expect(correctTimes).toHaveBeenCalledTimes(1);expect(stream).toHaveBeenCalledTimes(semantic?2:1);
+  expect(correctTimes).toHaveBeenCalledTimes(semantic?2:1);expect(stream).toHaveBeenCalledTimes(semantic?2:1);
   expect(result.days[0]!.visits[0]!.startTime).toBe('13:00');
   if(semantic) expect(assess).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({identities:[{date,visitIndex:0,sourceVisitId:'one',action:'preserve'}]}));
+ });
+ it.each([true,false])('revalidates Repair after bounded time correction without a third AI call: corrected %s',async(canCorrect)=>{
+  const {adapter,stream,finalResponse}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
+  const original={days:[{date,visits:[visit]}]};
+  const repaired={days:[{date,visits:[{...visit,placeName:'Matched Park',startTime:'12:00'}]}]};
+  const corrected={days:[{date,visits:[{...repaired.days[0]!.visits[0]!,startTime:'13:00'}]}]};
+  const resolvedVisits=[{date,visitIndex:0,visitId:'one',place:null}];
+  const initial={issues:[{issue:'PLACE_MATCH_FAILED',severity:'error' as const,date,visitIndex:0}],resolvedVisits};
+  const remaining={issues:[{issue:'INSUFFICIENT_TRAVEL_TIME',severity:'error' as const,date,visitIndex:0}],resolvedVisits};
+  const assess=vi.fn().mockResolvedValueOnce(initial).mockResolvedValueOnce(remaining);
+  const correctTimes=vi.fn().mockResolvedValueOnce({plan:original,assessment:initial}).mockResolvedValueOnce({plan:canCorrect?corrected:repaired,assessment:{issues:canCorrect?[]:remaining.issues,resolvedVisits}});
+  finalResponse.mockResolvedValueOnce({status:'completed',output:[],output_parsed:original}).mockResolvedValueOnce({status:'completed',output:[],output_parsed:{days:[{date,visits:[{...repaired.days[0]!.visits[0],sourceVisitId:'one',placeAction:'replace',requestEvidence:null}]}]}});
+  const operation=adapter.generate(plannerInput,{generationId:'test',tripId:'trip',assess,correctTimes});
+  if(canCorrect) expect((await operation).days).toEqual(corrected.days);
+  else await expect(operation).rejects.toMatchObject({reason:'invalid_output'});
+  expect(stream).toHaveBeenCalledTimes(2);
+  expect(correctTimes).toHaveBeenNthCalledWith(2,repaired,expect.objectContaining(remaining),expect.objectContaining({signal:expect.any(AbortSignal) as unknown}));
  });
  it('rejects a missing correction identity instead of accepting a parseable plan', async()=>{
   const {adapter,stream}=streamingFixture({OPENAI_TIMEOUT_MS:600000});
   const assess=vi.fn().mockResolvedValue({issues:[{issue:'PLACE_MATCH_FAILED',severity:'error',date,visitIndex:0}],resolvedVisits:[{date,visitIndex:0,visitId:'one',place:null}]});
-  await expect(adapter.generate(plannerInput,{generationId:'test',tripId:'trip',assess})).rejects.toMatchObject({reason:'invalid_output'});
-  expect(stream).toHaveBeenCalledTimes(2);expect(assess).toHaveBeenCalledTimes(1);
+  const correctTimes=vi.fn<NonNullable<AiPlannerContext['correctTimes']>>((plan,assessment)=>Promise.resolve({plan,assessment}));
+  await expect(adapter.generate(plannerInput,{generationId:'test',tripId:'trip',assess,correctTimes})).rejects.toMatchObject({reason:'invalid_output'});
+  expect(stream).toHaveBeenCalledTimes(2);expect(assess).toHaveBeenCalledTimes(1);expect(correctTimes).toHaveBeenCalledTimes(1);
  });
 });
 it('records a failed correction gate separately from an unexecuted physical assessment',async()=>{

@@ -3,7 +3,7 @@ import { requestedCountries } from './place-geography';
 import { effectivePlaceType, placeCompatibility } from './place-compatibility';
 import { candidateEligibility, isFoodFacility, isNonMealFacility } from './place-candidate-selection';
 import { requestedDailyTimeWindow } from './requested-daily-time-window';
-import type { AiPlannerInput, AiPlannerOutput } from './ai-planner.port';
+import type { AiPlannerInput, AiPlannerOutput, AiPlannerVisit } from './ai-planner.port';
 import type { PlaceSearchCandidate } from '../../places/domain/place-search.port';
 
 export interface PlanIssue {
@@ -69,6 +69,19 @@ export function openingHoursIssue(date: string, startTime: string, duration: num
   } };
 }
 
+/** A trailhead's visitor-centre office hours cannot establish the hours of an outdoor round trip. */
+export function visitOpeningHoursIssue(date: string, visit: AiPlannerVisit, place: PlaceSearchCandidate): PlanIssue | null {
+  const outdoorRoundTrip = !visit.mealType && /왕복\s*(?:등반|등산|산행)|(?:round[ -]trip|out[ -]and[ -]back)\s+(?:hike|trek)/i.test(visit.description);
+  const indoorPurpose = /전시|상담|내부\s*관람|ticket\s*office|visitor\s*cent(?:er|re)\s*tour/i.test(visit.description);
+  if (effectivePlaceType(place) === 'visitor_center' && outdoorRoundTrip && !indoorPurpose) return {
+    issue: 'OPENING_HOURS_UNKNOWN', severity: 'unknown', evidence: {
+      reason: 'facility_hours_do_not_cover_outdoor_activity', primaryType: 'visitor_center',
+      facilityRegularHours: place.regularOpeningHours ?? null, activityHours: 'not_available', specialHours: 'not_available',
+    },
+  };
+  return openingHoursIssue(date, visit.startTime, visit.durationMinutes, place);
+}
+
 export function validateResolvedPlan(plan: AiPlannerOutput, input: AiPlannerInput, resolved: ResolvedVisit[]): PlanIssue[] {
   const issues: PlanIssue[] = [];
   for (const day of plan.days) {
@@ -109,7 +122,7 @@ export function validateResolvedPlan(plan: AiPlannerOutput, input: AiPlannerInpu
         const explicitPurpose = Boolean(visit.mealType) || /park|garden|museum|waterfall|beach|tower|restaurant|공원|정원|박물관|폭포|해변|식당/i.test(visit.placeName);
         add({ issue: 'PLACE_MATCH_MISMATCH', severity: explicitPurpose ? 'error' : 'review', evidence: { reason: 'incompatible_facility_type', requested: visit.placeName, place } });
       }
-      const hours = openingHoursIssue(day.date, visit.startTime, visit.durationMinutes, place);
+      const hours = visitOpeningHoursIssue(day.date, visit, place);
       if (hours) add({ ...hours, evidence: { ...hours.evidence, actualGooglePlaceId: place.googlePlaceId, requestedPlaceName: visit.placeName, actualPlaceName: place.name, identityStatus: match?.identityEvidence?.status ?? (visit.savedPlaceId ? 'user_saved' : 'not_recorded') } });
       if (visit.mealType) {
         const describesFood = food.test(visit.description);

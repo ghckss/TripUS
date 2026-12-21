@@ -44,6 +44,19 @@ describe('resolved visit validation', () => {
     for (const primaryType of ['country','locality','school']) expect(check([visit],{ ...place, primaryType })).toContainEqual(expect.objectContaining({ issue: 'PLACE_MATCH_MISMATCH' }));
   });
   it('reports lookup failure without discarding the original visit', () => expect(check([visit],null)).toContainEqual(expect.objectContaining({ issue: 'PLACE_MATCH_FAILED', severity: 'error' })));
+  it('keeps an outdoor round-trip hike at a visitor-centre anchor unverified instead of applying office hours', () => {
+    const hike={...visit,startTime:'06:30',durationMinutes:600,description:'성판악에서 백록담을 향해 왕복 등반합니다. 사전 탐방예약과 당일 통제를 확인하세요.'};
+    const issues=check([hike],{...place,primaryType:'visitor_center'});
+    expect(issues).toContainEqual(expect.objectContaining({issue:'OPENING_HOURS_UNKNOWN',severity:'unknown',evidence:expect.objectContaining({reason:'facility_hours_do_not_cover_outdoor_activity',activityHours:'not_available'}) as unknown}));
+    expect(issues.some(i=>i.issue==='OUTSIDE_OPENING_HOURS')).toBe(false);
+  });
+  it('still checks the building hours for an indoor visit even when hiking is also mentioned', () => {
+    const issues=check([{...visit,startTime:'08:00',description:'센터 전시 관람 후 왕복 등반 코스를 살펴봅니다.'}],{...place,primaryType:'visitor_center'});
+    expect(issues).toContainEqual(expect.objectContaining({issue:'OUTSIDE_OPENING_HOURS',severity:'error'}));
+  });
+  it('does not exempt a hiking visit from the actual park opening periods', () => {
+    expect(check([{...visit,startTime:'08:00',description:'왕복 등반합니다.'}])).toContainEqual(expect.objectContaining({issue:'OUTSIDE_OPENING_HOURS',severity:'error'}));
+  });
   it('rejects a sunset-only dinner, allows market food, and reviews a teahouse meal', () => {
     expect(check([{ ...visit,mealType:'dinner' }],{ ...place,primaryType:'fishing_pier' })).toContainEqual(expect.objectContaining({ issue:'MEAL_PURPOSE_MISMATCH' }));
     expect(check([{ ...visit,mealType:'lunch',description:'시장에서 현지 음식을 맛봅니다' }],{ ...place,primaryType:'market' }).filter((i) => i.severity==='error')).toEqual([]);

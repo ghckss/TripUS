@@ -134,6 +134,20 @@ it('does not move a visit whose own opening hours are unknown',async()=>{
  a.resolvedVisits[1]!.place!.regularOpeningHours=null;
  expect((await correctPlanTimes(x.plan,a,x.input,x.assessor.assess.bind(x.assessor),x.context)).plan).toBe(x.plan);
 });
+it('never moves or shortens an outdoor hike using the visitor-centre office hours',async()=>{
+ const x=setup(['09:00','10:15']);
+ x.plan.days[0]!.visits[1]={...x.plan.days[0]!.visits[1]!,description:'왕복 등반합니다.',durationMinutes:600};
+ const originalSearch=x.search.getMockImplementation()!;
+ x.search.mockImplementation(async(name:string)=>{
+  const rows=await originalSearch(name) as PlaceSearchCandidate[];
+  return name.includes('Beta')?rows.map(p=>({...p,primaryType:'visitor_center'})):rows;
+ });
+ const a=await x.assessor.assess(x.plan,x.context);
+ expect(a.issues).toContainEqual(expect.objectContaining({issue:'OPENING_HOURS_UNKNOWN',visitIndex:1}));
+ const result=await correctPlanTimes(x.plan,a,x.input,x.assessor.assess.bind(x.assessor),x.context);
+ expect(result.plan).toBe(x.plan);expect(result.plan.days[0]!.visits[1]!.durationMinutes).toBe(600);
+ expect(result.assessment.issues).toContainEqual(expect.objectContaining({issue:'INSUFFICIENT_TRAVEL_TIME'}));
+});
 it('rejects worsening an existing error on another date',async()=>{
  const x=setup();const a=await x.assessor.assess(x.plan,x.context);
  a.issues.push({date:'2026-11-06',visitIndex:1,issue:'INSUFFICIENT_TRAVEL_TIME',severity:'error',evidence:{insufficientMinutes:2}});

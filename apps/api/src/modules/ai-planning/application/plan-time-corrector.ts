@@ -1,7 +1,7 @@
 import { compareAssessments } from '../domain/assessment-comparison';
 import type { AiPlannerInput, AiPlannerOutput } from '../domain/ai-planner.port';
 import type { AssessPlan, PlanAssessment, PlanValidationContext } from '../domain/plan-validation';
-import { openingHoursIssue } from '../domain/plan-validation';
+import { visitOpeningHoursIssue } from '../domain/plan-validation';
 import { validateAiPlan } from '../domain/ai-plan-schema';
 import { requestedDailyTimeWindow } from '../domain/requested-daily-time-window';
 import { isFixedVisit } from '../domain/fixed-visit';
@@ -84,7 +84,7 @@ async function correctDateTimes(original: AiPlannerOutput, assessment: PlanAsses
         for (let start = Math.max(lower, meal[0]!); start + duration <= Math.min(upper, meal[1]!); start++) {
           if ((immovable || frozen.has(index)) && start !== old) continue;
           if (fixed.some((f) => f.date === day.date && start < f.end && start + duration > f.start)) continue;
-          const hours = place ? openingHoursIssue(day.date, clock(start), duration, place) : null;
+          const hours = place ? visitOpeningHoursIssue(day.date, { ...v, startTime: clock(start) }, place) : null;
           if (hours?.severity === 'error' || (start !== old && (!place || hours?.severity === 'unknown'))) continue;
           slots.push(start);
         }
@@ -103,7 +103,7 @@ async function correctDateTimes(original: AiPlannerOutput, assessment: PlanAsses
       }
       const lastLeg = legs.find((l) => l.visitIndex === day.visits.length)?.durationMinutes ?? 0;
       const best = states.filter((s) => s.times.length === nodes.length && s.end + lastLeg <= upper).sort((a, b) => a.cost - b.cost)[0];
-      if (!best) { tracePlanner('server.time_correction_skipped', { date: day.date, reason: 'bounded_search_no_candidate', frozenForUnknownRoutes: [...frozen], unknownOpeningHours: nodes.filter(({ v, index }) => { const p = assessment.resolvedVisits.find((r) => r.date === day.date && r.visitIndex === index)?.place; return !p || openingHoursIssue(day.date, v.startTime, v.durationMinutes, p)?.severity === 'unknown'; }).map((n) => n.index) }); continue; }
+      if (!best) { tracePlanner('server.time_correction_skipped', { date: day.date, reason: 'bounded_search_no_candidate', frozenForUnknownRoutes: [...frozen], unknownOpeningHours: nodes.filter(({ v, index }) => { const p = assessment.resolvedVisits.find((r) => r.date === day.date && r.visitIndex === index)?.place; return !p || visitOpeningHoursIssue(day.date, v, p)?.severity === 'unknown'; }).map((n) => n.index) }); continue; }
       nodes.forEach(({ v }, i) => { v.startTime = clock(best.times[i]!); });
     }
     if (JSON.stringify(candidate.days) === JSON.stringify(original.days)) break;

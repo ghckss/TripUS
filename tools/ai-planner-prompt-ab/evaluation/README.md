@@ -69,3 +69,6 @@ node tools/ai-planner-prompt-ab/evaluation/recorded-user-regression.cjs
 
 
 2026-12-21 제주 오류 수정·최단 소요시간 비교 소스는 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/optimal-routing-2026-12-21/baseline.json`으로 검증한다. 제품 테스트574개(API404·모바일166·infra4)와 오프라인28개를 구분한다. 이전 Terra 배포 baseline과 역사적 A/B 기록은 보존한다. 실제 한국 Google 도보·차량 경로 부재 및 새 제주 실호출의 결과·한계는 같은 디렉터리의 report.md에 기록한다. 오프라인 성공은 실제 일정 저장 성공이나 Google 제공 범위를 증명하지 않는다.
+
+
+2026-12-21 Repair 후 시간표 재보정과 visitor_center 산행 운영시간 근거 구분 소스는 `TRIPUS_EVAL_BASELINE=docs/internal/ai-planner/post-repair-time-2026-12-21/baseline.json`으로 검증한다. 제품580개(API410·모바일166·infra4)·오프라인28개를 구분하며 이전 최단 경로 비교 기준과 실제 실패 기록은 보존한다. 운영시간 미확인 전환을 검증 성공으로 계산하지 않는다.
